@@ -246,7 +246,7 @@ const THEMES={
   auta:{t:'Autíčka',c:[['🚗','auto'],['🚕','taxík'],['🚙','terénne auto'],['🏎️','formula'],['🚓','polícia'],['🚑','sanitka'],['🚒','hasiči'],['🚌','autobus'],['🚎','trolejbus'],['🚚','nákladiak'],['🚛','kamión'],['🚜','traktor'],['🛻','pick-up'],['🚐','mikrobus'],['🏍️','motorka'],['🚲','bicykel']]}
 };
 const CATS={
-  pick:[{id:'p10',big:'1–10',t:'Počítam do 10'},{id:'p20',big:'1–20',t:'Počítam do 20'},{id:'w10',big:'🦖 10',t:'Slovné úlohy do 10'},{id:'log',big:'🧩',t:'Hádanky'},{id:'geo',big:'<svg viewBox="0 0 92 40" width="76" height="34" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"><path d="M16 5 L30 33 L2 33Z" fill="#FFC531"/><rect x="36" y="8" width="24" height="24" rx="2" fill="#3BA7FF"/><circle cx="78" cy="20" r="12" fill="#FF5FA2"/></g></svg>',t:'Tvary a kreslenie'},{id:'cal',big:'📅',t:'Dni a mesiace'}],
+  pick:[{id:'p10',big:'1–10',t:'Počítam do 10'},{id:'w10',big:'🦖 10',t:'Slovné úlohy do 10'},{id:'log',big:'🧩',t:'Hádanky'},{id:'geo',big:'<svg viewBox="0 0 92 40" width="76" height="34" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"><path d="M16 5 L30 33 L2 33Z" fill="#FFC531"/><rect x="36" y="8" width="24" height="24" rx="2" fill="#3BA7FF"/><circle cx="78" cy="20" r="12" fill="#FF5FA2"/></g></svg>',t:'Tvary a kreslenie'},{id:'cal',big:'📅',t:'Dni a mesiace'}],
 };
 const CATNAME={vs:'Vybrané slová',vsl:'Vybrané slová, učenie',cal:'Dni a mesiace',geo:'Tvary a kreslenie',md:'Násobenie a delenie',p10:'Počítam do 10',p20:'Počítam do 20',mix:'Tréning dňa',all:'Kombinácia všetkého',day:'Tréning dňa',cmp:'Väčšie, menšie, rovná sa',log:'Hádanky',w10:'Slovné úlohy do 10',w20:'Slovné úlohy do 20',add:'Sčítanie',sub:'Odčítanie',mul:'Násobilka',div:'Delenie',word:'Slovné úlohy',t20:'Sčítanie a odčítanie do 20',t100:'Sčítanie a odčítanie do 100'};
 const ALLT=[1,2,3,4,5,6,7,8,9,10],RANGES=[20,100,1000,10000];
@@ -1019,7 +1019,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261221215722';
+const BUILD='20261221220456';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
