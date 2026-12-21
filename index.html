@@ -179,6 +179,26 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .nline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.nline span{background:#F1F3FF;border-radius:10px;padding:6px 8px;font:800 15px/1 var(--display);color:var(--ink)}
 .les{margin:0;font:600 16px/1.4 var(--body);color:var(--ink)}.les b{color:var(--c)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 .btn{font-size:18px;padding:12px 6px}
+
+/* hry za odmenu */
+.field{position:relative;height:min(56vh,400px);border-radius:22px;overflow:hidden;background:linear-gradient(#2E8B57,#1E6B40);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.field.court{background:linear-gradient(#35407F,#232A5C)}.field.sky{background:linear-gradient(#58B4F0,#C9EAFF)}
+.goalbox{position:absolute;top:16px;left:7%;right:7%;height:38%;border:6px solid #fff;border-bottom:0;border-radius:8px 8px 0 0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(255,255,255,.25) 0 2px,transparent 2px 14px)}
+.keeper{position:absolute;bottom:-6px;font-size:54px;line-height:1;transform:translateX(-50%);pointer-events:none}
+.ball{position:absolute;left:50%;bottom:20px;font-size:46px;line-height:1;margin-left:-23px;transition:transform .45s cubic-bezier(.2,.7,.3,1);pointer-events:none}
+.gmsg{position:absolute;left:0;right:0;top:46%;text-align:center;font:800 30px/1.1 var(--display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);pointer-events:none;padding:0 10px}
+.gtitle{text-align:center;font:800 18px var(--display)}.gtime{min-width:52px;text-align:center;font:800 18px var(--display);background:rgba(255,255,255,.16);border-radius:12px;padding:10px 6px}
+.board{position:absolute;top:18px;left:50%;width:124px;height:84px;margin-left:-62px;background:#fff;border-radius:8px;border:4px solid #1B2A4E}
+.board:after{content:"";position:absolute;left:50%;bottom:8px;width:44px;height:32px;margin-left:-22px;border:4px solid #FF6B2C;border-radius:4px}
+.rim{position:absolute;top:96px;left:50%;width:78px;height:16px;margin-left:-39px;border:5px solid #FF6B2C;border-radius:50%}
+.meter{position:relative;height:30px;border-radius:15px;background:#fff;overflow:hidden;border:3px solid #1B2A4E}
+.meter .zone{position:absolute;top:0;bottom:0;background:#28C76F}.meter .mark{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;background:#1B2A4E;border-radius:5px}
+.bal{position:absolute;bottom:-90px;width:66px;height:80px;border:0;border-radius:50% 50% 46% 46%;color:#fff;font:800 26px/80px var(--display);text-align:center;padding:0;animation:rise var(--d,4.6s) linear forwards;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14)}
+@keyframes rise{to{transform:translateY(-640px)}}
+.boom{position:absolute;font-size:40px;pointer-events:none;animation:boom .35s ease-out forwards}@keyframes boom{to{transform:scale(1.7);opacity:0}}
+.gtarget{background:#fff;color:#1B2A4E;border-radius:16px;padding:10px 12px;text-align:center;font:800 20px/1.2 var(--display)}.gtarget b{font-size:30px;color:var(--c)}
+.gpick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px}.gpick .big{font-size:44px;min-width:64px;text-align:center}
+.gpick small{display:block;font:800 14px/1.2 var(--body);opacity:.92}
 </style>
 </head>
 <body>
@@ -506,6 +526,7 @@ function render(){
     <p class="muted small" style="margin:0;text-align:center">Každý príklad aj slovná úloha na prvý pokus = 1 ★</p>
     ${goals(p)}
     ${can||m.e>=st.cap?rewardBtn(p):''}
+    ${gameBtn(p)}
     <div class="jrow"><div class="jen sm">${jenny()}</div><div class="bubble">${esc(cheerText(p))}</div></div>
     ${p.mode==='type'?`<div class="seg"><button class="btn ${ptab==='kviz'?'':'white'}" data-act="ptab" data-t="kviz">★ Kvíz</button><button class="btn ${ptab==='uc'?'':'white'}" data-act="ptab" data-t="uc">📖 Učenie</button></div>`:''}
     ${p.mode==='type'&&ptab==='uc'?learnMenu(p):`<div class="stack">${cats(p).map(c=>`<button class="btn cat" data-act="start" data-cat="${c.id}" ${c.off?'disabled':''}><span class="big">${c.big}</span><span class="grow">${c.t}${c.s?`<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${c.s}</small>`:''}</span></button>`).join('')}</div>`}
@@ -539,13 +560,16 @@ function render(){
     ${mid}
     <button class="btn white" data-act="profile">Späť</button>`;
   }
+  else if(view==='games')app.innerHTML=gamesView(p);
+  else if(view==='game')app.innerHTML=gameView(p);
+  else if(view==='gres')app.innerHTML=gresView(p);
   else if(view==='tabs')app.innerHTML=tabsView(p);
   else if(view==='tab')app.innerHTML=tabView(p);
   else if(view==='hun')app.innerHTML=hunView(p);
   else if(view==='drill')app.innerHTML=drillView();
   else if(view==='dres')app.innerHTML=dresView(p);
   else if(view==='reveal'){
-    app.innerHTML=`<h2 style="text-align:center">Máš +${pl(reveal.n,MI)}!</h2><div class="jen big hop" style="margin:0 auto">${jenny()}</div><p class="lead" style="text-align:center">Dnes spolu ${mins(p).e-mins(p).u} min navyše. Ukáž to rodičovi.</p>${p.stars>=st.starsPer?rewardBtn(p):''}<button class="btn" data-act="profile">Pokračovať</button>`;
+    app.innerHTML=`<h2 style="text-align:center">Máš +${pl(reveal.n,MI)}!</h2><div class="jen big hop" style="margin:0 auto">${jenny()}</div><p class="lead" style="text-align:center">Dnes spolu ${mins(p).e-mins(p).u} min navyše. Ukáž to rodičovi.</p>${p.stars>=st.starsPer?rewardBtn(p):''}${gameBtn(p)}<button class="btn" data-act="profile">Pokračovať</button>`;
   }
   else if(view==='topics'){
     app.innerHTML=head('Moje okruhy','profile')+`<section class="panel">${cfgForm(cur,cfgOf(p))}<button class="btn" data-act="savetopics">Uložiť</button></section>`;
@@ -575,7 +599,7 @@ function render(){
       <label class="f">PIN (4 číslice) <input type="text" id="set-pin" inputmode="numeric" maxlength="4" value="${esc(st.pin)}"></label>
       <button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button>
       <div class="fb ok" aria-live="polite" style="font-size:18px;min-height:24px">${savedMsg}</div>
-      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button>
+      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button>
       <div class="muted small">${voiceInfo()}</div>
       <div class="muted small">${dbOk?'Pokrok sa ukladá do účtu a je rovnaký na všetkých zariadeniach.':'Pokrok sa ukladá len v tomto zariadení.'}</div></section>`;
     savedMsg='';
@@ -681,6 +705,60 @@ function next(){
   sayClip([fxOf(p)==='goal'?'gol':'',Q.first>=9?'d_hi':Q.first<5?'d_lo':'done',p.stars>=S.settings.starsPer?'reward':''],'Hotovo! '+(p.g==='f'?'Získala si ':'Získal si ')+pl(Q.stars,HV)+'.');
 }
 
+
+/* ---- hry za odmenu: po dosiahnuti denneho stropu minut, jedna hra denne, najviac minuta ---- */
+let G=null,gRaf=0,gT=[];
+const gClear=()=>{cancelAnimationFrame(gRaf);gT.forEach(clearTimeout);gT=[]};
+const gLater=(f,ms)=>gT.push(setTimeout(f,ms));
+const gameDay=p=>{if(!p.game||p.game.d!==today())p.game={d:today(),n:0};return p.game};
+const canGame=p=>mins(p).e>=S.settings.cap&&gameDay(p).n<1;
+const gameBtn=p=>mins(p).e<S.settings.cap?'':canGame(p)?`<button class="btn star" data-act="games">🎮 Hra za odmenu</button>`:`<p class="muted small" style="margin:0;text-align:center">Dnešnú hru už máš za sebou. Zajtra ťa čaká ďalšia.</p>`;
+const GAMES={pen:['⚽','Penalta','5 striel na bránu'],bas:['🏀','Hod na kôš','5 hodov'],bal:['🎈','Balóniky','40 sekúnd']};
+const gSfx=ok=>{if(S.settings.sfx===false)return;const c=ac();if(!c)return;try{const t=c.currentTime;ok?(tn(c,t,620,930,.12,.13,'triangle'),tn(c,t+.1,930,1240,.14,.11,'triangle')):tn(c,t,230,140,.22,.1,'sawtooth')}catch(e){}};
+function gamesView(p){return head('Vyber si hru',G&&G.test?'gback':'profile')+`<p class="muted small" style="margin:0;text-align:center">${G&&G.test?'Skúška pre rodiča. Deťom sa nezapočíta.':'Dnes si môžeš vybrať jednu hru.'}</p>
+  <div class="stack">${Object.keys(GAMES).map(k=>`<button class="btn gpick" data-act="play" data-g="${k}"><span class="big">${GAMES[k][0]}</span><span class="grow">${GAMES[k][1]}<small>${GAMES[k][2]}</small></span></button>`).join('')}</div>`}
+function gameView(p){const k=G.k,top=`<div class="row"><button class="btn white icon" data-act="gquit" aria-label="Ukončiť">✕</button><div class="grow gtitle">${GAMES[k][1]} &nbsp; <span id="g-sc">${k==='bal'?'✓ 0':'0 / 5'}</span></div><div class="gtime" id="g-tm">${G.limit}</div></div>`;
+  if(k==='pen')return top+`<div class="field" id="g-field"><div class="goalbox" id="g-goal"><div class="keeper" id="g-kp">🧤</div></div><div class="ball" id="g-ball">⚽</div><div class="gmsg" id="g-msg">Ťukni do brány!</div></div><p class="muted small" style="margin:0;text-align:center">Kopni tam, kde brankár nie je.</p>`;
+  if(k==='bas')return top+`<div class="field court" id="g-field"><div class="board"></div><div class="rim"></div><div class="ball" id="g-ball">🏀</div><div class="gmsg" id="g-msg">Hoď, keď je značka v zelenom!</div></div><div class="meter"><div class="zone" id="g-zone"></div><div class="mark" id="g-mark"></div></div><button class="btn" data-act="gthrow">Hoď!</button>`;
+  return top+`<div class="gtarget">${G.rule} <b>${G.tn}</b></div><div class="field sky" id="g-field"></div>`}
+function startGame(k){const p=S.profiles[cur],test=!!(G&&G.test);if(!test){if(!canGame(p))return go('profile');gameDay(p).n++;save(cur)}
+  gClear();G={k,test,score:0,shot:0,miss:0,bad:0,busy:false,t0:performance.now(),limit:k==='bal'?40:60};
+  if(k==='bal'){if(p.mode==='type'){const l=(p.learn&&p.learn.m)||{},todo=[6,7,8,9,10].filter(n=>!l[n]);G.tn=pick(todo.length?todo:[6,7,8,9,10]);G.rule='Praskni násobky čísla';G.mul=true}else{G.tn=r(1,10);G.rule='Praskni balóniky s číslom'}}
+  go('game');gLoop();if(k==='bal')gSpawn()}
+function gLoop(){if(view!=='game'||!G)return;const t=(performance.now()-G.t0)/1000,left=Math.max(0,Math.ceil(G.limit-t)),tm=document.getElementById('g-tm');if(tm)tm.textContent=left;
+  if(G.k==='pen'){G.kx=.5+.4*Math.sin(t*(2.1+G.shot*.45));const kp=document.getElementById('g-kp');if(kp)kp.style.left=(G.kx*100)+'%'}
+  if(G.k==='bas'){G.m=.5+.5*Math.sin(t*(2.3+G.shot*.35));G.gw=.32-G.shot*.035;const mk=document.getElementById('g-mark'),z=document.getElementById('g-zone');if(mk)mk.style.left=(G.m*100)+'%';if(z){z.style.left=((.5-G.gw/2)*100)+'%';z.style.width=(G.gw*100)+'%'}}
+  if(t>=G.limit)return gEnd();gRaf=requestAnimationFrame(gLoop)}
+function gMsg(s){const m=document.getElementById('g-msg');if(m)m.textContent=s}
+function gScore(){const e=document.getElementById('g-sc');if(e)e.textContent=G.k==='bal'?'✓ '+G.score+(G.bad?'  ✕ '+G.bad:''):G.score+' / 5'}
+function gShotDone(ok,txt){G.score+=ok?1:0;gSfx(ok);gMsg(txt);gScore();
+  gLater(()=>{if(view!=='game'||!G)return;G.shot++;if(G.shot>=5)return gEnd();const b=document.getElementById('g-ball');if(b){b.style.transition='none';b.style.transform='';b.offsetWidth;b.style.transition=''}G.busy=false;gMsg(G.k==='pen'?'Ďalšia strela!':'Ďalší hod!')},950)}
+function gTap(e){if(view!=='game'||!G)return;
+  if(G.k==='pen'){const g=e.target.closest('#g-goal');if(!g||G.busy)return;G.busy=true;const rc=g.getBoundingClientRect(),b=document.getElementById('g-ball'),br=b.getBoundingClientRect();
+    const fx=Math.min(.95,Math.max(.05,(e.clientX-rc.left)/rc.width)),ty=Math.min(rc.bottom-24,Math.max(rc.top+18,e.clientY)),tx=rc.left+fx*rc.width;
+    b.style.transform=`translate(${tx-(br.left+br.width/2)}px,${ty-(br.top+br.height/2)}px) scale(.62)`;
+    gLater(()=>{if(view!=='game'||!G)return;const saved=Math.abs(G.kx-fx)<.17;gShotDone(!saved,saved?'Brankár chytil!':'GÓÓÓL!')},460)}
+  if(G.k==='bal'){const el=e.target.closest('.bal');if(!el)return;const f=document.getElementById('g-field'),fr=f.getBoundingClientRect(),er=el.getBoundingClientRect(),ok=el.dataset.ok==='1';
+    const s=document.createElement('span');s.className='boom';s.textContent=ok?'💥':'✕';s.style.left=(er.left-fr.left+12)+'px';s.style.top=(er.top-fr.top+14)+'px';if(!ok)s.style.color='#D93025';f.appendChild(s);gLater(()=>s.remove(),400);
+    el.dataset.hit='1';el.remove();ok?G.score++:G.bad++;gSfx(ok);gScore()}}
+function gThrow(){if(view!=='game'||!G||G.k!=='bas'||G.busy)return;G.busy=true;const hit=Math.abs(G.m-.5)<=G.gw/2,f=document.getElementById('g-field'),b=document.getElementById('g-ball'),fr=f.getBoundingClientRect(),br=b.getBoundingClientRect();
+  const dy=(fr.top+78)-(br.top+br.height/2),dx=hit?0:(G.m<.5?-1:1)*(70+60*Math.abs(G.m-.5));b.style.transform=`translate(${dx}px,${dy}px) scale(.7)`;
+  gLater(()=>{if(view!=='game'||!G)return;if(hit){b.style.transform=`translate(0px,${dy+70}px) scale(.62)`}gShotDone(hit,hit?'Kôš!':'Tesne vedľa!')},470)}
+function gSpawn(){if(view!=='game'||!G||G.k!=='bal')return;const f=document.getElementById('g-field');if(!f)return;const t=(performance.now()-G.t0)/1000;if(t<G.limit-3.2){
+  const ok=Math.random()<.42;let n;if(G.mul){n=ok?G.tn*r(1,10):0;while(!ok&&(n===0||n%G.tn===0))n=r(2,G.tn*10)}else{n=ok?G.tn:0;while(!ok&&(n===0||n===G.tn))n=r(1,10)}
+  const el=document.createElement('button');el.className='bal';el.type='button';el.dataset.ok=ok?'1':'0';el.textContent=n;el.style.left=r(2,78)+'%';el.style.background=`hsl(${r(0,359)} 72% 52%)`;el.style.setProperty('--d',(4.9-Math.min(1.4,t*.035))+'s');
+  el.addEventListener('animationend',()=>{if(el.dataset.ok==='1'&&!el.dataset.hit&&G)G.miss++;el.remove()});f.appendChild(el)}
+  gLater(gSpawn,r(520,820))}
+function gEnd(){if(!G||view!=='game')return;gClear();const p=S.profiles[cur];G.perfect=G.k==='bal'?(G.bad===0&&G.miss<=1&&G.score>=5):G.score===5;if(!G.test){const dd=day(p);dd.g=(dd.g||0)+1;save(cur)}
+  go('gres');if(G.perfect&&S.settings.sfx!==false)(fxOf(p)==='goal'?cheer:beat)();sayClip([G.perfect?'s5':'p'+r(1,8)],G.perfect?'Všetko si '+(p.g==='f'?'trafila':'trafil')+'! To je neuveriteľné.':'Výborne!')}
+function gresView(p){const f=p.g==='f',k=G.k,line=k==='pen'?`${f?'Dala':'Dal'} si ${G.score} z 5 gólov`:k==='bas'?`${f?'Trafila':'Trafil'} si ${G.score} z 5 košov`:`${f?'Praskla':'Praskol'} si ${G.score} správnych balónikov${G.bad?', '+G.bad+' omylom':''}`;
+  return`<h2 style="text-align:center">${G.perfect?'Majster! 🏆':'Dobrá hra!'}</h2><div class="jen big ${G.perfect?'hop':''}" style="margin:0 auto">${jenny()}</div>
+  <p class="lead" style="text-align:center">${line}</p>
+  <p class="muted" style="text-align:center;margin:0">${G.perfect?'Všetko '+(f?'si trafila':'si trafil')+'. Si skvel'+(f?'á':'ý')+'!':'Zajtra to skús znova a bude to ešte lepšie.'}</p>
+  ${G.test?`<button class="btn" data-act="gtest">Skúsiť inú hru</button>`:''}
+  <button class="btn ${G.test?'white':''}" data-act="${G.test?'gback':'profile'}">${G.test?'Späť k rodičovi':'Späť'}</button>`}
+app.addEventListener('pointerdown',gTap);
+
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   const p=cur?S.profiles[cur]:null,st=S.settings;
@@ -705,13 +783,19 @@ app.addEventListener('click',e=>{
     return;
   }
   const a=b.dataset.act;
-  if(a==='home'){stopClips();cur=null;armed=null;return go('home')}
+  if(a==='home'){gClear();stopClips();cur=null;armed=null;return go('home')}
   if(a==='pin'){pin='';pinMsg='';return go('pin',null)}
   if(a==='open'){go('profile',b.dataset.id);const pp=S.profiles[cur];if(!pp.introDone){pp.introDone=true;save(cur);return playIntro(pp)}return sayClip(['w'+r(1,3)],'Ahoj '+S.profiles[cur].name+', vítaj späť! Poď si precvičiť matematiku.')}
   if(a==='profile'||a==='quit'){if(a==='quit')save(cur);Q=a==='quit'?null:Q;return go('profile')}
   if(a==='togglevoice'){p.speak=!p.speak;save(cur);render();if(p.speak)sayClip(['voiceon'],'Hlas je zapnutý.');else{stopClips();try{speechSynthesis.cancel()}catch(e){}if(T)try{T.stop()}catch(e){}}return}
   if(a==='intro'){const was=p.speak;p.speak=true;playIntro(p);p.speak=was;return}
   if(a==='start'){if(b.dataset.cat==='day'&&(daily(p).done||mins(p).e>=st.cap))return;return startQuiz(b.dataset.cat)}
+  if(a==='games'){if(!canGame(p))return;G={test:false};return go('games')}
+  if(a==='gtest'){gClear();if(!cur)cur='b';G={test:true};return go('games')}
+  if(a==='gback'){gClear();G=null;cur=null;return go('parent',null)}
+  if(a==='play')return startGame(b.dataset.g);
+  if(a==='gthrow')return gThrow();
+  if(a==='gquit'){gClear();if(G&&G.test){G={test:true};return go('games')}G=null;return go('profile')}
   if(a==='ptab'){ptab=b.dataset.t;return render()}
   if(a==='gotabs'){D=null;return go('tabs')}
   if(a==='gotab'){D=null;L={n:+b.dataset.n||L.n,hide:false,rev:{}};return go('tab')}
