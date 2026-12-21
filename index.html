@@ -555,9 +555,9 @@ function render(){
     const typed=q.inp==='type',SG={'-1':'&lt;','0':'=','1':'&gt;'},shown=Q.lock?(q.k==='cmp'?SG[q.ans]:q.opt?q.opt[q.ans]:q.ans):(typed?(Q.input||'&nbsp;'):'?');
     app.innerHTML=`<div class="row"><button class="btn white icon" data-act="quit" aria-label="Ukončiť">✕</button><div class="dots" aria-label="Príklad ${Q.i+1} z 10">${dots}</div>${p.speak&&p.mode==='pick'?`<button class="btn white icon" data-act="repeat" aria-label="Prečítať znova">🔊</button>`:''}</div>
     ${hud(p,Q.lock&&q.done===2)}
-    <div class="panel">${q.w?`<p class="word${q.bd||q.pic?' sm':''}">${esc(q.w)}</p>${q.pic||''}${q.bd?boardHtml(q):''}${(typed||Q.lock)&&!q.bd?(Q.hint===2&&p.mode==='type'&&isCol(q)?colHtml(q,shown):`<div class="eq" style="padding:6px"><em>${shown}</em></div>`):''}`:p.mode==='type'&&isCol(q)?`<p class="lab">${q.t} = ?</p>${colHtml(q,shown)}`:`<div class="eq" style="font-size:${(q.t+q.ans).length>12?34:(q.t+q.ans).length>8?44:56}px">${q.pre}<em>${shown}</em>${q.post}</div>`}</div>
-    <div class="jrow" style="align-items:center"><div class="jen sm ${Q.fb&&Q.fb.ok?'hop':''}">${jenny({tongue:!(Q.fb&&!Q.fb.ok)})}</div><div class="fb ${Q.fb?(Q.fb.ok?'ok':'no'):Q.hint===2?'hint':''}" style="flex:1;text-align:left;min-height:0" aria-live="polite">${Q.fb?esc(Q.fb.t):Q.hint===2?esc(hintOf(q)):''}</div>${Q.hint===1&&!Q.lock?`<button class="btn star hbtn" data-act="hint">💡 Nápoveda</button>`:''}</div>
-    ${q.bd?(q.bd.free&&!Q.lock?`<button class="btn white" style="font-size:18px" data-act="bclear">Zmazať a skúsiť znova</button>`:''):!typed?`<div class="choices${q.ch.length===4?' c4':''}">${q.ch.map((c,n)=>`<button class="btn" data-ans="${c}" ${q.wrong.includes(c)||Q.lock?'disabled':''}>${q.abc?`<small>${'ABCD'[n]}</small>`:q.k==='cmp'?`<small>${['menšie','rovná sa','väčšie'][n]}</small>`:''}${q.k==='cmp'?SG[c]:q.opt?q.opt[c]:c}</button>`).join('')}</div>`:keypad(true)}`;
+    <div class="panel">${q.w?`<p class="word${q.bd||q.pic?' sm':''}">${esc(q.w)}</p>${q.pic||''}${q.bd?boardHtml(q):''}${(typed||Q.lock)&&!q.bd?((Q.hint===2||Q.sol)&&p.mode==='type'&&isCol(q)?colHtml(q,shown):`<div class="eq" style="padding:6px"><em>${shown}</em></div>`):''}`:p.mode==='type'&&isCol(q)?`<p class="lab">${q.t} = ?</p>${colHtml(q,shown)}`:`<div class="eq" style="font-size:${(q.t+q.ans).length>12?34:(q.t+q.ans).length>8?44:56}px">${q.pre}<em>${shown}</em>${q.post}</div>`}</div>
+    <div class="jrow" style="align-items:center"><div class="jen sm ${Q.fb&&Q.fb.ok?'hop':''}">${jenny({tongue:!(Q.fb&&!Q.fb.ok)})}</div><div class="fb ${Q.sol?'hint':Q.fb?(Q.fb.ok?'ok':'no'):Q.hint===2?'hint':''}" style="flex:1;text-align:left;min-height:0" aria-live="polite">${Q.sol?esc('Takto sa to počíta. '+explainOf(q)):Q.fb?esc(Q.fb.t):Q.hint===2?esc(hintOf(q)):''}</div>${Q.hint===1&&!Q.lock?`<button class="btn star hbtn" data-act="hint">💡 Nápoveda<small style="display:block;font:800 11px/1.2 var(--body)">bez ★</small></button>`:Q.hint===2&&!Q.lock?`<button class="btn white hbtn" data-act="showsol">Ukázať<small style="display:block;font:800 11px/1.2 var(--body)">výsledok</small></button>`:''}</div>
+    ${q.bd?(q.bd.free&&!Q.lock?`<button class="btn white" style="font-size:18px" data-act="bclear">Zmazať a skúsiť znova</button>`:''):!typed?`<div class="choices${q.ch.length===4?' c4':''}">${q.ch.map((c,n)=>`<button class="btn" data-ans="${c}" ${q.wrong.includes(c)||Q.lock?'disabled':''}>${q.abc?`<small>${'ABCD'[n]}</small>`:q.k==='cmp'?`<small>${['menšie','rovná sa','väčšie'][n]}</small>`:''}${q.k==='cmp'?SG[c]:q.opt?q.opt[c]:c}</button>`).join('')}</div>`:Q.sol?`<button class="btn" data-act="solnext">Rozumiem, ďalej</button>`:keypad(true)}`;
   }
   else if(view==='result'){
     const day=Q.cat==='day',dy=daily(p),R=dRounds();
@@ -687,7 +687,7 @@ function startQuiz(cat){Q=makeQuiz(cat,cat==='all'?allCfg(S.profiles[cur]):cfgOf
 function answer(v){
   if(!Q||Q.lock)return;const p=S.profiles[cur],q=Q.qs[Q.i];
   if(v===q.ans){
-    Q.lock=true;const first=q.wrong.length===0;
+    Q.lock=true;const first=q.wrong.length===0&&!q.help;
     const s=p.stats[Q.cat]=p.stats[Q.cat]||{q:0,first:0,quiz:0};s.q++;const dd=day(p);dd.q++;
     if(first){const w=Q.cat==='day'?0:1;Q.first++;Q.stars+=w;p.stars+=w;s.first++;dd.ok++}
     q.done=first?2:1;
@@ -704,6 +704,7 @@ function answer(v){
   }else{
     const R=[['retry','Nevadí, skús to ešte raz.'],['r2','Nič sa nedeje, skús to znova.'],['r3','Skoro! Ešte raz a pomaly.'],['r4','Aj chyba je dobrá, tak sa učíme. Skús to ešte raz.']],x=R[r(0,3)];
     q.wrong.push(v);Q.input='';Q.streak=0;
+    if(q.wrong.length>=3&&p.mode==='type'&&['add','sub','mul','div'].includes(q.k))return showSol();
     if(q.wrong.length>=3){
       Q.lock=true;q.done=1;const s=p.stats[Q.cat]=p.stats[Q.cat]||{q:0,first:0,quiz:0};s.q++;day(p).q++;
       Q.fb={ok:false,t:'Nevadí. Pozri sa na správny výsledok a ideme ďalej.'};saveLocal();render();sayClip(['show'],Q.fb.t);
@@ -742,6 +743,7 @@ function hintOf(q){const a=q.a,b=q.b,k=q.k;let pre='';
   if(k==='sub'){const x=a%10,y=b%10;
     if(a>=10&&b>=10)return pre+(x>=y?`Začni jednotkami: ${x} − ${y} = ${x-y}. Potom rovnako desiatky${more}.`:`Začni jednotkami: od ${x} sa ${y} odčítať nedá. Požičaj si jednu desiatku: ${x+10} − ${y} = ${x+10-y}. Desiatok ti ostane o jednu menej, potom odčítaj desiatky${more}.`);
     if(a<10)return pre+`Od čísla ${a} odpočítaj po jednej, ${b}-krát.`;
+    if(x===0)return pre+`Požičaj si jednu desiatku a odčítaj od nej: 10 − ${b}. Desiatok ostane o jednu menej.`;
     return pre+(x>=b?`Odčítaj len jednotky: ${x} − ${b}. Desiatky ostanú rovnaké.`:`Najprv odčítaj ${x}, dostaneš ${a-x}. Potom odčítaj ešte ${b-x}.`)}
   if(k==='mul'){const big=Math.max(a,b),sm=Math.min(a,b);
     if(sm===1)return pre+'Krát jedna číslo nemení.';if(big===10)return pre+`Krát desať: k číslu ${sm} pripíš nulu.`;
@@ -749,8 +751,22 @@ function hintOf(q){const a=q.a,b=q.b,k=q.k;let pre='';
     if(sm<=3)return pre+`Sčítaj číslo ${big} ${sm}-krát: ${Array(sm).fill(big).join(' + ')}.`;
     return pre+`Pomôž si: ${big} × ${sm-1} = ${big*(sm-1)}. Pripočítaj ešte raz ${big}.`}
   return pre+`Hľadaj číslo, ktoré krát ${b} dá ${a}. Počítaj násobilku čísla ${b}: ${b}, ${2*b}, ${3*b} a ďalej, kým neprídeš na ${a}.`}
+
+/* cele vysvetlenie spravneho vysledku (Ninka) */
+function explainOf(q){const a=q.a,b=q.b,k=q.k,ans=q.ans,N=['Jednotky','Desiatky','Stovky','Tisícky','Desaťtisícky'];let pre=q.w?`Počítame ${a} ${{add:'+',sub:'−',mul:'×',div:':'}[k]} ${b}. `:'',o=[];
+  if(k==='add'){if(a<10&&b<10){const big=Math.max(a,b),sm=Math.min(a,b);return pre+(a+b>10?`${big} + ${10-big} = 10 a ešte ${sm-(10-big)}. Spolu ${ans}.`:`${a} + ${b} = ${ans}.`)}
+    let c=0;for(let i=0,x=a,y=b;x>0||y>0;i++,x=Math.floor(x/10),y=Math.floor(y/10)){const d=x%10+y%10+c,last=x<10&&y<10;o.push(`${N[i]}: ${x%10} + ${y%10}${c?' + 1':''} = ${d}`+(d>=10&&!last?`, píšeš ${d%10} a 1 prenesieš`:'')+'.');c=d>=10?1:0}
+    return pre+o.join(' ')+` Výsledok je ${ans}.`}
+  if(k==='sub'){if(a<10)return pre+`${a} − ${b} = ${ans}.`;
+    let br=0;for(let i=0,x=a,y=b;x>0;i++,x=Math.floor(x/10),y=Math.floor(y/10)){const xd=x%10-br,yd=y%10;if(y===0&&!br&&i>0){break}
+      if(xd<yd){o.push(xd<0?`${N[i]}: nula po požičaní je ako 9, takže 9 − ${yd} = ${9-yd}.`:`${N[i]}: ${xd} je menej ako ${yd}, požičaj si: ${xd+10} − ${yd} = ${xd+10-yd}.`);br=1}else{o.push(`${N[i]}: ${x%10}${br?' − 1':''} − ${yd} = ${xd-yd}.`);br=0}}
+    return pre+o.join(' ')+` Výsledok je ${ans}.`}
+  if(k==='mul'){const big=Math.max(a,b),sm=Math.min(a,b);if(sm===1)return pre+`Krát jedna číslo nemení: ${big} × 1 = ${big}.`;if(big===10)return pre+`Krát desať pripíš nulu: ${sm} × 10 = ${ans}.`;
+    return pre+(sm>5?`${big} × 5 = ${big*5} a ${big} × ${sm-5} = ${big*(sm-5)}. Spolu ${big*5} + ${big*(sm-5)} = ${ans}.`:`${Array(sm).fill(big).join(' + ')} = ${ans}. Preto ${big} × ${sm} = ${ans}.`)}
+  return pre+`${a} : ${b} = ${ans}, lebo ${ans} × ${b} = ${a}.`}
+function showSol(){const p=S.profiles[cur],q=Q.qs[Q.i];clearTimeout(hT);Q.lock=true;Q.sol=1;q.help=1;q.done=1;Q.fb=null;Q.streak=0;const s=p.stats[Q.cat]=p.stats[Q.cat]||{q:0,first:0,quiz:0};s.q++;day(p).q++;saveLocal();render()}
 let hT=0;
-function armHint(){clearTimeout(hT);if(!Q)return;Q.hint=0;const p=S.profiles[cur],q=Q.qs[Q.i];if(!p||p.mode!=='type'||!q||!['add','sub','mul','div'].includes(q.k))return;
+function armHint(){clearTimeout(hT);if(!Q)return;Q.hint=0;Q.sol=0;const p=S.profiles[cur],q=Q.qs[Q.i];if(!p||p.mode!=='type'||!q||!['add','sub','mul','div'].includes(q.k))return;
   const me=Q,at=Q.i;hT=setTimeout(()=>{if(view==='quiz'&&Q===me&&Q.i===at&&!Q.lock&&!Q.hint){Q.hint=1;render()}},(q.w?20:10)*1000)}
 
 /* ---- tvary a kreslenie (Risko) ---- */
@@ -912,7 +928,9 @@ app.addEventListener('click',e=>{
   if(a==='drill')return startDrill(b.dataset.k);
   if(a==='topics')return go('topics');
   if(a==='savetopics'){const nc=readCfg(cur);if(nc)p.cfg=nc;save(cur);return go('profile')}
-  if(a==='hint'){if(Q&&!Q.lock){Q.hint=2;Q.fb=null;const dd=day(p);dd.h=(dd.h||0)+1;saveLocal();render()}return}
+  if(a==='showsol'){if(Q&&!Q.lock)showSol();return}
+  if(a==='solnext'){if(Q&&Q.sol){Q.sol=0;next()}return}
+  if(a==='hint'){if(Q&&!Q.lock){Q.hint=2;Q.qs[Q.i].help=1;Q.fb=null;const dd=day(p);dd.h=(dd.h||0)+1;saveLocal();render()}return}
   if(a==='repeat')return sayQ(true);
   if(a==='bclear'){const q=Q.qs[Q.i];if(q&&q.bd&&!Q.lock){q.path=[];Q.fb=null;render()}return}
   if(a==='getmin'){const m=mins(p),n=Math.min(mp(p),st.cap-m.e);if(n<=0||p.stars<st.starsPer)return;
