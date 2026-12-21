@@ -225,6 +225,13 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .choices.tx{grid-template-columns:1fr;gap:8px}.choices.tx .btn{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.15;padding:9px 14px;text-align:left}
 .choices.tx .btn small{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);margin:0;font-size:17px;opacity:1}
 .choices .btn.say{box-shadow:0 0 0 5px #FFC531,0 6px 0 color-mix(in srgb,var(--c) 55%,#000);transform:scale(1.02)}
+
+/* vybrane slova */
+.vsw{text-align:center;font:800 42px/1.2 var(--display);color:var(--ink);padding:8px 4px;overflow-wrap:anywhere}.vsw.lg{font-size:34px}.vsw.sen{font-size:23px;line-height:1.4}
+.gap{display:inline-block;min-width:.7em;border-bottom:5px solid var(--c);margin:0 2px}.hy{color:var(--c)}
+.chipw{display:flex;flex-wrap:wrap;gap:6px}.chipw span{background:#F1F3FF;border-radius:10px;padding:6px 9px;font:800 16px/1.1 var(--display);color:var(--ink)}.chipw span b{color:var(--c)}.chipw.no span b{color:#D93025}
+.choices.c2{grid-template-columns:1fr 1fr}.choices.c2 .btn{font-size:34px}
+.sech{font:800 15px/1.2 var(--body);color:var(--muted);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -241,9 +248,9 @@ const THEMES={
 const CATS={
   pick:[{id:'p10',big:'1–10',t:'Počítam do 10'},{id:'p20',big:'1–20',t:'Počítam do 20'},{id:'w10',big:'🦖 10',t:'Slovné úlohy do 10'},{id:'log',big:'🧩',t:'Hádanky'},{id:'geo',big:'<svg viewBox="0 0 92 40" width="76" height="34" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"><path d="M16 5 L30 33 L2 33Z" fill="#FFC531"/><rect x="36" y="8" width="24" height="24" rx="2" fill="#3BA7FF"/><circle cx="78" cy="20" r="12" fill="#FF5FA2"/></g></svg>',t:'Tvary a kreslenie'},{id:'cal',big:'📅',t:'Dni a mesiace'}],
 };
-const CATNAME={cal:'Dni a mesiace',geo:'Tvary a kreslenie',md:'Násobenie a delenie',p10:'Počítam do 10',p20:'Počítam do 20',mix:'Tréning dňa',all:'Kombinácia všetkého',day:'Tréning dňa',cmp:'Väčšie, menšie, rovná sa',log:'Hádanky',w10:'Slovné úlohy do 10',w20:'Slovné úlohy do 20',add:'Sčítanie',sub:'Odčítanie',mul:'Násobilka',div:'Delenie',word:'Slovné úlohy',t20:'Sčítanie a odčítanie do 20',t100:'Sčítanie a odčítanie do 100'};
+const CATNAME={vs:'Vybrané slová',vsl:'Vybrané slová, učenie',cal:'Dni a mesiace',geo:'Tvary a kreslenie',md:'Násobenie a delenie',p10:'Počítam do 10',p20:'Počítam do 20',mix:'Tréning dňa',all:'Kombinácia všetkého',day:'Tréning dňa',cmp:'Väčšie, menšie, rovná sa',log:'Hádanky',w10:'Slovné úlohy do 10',w20:'Slovné úlohy do 20',add:'Sčítanie',sub:'Odčítanie',mul:'Násobilka',div:'Delenie',word:'Slovné úlohy',t20:'Sčítanie a odčítanie do 20',t100:'Sčítanie a odčítanie do 100'};
 const ALLT=[1,2,3,4,5,6,7,8,9,10],RANGES=[20,100,1000,10000];
-const DEFCFG=()=>({add:{on:true,max:100},sub:{on:true,max:100},mul:{on:true,tabs:[2,3,4,5,6,7,8,9,10]},div:{on:true,tabs:[2,3,4,5,6,7,8,9,10]},word:{on:true}});
+const DEFCFG=()=>({add:{on:true,max:100},sub:{on:true,max:100},mul:{on:true,tabs:[2,3,4,5,6,7,8,9,10]},div:{on:true,tabs:[2,3,4,5,6,7,8,9,10]},word:{on:true},vs:{on:true,let:['B','M']}});
 const dRounds=()=>S.settings.dRounds||4,dPct=()=>S.settings.dPct==null?75:S.settings.dPct,dNeed=()=>Math.ceil(dRounds()*10*dPct()/100);
 function daily(p){if(!p.daily||p.daily.d!==today())p.daily={d:today(),r:0,f:0,done:false};return p.daily}
 const allCfg=p=>{const c=cfgOf(p);return{add:{on:true,max:Math.max(100,c.add.max)},sub:{on:true,max:Math.max(100,c.sub.max)},mul:{on:true,tabs:ALLT.slice()},div:{on:true,tabs:ALLT.slice()},word:{on:true}}};
@@ -256,6 +263,7 @@ function cats(p){
   if(c.mul.on||c.div.on){const tb=[...new Set([].concat(c.mul.on?c.mul.tabs:[],c.div.on?c.div.tabs:[]))].sort((a,b)=>a-b);
     o.push({id:'md',big:'× :',t:c.mul.on&&c.div.on?'Násobenie a delenie':c.mul.on?'Násobenie':'Delenie',s:'Čísla: '+tb.join(', ')})}
   if(c.word.on)o.push({id:'word',big:'Aa',t:'Slovné úlohy'});
+  if(c.vs.on)o.push({id:'vs',big:'y / i',t:'Vybrané slová',s:'Písmená: '+c.vs.let.join(', ')});
   o.push({id:'mix',big:'★',t:'Tréning dňa',s:'10 príkladov zo zapnutých okruhov'});
   return o;
 }
@@ -449,6 +457,7 @@ function one(cat,c){
   if(cat==='p20'||cat==='t20')return addsub(20);
   if(cat==='t100')return addsub(100);
   if(cat==='word')return wordQ(c);
+  if(cat==='vs')return vsQ(c.vs.let);
   if(cat==='md'){const ks=['mul','div'].filter(k=>c[k].on);return base(ks.length?pick(ks):'mul',c)}
   if(cat==='mix'){const ks=['add','sub','mul','div','word'].filter(k=>c[k].on);return one(ks.length?pick(ks):'add',c)}
   return base(cat,c);
@@ -471,6 +480,35 @@ function makeQuiz(cat,c,p){
 }
 
 
+
+/* ---- vybrane slova (Ninka) ---- */
+const VS={"B":{"w":["b[y]","ab[y]","b[y]ť*","b[y]strý","B[y]strica","B[y]tča","b[y]t*","náb[y]tok","b[ý]vať","b[y]dlisko","príb[y]tok","dob[y]tok","ob[y]čaj","kob[y]la","b[ý]k","b[y]lina","b[y]tosť"],"d":["b[ý]valý","ob[y]vateľ","ob[ý]vačka","b[y]linkový","ob[y]čajný","b[ý]ček","zb[y]točný","pob[y]t"],"n":["b[i]cykel","b[i]ely","b[i]ť*","b[i]č","ob[i]lie","zb[i]erať","b[i]tka","rob[i]ť","ľúb[i]ť","sľúb[i]ť","b[i]elizeň"],"s":["Chcem b[y]ť doma.","Nesmieš b[i]ť mladšieho brata.","Bývame v novom b[y]te.","Mama kúpila nový náb[y]tok.","Na lúke sa pásla kob[y]la.","Zo záhrady sme nazb[i]erali jablká.","B[y]strý žiak všetko rýchlo pochopí.","Dedko chová dob[y]tok.","Na b[i]cykli chodím do školy.","Hodiny b[i]jú dvanásť."],"p":["byť (existovať) × biť (udrieť)"]},"M":{"w":["m[y]*","m[y]slieť","m[y]seľ","m[ý]liť sa","um[ý]vať","m[y]dlo","m[y]š","m[y]kať","šm[ý]kať sa","hm[y]z","žm[ý]kať","priem[y]sel","M[y]java","m[ý]to","zam[y]kať"],"d":["m[y]šlienka","zm[y]sel","úm[y]sel","vým[y]sel","om[y]l","um[y]vadlo","m[y]dlový","m[y]ška","zam[y]slený","šm[y]kľavý"],"n":["m[i]lý","m[i]er","m[i]ska","m[i]núta","m[i]nca","m[i]esto","m[i]kina","sm[i]ech","m[i]*","m[í]ňať","m[i]sa"],"s":["M[y] sme tretiaci.","Daj m[i], prosím, ceruzku.","Pred jedlom si um[ý]vam ruky.","M[y]š sa schovala do diery.","Na ľade sa šm[ý]ka.","Na lúke bzučí hm[y]z.","Nad úlohou treba m[y]slieť.","Mama je veľmi m[i]lá.","Dvere treba zam[y]kať.","V m[i]ske je polievka."],"p":["my (my všetci) × mi (mne)"]},"P":{"w":["p[ý]cha","p[ý]tať sa","p[ý]r","kop[y]to","prep[y]ch","p[y]sk","p[y]kať","p[ý]šiť sa","p[y]tliak","dop[y]t","zap[ý]riť sa","p[y]tač"],"d":["p[y]šný","op[ý]tať sa","sp[y]tovať sa","kop[ý]tko","prep[y]chový"],"n":["p[i]vo","p[í]sať","p[i]eseň","p[i]esok","p[í]lka","p[i]štoľ","sp[i]evať","op[i]ca","pap[i]er","p[i]rát","kúp[i]ť","p[i]ť","p[í]skať"],"s":["Kôň má na nohe kop[y]to.","Učiteľka sa p[ý]ta, kto vie odpoveď.","Rozhodca začal p[í]skať.","Krava má mokrý p[y]sk.","P[ý]cha predchádza pád.","Do zošita p[í]šem perom.","Vtáky pekne sp[i]evajú.","Od hanby sa zap[ý]rila.","P[y]tliak nemá v lese čo robiť.","Na pláži je teplý p[i]esok."],"p":["pysk (má ho zviera) × pískať (na píšťalke)"]},"R":{"w":["r[y]ba","r[ý]chly","r[y]ť*","r[ý]pať","hr[ý]zť","kr[y]ť","skr[ý]vať","kor[y]to","kor[y]tnačka","str[ý]ko","r[y]čať","r[y]ža","br[y]ndza","r[y]s","r[y]sovať","r[ý]m","r[y]ha","kr[y]ha","úr[y]vok","r[y]šavý","tr[ý]zniť","por[y]v"],"d":["r[y]bár","r[y]bník","r[ý]chlosť","r[ý]ľ","úkr[y]t","prikr[ý]vka","r[y]žový","r[ý]movačka"],"n":["r[i]eka","r[í]ša","r[i]ad","r[i]fle","kr[í]ž","tr[i]","hr[i]ech","pr[í]roda","kr[i]k","kr[i]čať","str[i]ekať","pr[i]ateľ","var[i]ť","hr[i]b","tr[i]čko"],"s":["V potoku pláva r[y]ba.","Cez dedinu tečie r[i]eka.","Pes začal hr[ý]zť kosť.","Môj str[ý]ko má traktor.","Kor[y]tnačka je pomalá.","V lese sme našli hr[i]b.","Vlak je veľmi r[ý]chly.","Na obed máme r[y]žu.","Deti začali kr[i]čať od radosti.","Pred dažďom sa treba skr[y]ť."],"p":[]},"S":{"w":["s[y]n","s[y]r","s[ý]ty","s[y]pať","s[ý]korka","s[y]chravý","vys[y]chať","s[y]čať","s[y]kať","s[ý]tiť","os[ý]pky"],"d":["s[y]nček","s[y]novec","s[y]rový","nas[ý]tiť sa","s[y]pký","zas[y]pať","vys[y]pať"],"n":["s[i]la","s[i]vý","s[i]to","s[i]lný","s[i]eť","s[i]rup","s[í]dlo","pros[i]ť","nos[i]ť","s[i]rota","s[i]edmy","kos[i]ť"],"s":["Otec a s[y]n idú na ryby.","Na chlebe mám maslo a s[y]r.","Po obede som s[ý]ty.","Had začal s[y]čať.","Na strome sedí s[ý]korka.","Rybár hodil do vody s[i]eť.","Slon má veľkú s[i]lu.","Vonku je s[y]chravé počasie.","Do čaju si dám s[i]rup.","Babka má s[i]vé vlasy."],"p":[]},"V":{"w":["v[y]","v[y]kať","v[ý]r*","v[ý]skať*","v[y]soký","zv[y]k","v[y]dra","v[y]žla","v[y]hňa","v[ý]let","v[y]hrať","v[ý]chod","v[y]brať","v[ý]ťah","v[ý]kres"],"d":["v[ý]ška","zv[y]kať si","zv[y]čajný","zv[y]šok","v[y]svedčenie","v[ý]hra"],"n":["v[i]dieť","v[í]ťaz","v[i]sieť*","v[i]etor","v[í]no","v[i]šňa","v[i]dlička","v[í]kend","sv[i]ečka","v[í]r*","zv[i]era","sv[i]etlo"],"s":["V[y] ste naši hostia.","Na strome húka v[ý]r.","Vo vode sa točí v[í]r.","Žirafa má v[y]soký krk.","Obraz bude v[i]sieť na stene.","Ideme na školský v[ý]let.","Pri potoku žije v[y]dra.","Vonku fúka silný v[i]etor.","Cez v[í]kend ideme k babke.","Mám vo zv[y]ku čítať pred spaním."],"p":["výr (sova) × vír (krútňava vo vode)","predpona vy-, vý- sa píše vždy s y: výlet, vyhrať, východ"]},"Z":{"w":["jaz[y]k","naz[ý]vať sa","oz[ý]vať sa","prez[ý]vka","poz[ý]vať","vyz[ý]vať","vz[ý]vať"],"d":["jaz[ý]ček","jaz[y]kolam","prez[ý]vať"],"n":["z[i]ma","z[í]vať","voz[í]k","z[i]ps","z[i]sk","z[i]mný","koz[i]čka","voz[i]ť","kaz[i]ť","mraz[i]ť","z[i]momriavky"],"s":["Slovenský jaz[y]k je môj obľúbený predmet.","V z[i]me padá sneh.","Z lesa sa oz[ý]va kukučka.","Kamaráta poz[ý]vam na oslavu.","Od únavy začal z[í]vať.","Naša dedina sa naz[ý]va Lipová.","Nákup dáme do voz[í]ka.","Jeho prez[ý]vka je Blesk.","Otec bude voz[i]ť deti do školy.","Na bunde mám z[i]ps."],"p":[]}};
+const VSL=Object.keys(VS),OPT4=['i','í','y','ý'];
+const VNOTE={'biť':'Biť znamená udrieť.','bijú':'Je to tvar slova biť, udierať.','byť':'Byť znamená existovať, byť niekde.','mi':'Mi znamená mne.','my':'My sme viacerí, napríklad my žiaci.','výr':'Výr je sova. Vír je krútňava vo vode.','vír':'Vír je krútňava vo vode. Výr je sova.','visieť':'Visieť (na stene) nie je vybrané slovo.','pískať':'Pískať na píšťalke sa píše s í. Pysk má zviera.'};
+const vsPlain=s=>s.replace(/[\[\]*]/g,''),vsLet=s=>s.match(/\[(.)\]/)[1];
+const vsShow=(s,fill)=>esc(s.replace('*','')).replace(/\[(.)\]/,(m,x)=>fill?`<b class="hy">${x}</b>`:'<span class="gap">&nbsp;</span>');
+function vsQ(lets){const L=pick(lets&&lets.length?lets:['B']),V=VS[L],x=Math.random();let s,q={k:'vs',inp:'pick',abc:false,max:3,L};
+  const sel=l=>l==='y'||l==='ý';
+  if(x<.2){const yes=Math.random()<.5;s=pick(yes?V.w:V.n);const w=vsPlain(s);q.yn=true;q.w='Je to vybrané slovo?';q.opt=['Áno','Nie'];q.ch=[0,1];q.ans=yes?0:1;q.t='vs:yn:'+w;
+    q.ex=yes?`Áno. „${w}“ je vybrané slovo po ${L}, píšeme v ňom ${vsLet(s)}.`:`Nie. „${w}“ nie je vybrané slovo, po ${L} v ňom píšeme ${vsLet(s)}.`}
+  else{const sen=x<.45;if(sen)s=pick(V.s);else{const src=(Math.random()<.6?V.w.concat(V.d):V.n).filter(e=>!e.endsWith('*'));s=pick(src)}
+    const l=vsLet(s),tok=sen?vsPlain(s.split(' ').find(t=>t.includes('['))).replace(/[.,!?]/g,''):vsPlain(s);q.sen=sen;q.w='Doplň i, í, y alebo ý';q.opt=OPT4;q.ch=[0,1,2,3];q.ans=OPT4.indexOf(l);q.t='vs:'+(sen?'s:':'w:')+vsPlain(s);
+    q.ex=(sel(l)?`Píšeme ${l}. „${tok}“ je vybrané alebo príbuzné slovo po ${L}.`:`Píšeme ${l}. „${tok}“ nie je vybrané slovo.`)+(VNOTE[tok.toLowerCase()]?' '+VNOTE[tok.toLowerCase()]:'')}
+  q.s=s;return q}
+const vsPic=(q,fill)=>`<div class="vsw${q.sen?' sen':vsPlain(q.s).length>10?' lg':''}">${q.yn?(fill?vsShow(q.s,true):esc(vsPlain(q.s))):vsShow(q.s,fill)}</div>`;
+function vsLetters(p){const l=learn(p);return head('Vybrané slová','profile')+`<p class="muted small" style="margin:0;text-align:center">Vyber si písmeno. Najprv si slová prečítaj, potom skús tréning.</p>
+  <div class="tgrid">${VSL.map(L=>`<button class="btn ${l.m['vs'+L]?'':'white'}" data-act="govsp" data-l="${L}">${L}<small>${l.m['vs'+L]?'🏅 viem':l.b['vs'+L]!=null?'naj '+l.b['vs'+L]+' z 10':VS[L].w.length+' slov'}</small></button>`).join('')}</div>
+  <p class="muted small" style="margin:0;text-align:center">Medailu 🏅 získaš za 10 správnych odpovedí z 10 v tréningu.</p>`}
+function vsPage(p){const L=VSC,V=VS[L],l=learn(p),ch=(a,c)=>`<div class="chipw${c||''}">${a.map(s=>`<span>${vsShow(s,true)}</span>`).join('')}</div>`;
+  return head('Vybrané slová po '+L,'govs')+`<section class="panel"><p class="tip">Po ${L} píšeme y alebo ý v týchto slovách a vo všetkých slovách, ktoré sú od nich odvodené.</p>
+  ${ch(V.w)}<p class="sech">Príbuzné slová, tiež s y</p>${ch(V.d)}
+  ${V.p.length?`<p class="sech">Pozor na dvojice</p><div class="chipw">${V.p.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+  <p class="sech">Tu sa píše i, nie sú to vybrané slová</p>${ch(V.n,' no')}</section>
+  <button class="btn" data-act="vsdrill" data-l="${L}">Tréning ${L} ${l.m['vs'+L]?'🏅':''}</button>
+  <div class="row2"><button class="btn white" data-act="govsp" data-l="${VSL[(VSL.indexOf(L)+VSL.length-1)%VSL.length]}">← ${VSL[(VSL.indexOf(L)+VSL.length-1)%VSL.length]}</button><button class="btn white" data-act="govsp" data-l="${VSL[(VSL.indexOf(L)+1)%VSL.length]}">${VSL[(VSL.indexOf(L)+1)%VSL.length]} →</button></div>`}
+let VSC='B';
+function vsDrill(L){VSC=L;const p=S.profiles[cur];Q=makeQuiz('vs',{vs:{on:true,let:[L]}},p);Q.cat='vsl';Q.learn=L;go('quiz')}
+
 /* ---- ucenie (Ninka): nasobilka a stovky, bez hviezdiciek ---- */
 let ptab='kviz',L={n:6,hide:false,rev:{}},D=null;
 const TIPS={2:'Krát dva je číslo plus to isté číslo. 2 × 7 = 7 + 7 = 14.',3:'Sčítaj číslice výsledku. Vždy vyjde 3, 6 alebo 9. Napríklad 3 × 8 = 24 a 2 + 4 = 6.',4:'Krát štyri: zdvojnásob a ešte raz zdvojnásob. 4 × 6: 6, 12, 24.',5:'Výsledok sa vždy končí na 0 alebo na 5.',6:'Krát šesť: vynásob piatimi a pripočítaj číslo ešte raz. 6 × 7 = 35 + 7 = 42.',7:'Sedmička je najťažšia, preto si ju opakuj najčastejšie. Pomôcka: 7 × 8 = 56, lebo 5, 6, 7, 8 idú za sebou.',8:'Krát osem: zdvojnásob trikrát. 8 × 3: 3, 6, 12, 24.',9:'Krát deväť: vynásob desiatimi a odpočítaj číslo. 9 × 6 = 60 − 6 = 54. Číslice výsledku dajú spolu vždy 9.',10:'Krát desať: k číslu pripíš nulu. 10 × 7 = 70.'};
@@ -479,6 +517,7 @@ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[
 function learnMenu(p){const l=learn(p),got=[2,3,4,5,6,7,8,9,10].filter(n=>l.m[n]).length;
   return`<p class="muted small" style="margin:0;text-align:center">Tu sa učíš. Hviezdičky sú v kvíze, tu zbieraš medaily.</p>
   <div class="stack"><button class="btn cat" data-act="gotabs"><span class="big">×</span><span class="grow">Násobilka<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Medaily: ${got} z 9</small></span></button>
+  <button class="btn cat" data-act="govs"><span class="big">y / i</span><span class="grow">Vybrané slová<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Medaily: ${VSL.filter(L=>l.m['vs'+L]).length} z ${VSL.length}</small></span></button>
   <button class="btn cat" data-act="gohun"><span class="big">100</span><span class="grow">Stovky do 1000<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${l.m.hun?'Medaila získaná 🏅':'Sčítanie stoviek a čísla po sebe'}</small></span></button></div>`}
 function tabsView(p){const l=learn(p),todo=[6,7,8,9,10],left=todo.filter(n=>!l.m[n]);
   return head('Násobilka','profile')+`<div class="rule" style="display:block;text-align:center">${left.length?'Tvoja úloha: naučiť sa '+left.join(', ')+'.':'Všetky medaily máš. Opakuj, nech to nezabudneš.'}</div>
@@ -521,15 +560,16 @@ function dNext(){if(view!=='drill'||!D)return;D.i++;D.lock=false;D.fb=null;D.inp
   if(D.i<D.qs.length)return render();
   const p=S.profiles[cur],l=learn(p),key=D.k==='tab'?D.n:'hun';l.c[key]=(l.c[key]||0)+1;l.b[key]=Math.max(l.b[key]||0,D.first);D.medal=D.first===10&&!l.m[key];if(D.first===10)l.m[key]=today();
   const dd=day(p);dd.l=(dd.l||0)+1;save(cur);go('dres');if(D.first===10&&S.settings.sfx!==false)beat()}
-function dresView(p){const ten=D.first===10,nm=D.k==='tab'?'násobilku '+D.n:'stovky';
+function dresView(p){const ten=D.first===10,nm=D.k==='tab'?'násobilku '+D.n:D.k==='vs'?'vybrané slová po '+D.n:'stovky';
+  if(D.k==='vs')return`<h2 style="text-align:center">${ten?'Medaila! 🏅':'Tréning hotový'}</h2><div class="jen big ${ten?'hop':''}" style="margin:0 auto">${jenny()}</div><p class="lead" style="text-align:center">${D.first} z 10 na prvý pokus</p><p class="muted" style="text-align:center;margin:0">${ten?'Vieš '+nm+'. Zajtra si ich zopakuj.':'Prečítaj si slová ešte raz a skús to znova.'}</p><button class="btn" data-act="vsdrill" data-l="${D.n}">Ešte raz</button><button class="btn white" data-act="govsp" data-l="${D.n}">Späť k slovám</button><button class="btn white" data-act="govs">Iné písmeno</button>`;
   return`<h2 style="text-align:center">${ten?'Medaila! 🏅':'Tréning hotový'}</h2><div class="jen big ${ten?'hop':''}" style="margin:0 auto">${jenny()}</div>
   <p class="lead" style="text-align:center">${D.first} z 10 na prvý pokus</p>
   <p class="muted" style="text-align:center;margin:0">${ten?'Vieš '+nm+' naspamäť. Zajtra si to zopakuj, nech ti to ostane.':D.first>=7?'Už len kúsok. Pozri si ešte raz tie, čo ti nešli, a skús to znova.':'Vráť sa k tabuľke, prečítaj si ju nahlas a skús to znova.'}</p>
   <button class="btn" data-act="drill" data-k="${D.k}">Ešte raz</button>
   <button class="btn white" data-act="${D.k==='tab'?'gotab':'gohun'}" data-n="${D.n}">${D.k==='tab'?'Späť k tabuľke':'Späť k učeniu'}</button>
   ${D.k==='tab'?`<button class="btn white" data-act="gotabs">Iné číslo</button>`:''}`}
-function learnLine(q){const l=q.learn||{};if(q.mode!=='type')return'';const m=[2,3,4,5,6,7,8,9,10].filter(n=>l.m&&l.m[n]),c=Object.values(l.c||{}).reduce((a,b)=>a+b,0),bs=[6,7,8,9,10].map(n=>n+': '+((l.b||{})[n]!=null?l.b[n]+'/10':'–')).join(', ');
-  const hd=((q.days||{})[today()]||{}).h||0;return`<div>Nápovedy použité dnes: <b>${hd}</b>.</div><div>Učenie: tréningov spolu <b>${c}</b>. Medaily za násobilku: <b>${m.length?m.join(', '):'zatiaľ žiadna'}</b>${l.m&&l.m.hun?', stovky 🏅':''}.<br>Najlepší výsledok 6 až 10: ${bs}.</div>`}
+function learnLine(q){const l=q.learn||{};if(q.mode!=='type')return'';const vm=VSL.filter(L=>l.m&&l.m['vs'+L]),m=[2,3,4,5,6,7,8,9,10].filter(n=>l.m&&l.m[n]),c=Object.values(l.c||{}).reduce((a,b)=>a+b,0),bs=[6,7,8,9,10].map(n=>n+': '+((l.b||{})[n]!=null?l.b[n]+'/10':'–')).join(', ');
+  const hd=((q.days||{})[today()]||{}).h||0;return`<div>Nápovedy použité dnes: <b>${hd}</b>.</div><div>Učenie: tréningov spolu <b>${c}</b>. Medaily za násobilku: <b>${m.length?m.join(', '):'zatiaľ žiadna'}</b>${l.m&&l.m.hun?', stovky 🏅':''}. Medaily za vybrané slová: <b>${vm.length?vm.join(', '):'zatiaľ žiadna'}</b>.<br>Najlepší výsledok 6 až 10: ${bs}.</div>`}
 
 /* ---- obrazovky ---- */
 let view='home',cur=null,Q=null,pin='',pinMsg='',armed=null,reveal=null,savedMsg='';
@@ -565,9 +605,9 @@ function render(){
     const typed=q.inp==='type',SG={'-1':'&lt;','0':'=','1':'&gt;'},shown=Q.lock?(q.k==='cmp'?SG[q.ans]:q.opt?q.opt[q.ans]:q.ans):(typed?(Q.input||'&nbsp;'):'?');
     app.innerHTML=`<div class="row"><button class="btn white icon" data-act="quit" aria-label="Ukončiť">✕</button><div class="dots" aria-label="Príklad ${Q.i+1} z 10">${dots}</div>${p.speak&&p.mode==='pick'?`<button class="btn white icon" data-act="repeat" aria-label="Prečítať znova">🔊</button>`:''}</div>
     ${hud(p,Q.lock&&q.done===2)}
-    <div class="panel">${q.w?`<p class="word${q.bd||q.pic?' sm':''}">${esc(q.w)}</p>${q.pic||''}${q.bd?boardHtml(q):''}${(typed||Q.lock)&&!q.bd?((Q.hint===2||Q.sol)&&p.mode==='type'&&isCol(q)?colHtml(q,shown):`<div class="eq" style="padding:6px"><em>${shown}</em></div>`):''}`:p.mode==='type'&&isCol(q)?`<p class="lab">${q.t} = ?</p>${colHtml(q,shown)}`:`<div class="eq" style="font-size:${(q.t+q.ans).length>12?34:(q.t+q.ans).length>8?44:56}px">${q.pre}<em>${shown}</em>${q.post}</div>`}</div>
-    <div class="jrow" style="align-items:center"><div class="jen sm ${Q.fb&&Q.fb.ok?'hop':''}">${jenny({tongue:!(Q.fb&&!Q.fb.ok)})}</div><div class="fb ${Q.sol?'hint':Q.fb?(Q.fb.ok?'ok':'no'):Q.hint===2?'hint':''}" style="flex:1;text-align:left;min-height:0" aria-live="polite">${Q.sol?esc('Takto sa to počíta. '+explainOf(q)):Q.fb?esc(Q.fb.t):Q.hint===2?esc(hintOf(q)):''}</div>${Q.hint===1&&!Q.lock?`<button class="btn star hbtn" data-act="hint">💡 Nápoveda<small style="display:block;font:800 11px/1.2 var(--body)">bez ★</small></button>`:Q.hint===2&&!Q.lock?`<button class="btn white hbtn" data-act="showsol">Ukázať<small style="display:block;font:800 11px/1.2 var(--body)">výsledok</small></button>`:''}</div>
-    ${q.bd?(q.bd.free&&!Q.lock?`<button class="btn white" style="font-size:18px" data-act="bclear">Zmazať a skúsiť znova</button>`:''):!typed?`<div class="choices${q.ch.length===4?' c4':''}${q.tx?' tx':''}">${q.ch.map((c,n)=>`<button class="btn" data-ans="${c}" ${q.wrong.includes(c)||Q.lock?'disabled':''}>${q.abc?`<small>${'ABCD'[n]}</small>`:q.k==='cmp'?`<small>${['menšie','rovná sa','väčšie'][n]}</small>`:''}${q.k==='cmp'?SG[c]:q.opt?q.opt[c]:c}</button>`).join('')}</div>`:Q.sol?`<button class="btn" data-act="solnext">Rozumiem, ďalej</button>`:keypad(true)}`;
+    <div class="panel">${q.w?`<p class="word${q.bd||q.pic||q.k==='vs'?' sm':''}">${esc(q.w)}</p>${q.k==='vs'?vsPic(q,Q.lock):q.pic||''}${q.bd?boardHtml(q):''}${(typed||Q.lock)&&!q.bd&&q.k!=='vs'?((Q.hint===2||Q.sol)&&p.mode==='type'&&isCol(q)?colHtml(q,shown):`<div class="eq" style="padding:6px"><em>${shown}</em></div>`):''}`:p.mode==='type'&&isCol(q)?`<p class="lab">${q.t} = ?</p>${colHtml(q,shown)}`:`<div class="eq" style="font-size:${(q.t+q.ans).length>12?34:(q.t+q.ans).length>8?44:56}px">${q.pre}<em>${shown}</em>${q.post}</div>`}</div>
+    <div class="jrow" style="align-items:center"><div class="jen sm ${Q.fb&&Q.fb.ok?'hop':''}">${jenny({tongue:!(Q.fb&&!Q.fb.ok)})}</div><div class="fb ${Q.sol?'hint':Q.fb?(Q.fb.ok?'ok':'no'):Q.hint===2?'hint':''}" style="flex:1;text-align:left;min-height:0" aria-live="polite">${Q.sol?esc(q.k==='vs'?q.ex:'Takto sa to počíta. '+explainOf(q)):Q.fb?esc(Q.fb.t):Q.hint===2?esc(hintOf(q)):''}</div>${Q.hint===1&&!Q.lock?`<button class="btn star hbtn" data-act="hint">💡 Nápoveda<small style="display:block;font:800 11px/1.2 var(--body)">bez ★</small></button>`:Q.hint===2&&!Q.lock?`<button class="btn white hbtn" data-act="showsol">Ukázať<small style="display:block;font:800 11px/1.2 var(--body)">výsledok</small></button>`:''}</div>
+    ${q.bd?(q.bd.free&&!Q.lock?`<button class="btn white" style="font-size:18px" data-act="bclear">Zmazať a skúsiť znova</button>`:''):Q.sol?`<button class="btn" data-act="solnext">Rozumiem, ďalej</button>`:!typed?`<div class="choices${q.ch.length===4?' c4':q.ch.length===2?' c2':''}${q.tx?' tx':''}">${q.ch.map((c,n)=>`<button class="btn" data-ans="${c}" ${q.wrong.includes(c)||Q.lock?'disabled':''}>${q.abc?`<small>${'ABCD'[n]}</small>`:q.k==='cmp'?`<small>${['menšie','rovná sa','väčšie'][n]}</small>`:''}${q.k==='cmp'?SG[c]:q.opt?q.opt[c]:c}</button>`).join('')}</div>`:Q.sol?`<button class="btn" data-act="solnext">Rozumiem, ďalej</button>`:keypad(true)}`;
   }
   else if(view==='result'){
     const day=Q.cat==='day',dy=daily(p),R=dRounds();
@@ -590,6 +630,8 @@ function render(){
   else if(view==='games')app.innerHTML=gamesView(p);
   else if(view==='game')app.innerHTML=gameView(p);
   else if(view==='gres')app.innerHTML=gresView(p);
+  else if(view==='vsl')app.innerHTML=vsLetters(p);
+  else if(view==='vsp')app.innerHTML=vsPage(p);
   else if(view==='tabs')app.innerHTML=tabsView(p);
   else if(view==='tab')app.innerHTML=tabView(p);
   else if(view==='hun')app.innerHTML=hunView(p);
@@ -642,7 +684,8 @@ function cfgForm(id,c){
   <div class="topic">${on('sub','Odčítanie')}<label class="f">Rozsah ${sel('sub')}</label></div>
   <div class="topic">${on('mul','Násobilka')}<span class="small">Ktoré násobky:</span>${chips('mul')}</div>
   <div class="topic">${on('div','Delenie')}<span class="small">Delenie číslami:</span>${chips('div')}</div>
-  <div class="topic">${on('word','Slovné úlohy')}<span class="muted small">Tvoria sa zo zapnutých okruhov a ich rozsahov.</span></div>`;
+  <div class="topic">${on('word','Slovné úlohy')}<span class="muted small">Tvoria sa zo zapnutých okruhov a ich rozsahov.</span></div>
+  <div class="topic">${on('vs','Vybrané slová')}<span class="small">Písmená v teste:</span><div class="chips">${VSL.map(L=>`<label><input type="checkbox" id="cfg-${id}-vs-${L}" ${c.vs.let.includes(L)?'checked':''}>${L}</label>`).join('')}</div></div>`;
 }
 function readCfg(id){
   const g=x=>document.getElementById('cfg-'+id+'-'+x),c=DEFCFG();
@@ -650,6 +693,7 @@ function readCfg(id){
   for(const k of['add','sub']){c[k].on=g(k).checked;c[k].max=+g(k+'max').value||100}
   for(const k of['mul','div']){c[k].tabs=ALLT.filter(n=>g(k+'-'+n).checked);c[k].on=g(k).checked&&c[k].tabs.length>0;if(!c[k].tabs.length)c[k].tabs=[2]}
   c.word.on=g('word').checked;
+  if(g('vs')){c.vs.let=VSL.filter(L=>g('vs-'+L).checked);c.vs.on=g('vs').checked&&c.vs.let.length>0;if(!c.vs.let.length)c.vs.let=['B']}
   if(!['add','sub','mul','div'].some(k=>c[k].on))c.add.on=true;
   return c;
 }
@@ -699,7 +743,7 @@ function answer(v){
   if(v===q.ans){
     Q.lock=true;const first=q.wrong.length===0&&!q.help;
     const s=p.stats[Q.cat]=p.stats[Q.cat]||{q:0,first:0,quiz:0};s.q++;const dd=day(p);dd.q++;
-    if(first){const w=Q.cat==='day'?0:1;Q.first++;Q.stars+=w;p.stars+=w;s.first++;dd.ok++}
+    if(first){const w=Q.cat==='day'||Q.learn?0:1;Q.first++;Q.stars+=w;p.stars+=w;s.first++;dd.ok++}
     q.done=first?2:1;
     const words=['Výborne!',p.g==='f'?'Šikovná!':'Šikovný!','Skvelé!','Paráda!','Presne tak!','Super, ide ti to!','Bomba!','To je ono!'];
     Q.streak=first?(Q.streak||0)+1:0;
@@ -714,6 +758,7 @@ function answer(v){
   }else{
     const R=[['retry','Nevadí, skús to ešte raz.'],['r2','Nič sa nedeje, skús to znova.'],['r3','Skoro! Ešte raz a pomaly.'],['r4','Aj chyba je dobrá, tak sa učíme. Skús to ešte raz.']],x=R[r(0,3)];
     q.wrong.push(v);Q.input='';Q.streak=0;
+    if(q.k==='vs')return showSol();
     if(q.wrong.length>=3&&p.mode==='type'&&['add','sub','mul','div'].includes(q.k))return showSol();
     if(q.wrong.length>=3){
       Q.lock=true;q.done=1;const s=p.stats[Q.cat]=p.stats[Q.cat]||{q:0,first:0,quiz:0};s.q++;day(p).q++;
@@ -730,6 +775,7 @@ function next(){
   if(Q.i<10){armHint();render();sayQ();return}
   clearTimeout(hT);
   const p=S.profiles[cur];p.stats[Q.cat].quiz++;
+  if(Q.learn){const l=learn(p),key='vs'+Q.learn;l.c[key]=(l.c[key]||0)+1;l.b[key]=Math.max(l.b[key]||0,Q.first);if(Q.first===10)l.m[key]=today();D={k:'vs',n:Q.learn,first:Q.first};save(cur);go('dres');if(Q.first===10&&S.settings.sfx!==false)beat();return}
   if(Q.cat==='day'){const dy=daily(p),m=mins(p),cap=S.settings.cap;dy.r++;dy.f+=Q.first;
     if(dy.r>=dRounds()){dy.done=true;dy.ok=dy.f>=dNeed();dy.gain=dy.ok?Math.max(0,cap-m.e):Math.max(0,Math.min(cap-m.e,Math.floor(dy.f/10)*mp(p)));m.e+=dy.gain}}
   save(cur);go('result');if(S.settings.sfx!==false)(fxOf(p)==='goal'?cheer:beat)();
@@ -938,6 +984,9 @@ app.addEventListener('click',e=>{
   if(a==='play')return startGame(b.dataset.g);
   if(a==='gthrow')return gThrow();
   if(a==='gquit'){gClear();if(G&&G.test){G={test:true};return go('games')}G=null;return go('profile')}
+  if(a==='govs'){D=null;return go('vsl')}
+  if(a==='govsp'){D=null;VSC=b.dataset.l||VSC;return go('vsp')}
+  if(a==='vsdrill')return vsDrill(b.dataset.l||VSC);
   if(a==='ptab'){ptab=b.dataset.t;return render()}
   if(a==='gotabs'){D=null;return go('tabs')}
   if(a==='gotab'){D=null;L={n:+b.dataset.n||L.n,hide:false,rev:{}};return go('tab')}
@@ -970,7 +1019,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261221214205';
+const BUILD='20261221215722';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
