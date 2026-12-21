@@ -179,7 +179,7 @@ const THEMES={
 const CATS={
   pick:[{id:'p10',big:'1–10',t:'Počítam do 10'},{id:'p20',big:'1–20',t:'Počítam do 20'},{id:'w10',big:'🦖 10',t:'Slovné úlohy do 10'},{id:'log',big:'🧩',t:'Hádanky'}],
 };
-const CATNAME={p10:'Počítam do 10',p20:'Počítam do 20',mix:'Tréning dňa',all:'Kombinácia všetkého',day:'Tréning dňa',cmp:'Väčšie, menšie, rovná sa',log:'Hádanky',w10:'Slovné úlohy do 10',w20:'Slovné úlohy do 20',add:'Sčítanie',sub:'Odčítanie',mul:'Násobilka',div:'Delenie',word:'Slovné úlohy',t20:'Sčítanie a odčítanie do 20',t100:'Sčítanie a odčítanie do 100'};
+const CATNAME={md:'Násobenie a delenie',p10:'Počítam do 10',p20:'Počítam do 20',mix:'Tréning dňa',all:'Kombinácia všetkého',day:'Tréning dňa',cmp:'Väčšie, menšie, rovná sa',log:'Hádanky',w10:'Slovné úlohy do 10',w20:'Slovné úlohy do 20',add:'Sčítanie',sub:'Odčítanie',mul:'Násobilka',div:'Delenie',word:'Slovné úlohy',t20:'Sčítanie a odčítanie do 20',t100:'Sčítanie a odčítanie do 100'};
 const ALLT=[1,2,3,4,5,6,7,8,9,10],RANGES=[20,100,1000,10000];
 const DEFCFG=()=>({add:{on:true,max:100},sub:{on:true,max:100},mul:{on:true,tabs:[2,3,4,5,6,7,8,9,10]},div:{on:true,tabs:[2,3,4,5,6,7,8,9,10]},word:{on:true}});
 const dRounds=()=>S.settings.dRounds||4,dPct=()=>S.settings.dPct==null?75:S.settings.dPct,dNeed=()=>Math.ceil(dRounds()*10*dPct()/100);
@@ -191,8 +191,8 @@ function cats(p){
   const c=cfgOf(p),o=[];
   if(c.add.on)o.push({id:'add',big:'+',t:'Sčítanie do '+c.add.max});
   if(c.sub.on)o.push({id:'sub',big:'−',t:'Odčítanie do '+c.sub.max});
-  if(c.mul.on)o.push({id:'mul',big:'×',t:'Násobilka: '+c.mul.tabs.join(', ')});
-  if(c.div.on)o.push({id:'div',big:':',t:'Delenie číslami: '+c.div.tabs.join(', ')});
+  if(c.mul.on||c.div.on){const tb=[...new Set([].concat(c.mul.on?c.mul.tabs:[],c.div.on?c.div.tabs:[]))].sort((a,b)=>a-b);
+    o.push({id:'md',big:'× :',t:c.mul.on&&c.div.on?'Násobenie a delenie':c.mul.on?'Násobenie':'Delenie',s:'Čísla: '+tb.join(', ')})}
   if(c.word.on)o.push({id:'word',big:'Aa',t:'Slovné úlohy'});
   o.push({id:'mix',big:'★',t:'Tréning dňa',s:'10 príkladov zo zapnutých okruhov'});
   return o;
@@ -386,6 +386,7 @@ function one(cat,c){
   if(cat==='p20'||cat==='t20')return addsub(20);
   if(cat==='t100')return addsub(100);
   if(cat==='word')return wordQ(c);
+  if(cat==='md'){const ks=['mul','div'].filter(k=>c[k].on);return base(ks.length?pick(ks):'mul',c)}
   if(cat==='mix'){const ks=['add','sub','mul','div','word'].filter(k=>c[k].on);return one(ks.length?pick(ks):'add',c)}
   return base(cat,c);
 }
