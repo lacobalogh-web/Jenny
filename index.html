@@ -165,6 +165,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;animation:twi
 html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg1);z-index:60;pointer-events:none}
 .choices.c4{grid-template-columns:repeat(2,1fr);gap:10px}.choices.c4 .btn{padding:12px 0;font-size:44px}
 @media (max-height:720px){.choices.c4 .btn{padding:8px 0;font-size:38px}}
+
+/* ucenie */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seg .btn{font-size:20px;padding:12px 6px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tgrid .btn{padding:12px 4px;font-size:34px}
+.tgrid .btn small{display:block;font:800 13px/1.2 var(--body);margin-top:4px;opacity:.95}
+.tgrid .btn.todo{background:#FFC531;color:var(--ink)}
+.ttab{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.ttab button{background:#F1F3FF;border:0;border-radius:12px;padding:9px 4px;font:800 20px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttab button b{color:var(--c)}
+.tip{background:#FFF4CC;border-radius:12px;padding:10px 12px;font:600 15px/1.35 var(--body);color:var(--ink);margin:0}
+.lab{font:800 16px/1.2 var(--body);color:var(--muted);text-align:center;margin:0}
+.nline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.nline span{background:#F1F3FF;border-radius:10px;padding:6px 8px;font:800 15px/1 var(--display);color:var(--ink)}
+.les{margin:0;font:600 16px/1.4 var(--body);color:var(--ink)}.les b{color:var(--c)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 .btn{font-size:18px;padding:12px 6px}
 </style>
 </head>
 <body>
@@ -395,9 +409,9 @@ function one(cat,c){
 function makeQuiz(cat,c,p){
   const qs=[],seen={},kid=p&&p.mode==='pick',recent=kid?(p.recent||[]):[];
   let dk=['add','sub','mul','div','word'].filter(k=>c[k]&&c[k].on);if(!dk.length)dk=['add'];for(let i=dk.length-1;i>0;i--){const j=r(0,i);[dk[i],dk[j]]=[dk[j],dk[i]]}
-  let pool=null;if(cat==='w10'||cat==='w20'||cat==='log'){pool=(cat==='log'?LG:RW[cat]).map((e,i)=>i);for(let i=pool.length-1;i>0;i--){const j=r(0,i);[pool[i],pool[j]]=[pool[j],pool[i]]}pool.sort((x,y)=>recent.includes(cat+':'+x)-recent.includes(cat+':'+y))}
+  let pool=null;if(cat==='w10'||cat==='w20'||cat==='log'){pool=(cat==='log'?LG:RW[cat]).map((e,i)=>i);for(let i=pool.length-1;i>0;i--){const j=r(0,i);[pool[i],pool[j]]=[pool[j],pool[i]]}const hs=(p&&p.hist)||recent;pool.sort((x,y)=>hs.lastIndexOf(cat+':'+x)-hs.lastIndexOf(cat+':'+y))}
   while(qs.length<10){let q,n=0;
-    do{q=pool?(cat==='log'?lgQ(pool[(qs.length+n)%pool.length]):rwQ(cat,pool[(qs.length+n)%pool.length])):cat==='cmp'?cmpQ():(kid&&(cat==='p10'||cat==='p20'))?(x=>x<.07?cmpQ(cat==='p10'?10:20):x<.28?missQ():one(cat,c))(Math.random()):one(cat==='day'?dk[qs.length%dk.length]:cat==='all'?'mix':cat,c)}while((seen[q.t]||(n<15&&recent.includes(q.t)))&&++n<40);
+    do{q=pool?(cat==='log'?lgQ(pool[(qs.length+n)%pool.length]):rwQ(cat,pool[(qs.length+n)%pool.length])):cat==='cmp'?cmpQ():(kid&&(cat==='p10'||cat==='p20'))?(x=>x<.07?cmpQ(cat==='p10'?10:20):x<.28?missQ():one(cat,c))(Math.random()):one(cat==='day'?dk[qs.length%dk.length]:cat==='all'?'mix':cat,c)}while((seen[q.t]||(!pool&&n<15&&recent.includes(q.t)))&&++n<40);
     seen[q.t]=1;
     if(!q.pre&&!q.w){q.pre=q.t+' = ';q.post=''}
     if(!q.inp)q.inp=!kid?'type':Math.random()<.4?'type':'pick';
@@ -405,9 +419,70 @@ function makeQuiz(cat,c,p){
     for(let i=set.length-1;i>0;i--){const j=r(0,i);[set[i],set[j]]=[set[j],set[i]]}
     q.ch=set}
     q.wrong=[];q.done=0;qs.push(q)}
-  if(kid){p.recent=recent.concat(qs.map(q=>q.t)).slice(-45)}
+  if(kid){p.recent=recent.concat(qs.map(q=>q.t)).slice(-45);if(pool){const ks=qs.map(q=>q.t);p.hist=(p.hist||recent.filter(k=>/^(w10|w20|log):/.test(k))).filter(k=>!ks.includes(k)).concat(ks).slice(-400)}}
   return{cat,i:0,qs,first:0,stars:0,input:'',fb:null,lock:false};
 }
+
+
+/* ---- ucenie (Ninka): nasobilka a stovky, bez hviezdiciek ---- */
+let ptab='kviz',L={n:6,hide:false,rev:{}},D=null;
+const TIPS={2:'Krát dva je číslo plus to isté číslo. 2 × 7 = 7 + 7 = 14.',3:'Sčítaj číslice výsledku. Vždy vyjde 3, 6 alebo 9. Napríklad 3 × 8 = 24 a 2 + 4 = 6.',4:'Krát štyri: zdvojnásob a ešte raz zdvojnásob. 4 × 6: 6, 12, 24.',5:'Výsledok sa vždy končí na 0 alebo na 5.',6:'Krát šesť: vynásob piatimi a pripočítaj číslo ešte raz. 6 × 7 = 35 + 7 = 42.',7:'Sedmička je najťažšia, preto si ju opakuj najčastejšie. Pomôcka: 7 × 8 = 56, lebo 5, 6, 7, 8 idú za sebou.',8:'Krát osem: zdvojnásob trikrát. 8 × 3: 3, 6, 12, 24.',9:'Krát deväť: vynásob desiatimi a odpočítaj číslo. 9 × 6 = 60 − 6 = 54. Číslice výsledku dajú spolu vždy 9.',10:'Krát desať: k číslu pripíš nulu. 10 × 7 = 70.'};
+const learn=p=>{p.learn=p.learn||{};for(const k of['m','b','c'])p.learn[k]=p.learn[k]||{};return p.learn};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function learnMenu(p){const l=learn(p),got=[2,3,4,5,6,7,8,9,10].filter(n=>l.m[n]).length;
+  return`<p class="muted small" style="margin:0;text-align:center">Tu sa učíš. Hviezdičky sú v kvíze, tu zbieraš medaily.</p>
+  <div class="stack"><button class="btn cat" data-act="gotabs"><span class="big">×</span><span class="grow">Násobilka<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Medaily: ${got} z 9</small></span></button>
+  <button class="btn cat" data-act="gohun"><span class="big">100</span><span class="grow">Stovky do 1000<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${l.m.hun?'Medaila získaná 🏅':'Sčítanie stoviek a čísla po sebe'}</small></span></button></div>`}
+function tabsView(p){const l=learn(p),todo=[6,7,8,9,10],left=todo.filter(n=>!l.m[n]);
+  return head('Násobilka','profile')+`<div class="rule" style="display:block;text-align:center">${left.length?'Tvoja úloha: naučiť sa '+left.join(', ')+'.':'Všetky medaily máš. Opakuj, nech to nezabudneš.'}</div>
+  <div class="tgrid">${[2,3,4,5,6,7,8,9,10].map(n=>`<button class="btn ${l.m[n]?'':n>=6?'todo':'white'}" data-act="gotab" data-n="${n}">${n}<small>${l.m[n]?'🏅 viem':l.b[n]!=null?'naj '+l.b[n]+' z 10':n>=6?'učiť sa':'zopakovať'}</small></button>`).join('')}</div>
+  <p class="muted small" style="margin:0;text-align:center">Medailu 🏅 získaš, keď v tréningu dáš všetkých 10 príkladov na prvý pokus.</p>`}
+function tabView(p){const n=L.n,l=learn(p);
+  return head('Násobilka '+n,'gotabs')+`<section class="panel"><p class="tip">${TIPS[n]}</p>
+  <div class="ttab">${[1,2,3,4,5,6,7,8,9,10].map(b=>`<button data-act="rev" data-b="${b}">${n} × ${b} = <b>${L.hide&&!L.rev[b]?'?':n*b}</b></button>`).join('')}</div>
+  <p class="lab">${L.hide?'Povedz si výsledok a ťukni na príklad, či máš pravdu.':'Prečítaj si ju nahlas dvakrát. Potom výsledky zakry.'}</p>
+  <button class="btn white" style="font-size:18px" data-act="hide">${L.hide?'Ukázať výsledky':'Zakryť výsledky'}</button></section>
+  <button class="btn" data-act="drill" data-k="tab">Tréning ${n} ${l.m[n]?'🏅':''}</button>
+  <div class="row2"><button class="btn white" data-act="gotab" data-n="${n>2?n-1:10}">← ${n>2?n-1:10}</button><button class="btn white" data-act="gotab" data-n="${n<10?n+1:2}">${n<10?n+1:2} →</button></div>`}
+function hunView(p){const l=learn(p);
+  return head('Stovky do 1000','profile')+`<section class="panel">
+  <p class="les">Stovky sa počítajú rovnako ako malé čísla. <b>1 + 2 = 3</b>, takže <b>100 + 200 = 300</b>. A <b>9 − 4 = 5</b>, takže <b>900 − 400 = 500</b>.</p>
+  <div class="nline">${[100,200,300,400,500,600,700,800,900,1000].map(x=>`<span>${x}</span>`).join('')}</div>
+  <p class="les">Desať stoviek je <b>tisíc</b>.</p>
+  <p class="les">Čísla idú za sebou stále rovnako: po <b>150</b> nasleduje <b>151</b>, po <b>199</b> nasleduje <b>200</b>, po <b>999</b> nasleduje <b>1000</b>.</p>
+  <p class="les">Po desiatkach: <b>150, 160, 170, 180</b>. Po stovkách: <b>200, 300, 400, 500</b>.</p>
+  <p class="les">Stovky a desiatky spolu: <b>300 + 40 = 340</b>.</p></section>
+  <button class="btn" data-act="drill" data-k="hun">Tréning stoviek ${l.m.hun?'🏅':''}</button>`}
+function hunSet(){const o=[],seen={},add=q=>{const k=q.lab+q.t;if(!seen[k]){seen[k]=1;o.push(q)}};
+  while(o.length<3){const a=r(1,8),b=r(1,9-a);add({lab:'Vypočítaj',t:a*100+' + '+b*100+' =',ans:(a+b)*100})}
+  while(o.length<5){const a=r(2,10),b=r(1,a-1);add({lab:'Vypočítaj',t:a*100+' − '+b*100+' =',ans:(a-b)*100})}
+  while(o.length<6){const x=pick([r(100,998),r(1,9)*100+99,r(1,8)*100+r(1,9)*10+9]);add({lab:'Ktoré číslo nasleduje hneď po čísle '+x+'?',t:'',big:1,ans:x+1})}
+  while(o.length<7){const x=pick([r(101,999),r(2,10)*100]);add({lab:'Ktoré číslo je tesne pred číslom '+x+'?',t:'',big:1,ans:x-1})}
+  while(o.length<9){const st=pick([10,100,50]),a=st===100?r(1,6)*100:st===50?r(2,15)*50:r(10,95)*10;add({lab:'Pokračuj v rade',t:a+', '+(a+st)+', '+(a+2*st)+',',ans:a+3*st})}
+  while(o.length<10){const a=r(1,9)*100,b=r(1,9)*10;add({lab:'Vypočítaj',t:a+' + '+b+' =',ans:a+b})}
+  return shuf(o)}
+function startDrill(k){const n=L.n;D={k,n,qs:k==='tab'?shuf([1,2,3,4,5,6,7,8,9,10].map(b=>({lab:'',t:n+' × '+b+' =',ans:n*b}))):hunSet(),i:0,first:0,input:'',fb:null,lock:false};go('drill')}
+function drillView(){const q=D.qs[D.i],shown=D.lock?q.ans:(D.input||'&nbsp;'),len=(q.t+q.ans).length;
+  return`<div class="row"><button class="btn white icon" data-act="${D.k==='tab'?'gotab':'gohun'}" data-n="${D.n}" aria-label="Ukončiť">✕</button><div class="grow" style="text-align:center;font:800 18px var(--display)">${D.k==='tab'?'Tréning '+D.n:'Tréning stoviek'} &nbsp; ${Math.min(D.i+1,D.qs.length)} / ${D.qs.length}</div></div>
+  <div class="panel">${q.lab?`<p class="lab"${q.big?' style="font-size:20px;color:var(--ink)"':''}>${q.lab}</p>`:''}<div class="eq" style="font-size:${len>16?28:len>11?36:len>8?46:56}px">${q.t} <em>${shown}</em></div></div>
+  <div class="jrow" style="align-items:center"><div class="jen sm ${D.fb&&D.fb.ok?'hop':''}">${jenny({tongue:!(D.fb&&!D.fb.ok)})}</div><div class="fb ${D.fb?(D.fb.ok?'ok':'no'):''}" style="flex:1;text-align:left;min-height:0" aria-live="polite">${D.fb?esc(D.fb.t):''}</div></div>
+  ${keypad(true)}`}
+function dAnswer(v){if(!D||D.lock)return;const q=D.qs[D.i];D.lock=true;
+  if(v===q.ans){if(!q.miss)D.first++;D.fb={ok:true,t:q.miss?'Teraz je to správne.':'Správne!'};render();setTimeout(dNext,q.miss?1100:800)}
+  else{D.fb={ok:false,t:'Správne je '+q.ans+'. Zapamätaj si, príde ešte raz.'};if(D.qs.length<24)D.qs.push({lab:q.lab,t:q.t,big:q.big,ans:q.ans,miss:1});render();setTimeout(dNext,2800)}}
+function dNext(){if(view!=='drill'||!D)return;D.i++;D.lock=false;D.fb=null;D.input='';
+  if(D.i<D.qs.length)return render();
+  const p=S.profiles[cur],l=learn(p),key=D.k==='tab'?D.n:'hun';l.c[key]=(l.c[key]||0)+1;l.b[key]=Math.max(l.b[key]||0,D.first);D.medal=D.first===10&&!l.m[key];if(D.first===10)l.m[key]=today();
+  const dd=day(p);dd.l=(dd.l||0)+1;save(cur);go('dres');if(D.first===10&&S.settings.sfx!==false)beat()}
+function dresView(p){const ten=D.first===10,nm=D.k==='tab'?'násobilku '+D.n:'stovky';
+  return`<h2 style="text-align:center">${ten?'Medaila! 🏅':'Tréning hotový'}</h2><div class="jen big ${ten?'hop':''}" style="margin:0 auto">${jenny()}</div>
+  <p class="lead" style="text-align:center">${D.first} z 10 na prvý pokus</p>
+  <p class="muted" style="text-align:center;margin:0">${ten?'Vieš '+nm+' naspamäť. Zajtra si to zopakuj, nech ti to ostane.':D.first>=7?'Už len kúsok. Pozri si ešte raz tie, čo ti nešli, a skús to znova.':'Vráť sa k tabuľke, prečítaj si ju nahlas a skús to znova.'}</p>
+  <button class="btn" data-act="drill" data-k="${D.k}">Ešte raz</button>
+  <button class="btn white" data-act="${D.k==='tab'?'gotab':'gohun'}" data-n="${D.n}">${D.k==='tab'?'Späť k tabuľke':'Späť k učeniu'}</button>
+  ${D.k==='tab'?`<button class="btn white" data-act="gotabs">Iné číslo</button>`:''}`}
+function learnLine(q){const l=q.learn;if(!l||q.mode!=='type')return'';const m=[2,3,4,5,6,7,8,9,10].filter(n=>l.m&&l.m[n]),c=Object.values(l.c||{}).reduce((a,b)=>a+b,0),bs=[6,7,8,9,10].map(n=>n+': '+((l.b||{})[n]!=null?l.b[n]+'/10':'–')).join(', ');
+  return`<div>Učenie: tréningov spolu <b>${c}</b>. Medaily za násobilku: <b>${m.length?m.join(', '):'zatiaľ žiadna'}</b>${l.m&&l.m.hun?', stovky 🏅':''}.<br>Najlepší výsledok 6 až 10: ${bs}.</div>`}
 
 /* ---- obrazovky ---- */
 let view='home',cur=null,Q=null,pin='',pinMsg='',armed=null,reveal=null,savedMsg='';
@@ -432,7 +507,8 @@ function render(){
     ${goals(p)}
     ${can||m.e>=st.cap?rewardBtn(p):''}
     <div class="jrow"><div class="jen sm">${jenny()}</div><div class="bubble">${esc(cheerText(p))}</div></div>
-    <div class="stack">${cats(p).map(c=>`<button class="btn cat" data-act="start" data-cat="${c.id}" ${c.off?'disabled':''}><span class="big">${c.big}</span><span class="grow">${c.t}${c.s?`<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${c.s}</small>`:''}</span></button>`).join('')}</div>
+    ${p.mode==='type'?`<div class="seg"><button class="btn ${ptab==='kviz'?'':'white'}" data-act="ptab" data-t="kviz">★ Kvíz</button><button class="btn ${ptab==='uc'?'':'white'}" data-act="ptab" data-t="uc">📖 Učenie</button></div>`:''}
+    ${p.mode==='type'&&ptab==='uc'?learnMenu(p):`<div class="stack">${cats(p).map(c=>`<button class="btn cat" data-act="start" data-cat="${c.id}" ${c.off?'disabled':''}><span class="big">${c.big}</span><span class="grow">${c.t}${c.s?`<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${c.s}</small>`:''}</span></button>`).join('')}</div>`}
     ${p.mode==='type'&&p.own===true?`<button class="btn white" style="font-size:20px" data-act="topics">Vybrať si okruhy</button>`:''}`;
   }
   else if(view==='quiz'){
@@ -463,6 +539,11 @@ function render(){
     ${mid}
     <button class="btn white" data-act="profile">Späť</button>`;
   }
+  else if(view==='tabs')app.innerHTML=tabsView(p);
+  else if(view==='tab')app.innerHTML=tabView(p);
+  else if(view==='hun')app.innerHTML=hunView(p);
+  else if(view==='drill')app.innerHTML=drillView();
+  else if(view==='dres')app.innerHTML=dresView(p);
   else if(view==='reveal'){
     app.innerHTML=`<h2 style="text-align:center">Máš +${pl(reveal.n,MI)}!</h2><div class="jen big hop" style="margin:0 auto">${jenny()}</div><p class="lead" style="text-align:center">Dnes spolu ${mins(p).e-mins(p).u} min navyše. Ukáž to rodičovi.</p>${p.stars>=st.starsPer?rewardBtn(p):''}<button class="btn" data-act="profile">Pokračovať</button>`;
   }
@@ -477,7 +558,7 @@ function render(){
       const rows=Object.keys(q.stats).map(k=>{const s=q.stats[k];return`<tr><td>${CATNAME[k]||k}</td><td>${s.quiz||0}</td><td>${s.q?Math.round(100*s.first/s.q):0} %</td></tr>`}).join('');
       return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars}</b></div>
       <div>Čas dnes: získané <b>${m.e} min</b>, uplatnené <b>${m.u} min</b>.</div>
-      ${dayTable(q)}
+      ${dayTable(q)}${learnLine(q)}
       <button class="btn" style="font-size:20px" data-act="redeem" data-id="${id}" ${av>0?'':'disabled'}>${av>0?'Uplatniť '+av+' min':'Žiadne minúty na uplatnenie'}</button>
       ${rows?`<table><tr><th>Kategória</th><th>Kvízy</th><th>Na 1. pokus</th></tr>${rows}</table>`:'<div class="muted small">Zatiaľ žiadny dokončený kvíz.</div>'}
       <label class="f">Meno <input type="text" id="name-${id}" maxlength="14" value="${esc(q.name)}"></label>
@@ -611,6 +692,11 @@ app.addEventListener('click',e=>{
       if(pin.length===4){if(pin===st.pin){pin='';return go('parent',null)}pin='';pinMsg='Nesprávny PIN'}
       return render();
     }
+    if(view==='drill'&&D&&!D.lock){
+      if(k==='ok'){if(D.input!=='')dAnswer(+D.input);return}
+      if(k==='del')D.input=D.input.slice(0,-1);else if(D.input.length<5)D.input+=k;
+      D.fb=null;return render();
+    }
     if(view==='quiz'&&!Q.lock){
       if(k==='ok'){if(Q.input!=='')answer(+Q.input);return}
       if(k==='del')Q.input=Q.input.slice(0,-1);else if(Q.input.length<5)Q.input+=k;
@@ -626,6 +712,13 @@ app.addEventListener('click',e=>{
   if(a==='togglevoice'){p.speak=!p.speak;save(cur);render();if(p.speak)sayClip(['voiceon'],'Hlas je zapnutý.');else{stopClips();try{speechSynthesis.cancel()}catch(e){}if(T)try{T.stop()}catch(e){}}return}
   if(a==='intro'){const was=p.speak;p.speak=true;playIntro(p);p.speak=was;return}
   if(a==='start'){if(b.dataset.cat==='day'&&(daily(p).done||mins(p).e>=st.cap))return;return startQuiz(b.dataset.cat)}
+  if(a==='ptab'){ptab=b.dataset.t;return render()}
+  if(a==='gotabs'){D=null;return go('tabs')}
+  if(a==='gotab'){D=null;L={n:+b.dataset.n||L.n,hide:false,rev:{}};return go('tab')}
+  if(a==='gohun'){D=null;return go('hun')}
+  if(a==='hide'){L.hide=!L.hide;L.rev={};return render()}
+  if(a==='rev'){if(L.hide){L.rev[b.dataset.b]=!L.rev[b.dataset.b];render()}return}
+  if(a==='drill')return startDrill(b.dataset.k);
   if(a==='topics')return go('topics');
   if(a==='savetopics'){const nc=readCfg(cur);if(nc)p.cfg=nc;save(cur);return go('profile')}
   if(a==='repeat')return sayQ(true);
