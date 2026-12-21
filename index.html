@@ -965,6 +965,14 @@ app.addEventListener('click',e=>{
   }
 });
 
+
+/* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
+const BUILD='20261221213211';
+function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
+  fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
+    let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
+    if(view!=='home'&&view!=='profile')return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}).catch(()=>{})}
+setTimeout(checkVer,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 let lastTouch=Date.now(),tk=0;
 document.addEventListener('pointerdown',()=>{lastTouch=Date.now();ac()},{passive:true});
 setInterval(()=>{const p=cur&&S.profiles[cur];if(!p||view==='home'||view==='pin'||view==='parent'||document.hidden||Date.now()-lastTouch>60000)return;day(p).sec++;if(++tk%15===0)saveLocal()},1000);
