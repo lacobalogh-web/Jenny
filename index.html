@@ -206,6 +206,10 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 #cks{display:block;width:min(100%,236px);height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .stt{font-size:14px;margin:6px 0}.stt th,.stt td{padding:5px 4px;text-align:center}.stt td:first-child,.stt th:first-child{text-align:left}select{font:800 16px var(--body);padding:8px;border-radius:10px;border:2px solid #C9CED8;max-width:55%}
 .stg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.stg .stat{font-size:22px;padding:8px 2px}.stb{display:flex;align-items:flex-end;height:110px;margin:8px 0 4px;padding-bottom:16px}.stb span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:linear-gradient(#EEF1F7,#EEF1F7) bottom/100% 100% no-repeat;border-radius:4px 4px 0 0}.stb i{display:block;background:#2EBD6B}.stb i.e{background:#F2994A;border-radius:4px 4px 0 0}.stb em{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font:800 10px var(--body);color:var(--muted)}
+.uty{position:relative;width:100%;aspect-ratio:1/1.1;border-radius:18px;overflow:hidden;background:linear-gradient(#BFE6FF 0 13%,#8FDB86 13% 100%);container-type:inline-size;border:3px solid #fff}.uth{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);height:auto;overflow:visible}
+.uti{position:absolute;transform:translate(-50%,-80%);font-size:calc(var(--s)*1cqw);line-height:1;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;-webkit-touch-callout:none}.uti svg{display:block;width:calc(var(--s)*1cqw);height:calc(var(--s)*1cqw)}.uti .em{display:block}.uti.sel{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #FFC531) drop-shadow(0 0 5px #FFC531)}.uti.hap>*{animation:hop 1.6s ease-in-out infinite}.uti.drag>*{animation:none}
+.utn{position:absolute;left:8%;right:8%;top:45%;text-align:center;font:800 17px/1.3 var(--body);color:#1B2A4E;background:rgba(255,255,255,.8);border-radius:14px;padding:12px}
+.utg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.utc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-height:112px;line-height:1.15}.utc .big{font-size:36px;line-height:1.1}.utc .big svg{width:44px;height:44px;display:block}.utc b{font:800 13px/1.15 var(--body)}.utc small{font:800 11.5px/1.2 var(--body);opacity:.8}
 .cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ccard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;font-size:14px;line-height:1.15;min-height:128px}.ccard b{font:800 14px/1.15 var(--body)}.ccard small{font:800 13px var(--body);opacity:.8}.ccard.lk{opacity:.75}
 .cpic{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#E8ECF7}.cpic{position:relative}.cpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#E8ECF7;display:block;z-index:1}.cpic svg{width:100%;height:100%}
 .cbig .cpic{aspect-ratio:4/3}.cstat{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font:800 18px var(--body);margin:6px 0}.cstat b{font-size:22px}
@@ -506,6 +510,62 @@ function ckSet(){const x=Math.random(),h=r(1,12),base=o=>Object.assign({k:'ck',i
   if(x<.75){const f=r(0,2),m=[15,30,45][f],nm=f===0?'štvrť na '+NAH[h%12]:f===1?'pol '+POL[h%12]:'trištvrte na '+NAH[h%12];return base({w:`Nastav na hodinách: ${nm}.`,cs:[h,m],ex:`${nm[0].toUpperCase()+nm.slice(1)} je ${tm(h,m)}. `+say(h,m),t:'ck:n'+h+'-'+m})}
   const H=r(1,10),M=pick([0,15,30,45]),d=pick([20,25,35,40,45,50]),e=H*60+M+d,eh=Math.floor(e/60),em=e%60,W=pick(['Film','Tréning','Krúžok','Rozprávka']);
   return base({w:`${W} začne o ${tm(H,M)} a trvá ${d} minút. Nastav čas, keď skončí.`,cs:[eh,em],ex:`${tm(H,M)} + ${d} minút = ${tm(eh,em)}. `+say(eh,em),t:'ck:e'+H+M+d})}
+/* ---- Ninkin utulok: dvor, ktory si sama zariaduje. Veci kupuje za eura a prstom ich rozmiestnuje. Zviera je stastne, ked ma byvanie, misku a hracku. ---- */
+const UTV=(b,w,h)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${b}</g></svg>`;
+const UTG={
+ buda:UTV('<path d="M6 20 L20 7 L34 20 V35 H6Z" fill="#C98A4B"/><path d="M3 21 L20 5 L37 21" fill="none" stroke-width="3" stroke="#8A4B24"/><path d="M14 35 V26 Q20 19 26 26 V35Z" fill="#3A2A1E"/>'),
+ buda2:UTV('<path d="M3 20 L20 6 L37 20 V36 H3Z" fill="#E0564B"/><path d="M1 21 L20 4 L39 21" fill="none" stroke-width="3" stroke="#9E2B22"/><path d="M8 36 V27 Q13 21 18 27 V36Z M22 36 V27 Q27 21 32 27 V36Z" fill="#3A2A1E"/>'),
+ pelech:UTV('<ellipse cx="20" cy="27" rx="17" ry="9" fill="#8E6BD6"/><ellipse cx="20" cy="25" rx="12" ry="5.5" fill="#F4E9FF"/>'),
+ cdom:UTV('<rect x="7" y="16" width="26" height="20" rx="3" fill="#F2B56B"/><circle cx="20" cy="26" r="6.5" fill="#3A2A1E"/><rect x="4" y="11" width="32" height="5" rx="2" fill="#E88CA8"/><path d="M12 11 V5 M28 11 V5" /><rect x="9" y="2" width="22" height="4" rx="2" fill="#E88CA8"/>'),
+ skrab:UTV('<rect x="17" y="8" width="6" height="26" fill="#E9D3A1"/><path d="M17 12 H23 M17 16 H23 M17 20 H23 M17 24 H23 M17 28 H23" stroke-width="1"/><rect x="7" y="33" width="26" height="4" rx="2" fill="#8A6BD6"/><rect x="9" y="5" width="22" height="4" rx="2" fill="#8A6BD6"/><circle cx="29" cy="14" r="2.5" fill="#E53935"/><path d="M29 9 V11.5" stroke-width="1"/>'),
+ klietka:UTV('<rect x="5" y="10" width="30" height="24" rx="4" fill="#EAF6FF"/><path d="M11 10 V34 M17 10 V34 M23 10 V34 M29 10 V34" stroke-width="1.2"/><rect x="4" y="32" width="32" height="5" rx="2" fill="#3BA7FF"/><circle cx="26" cy="24" r="5" fill="none" stroke="#F2994A" stroke-width="2"/>'),
+ vybeh:UTV('<ellipse cx="20" cy="30" rx="18" ry="6" fill="#B9E7A0"/><path d="M3 30 V18 M9 33 V21 M15 35 V23 M25 35 V23 M31 33 V21 M37 30 V18" stroke="#C98A4B" stroke-width="2.5"/><path d="M3 22 Q20 32 37 22 M3 27 Q20 37 37 27" fill="none" stroke="#C98A4B" stroke-width="2"/>'),
+ vklietka:UTV('<path d="M8 34 V18 Q8 5 20 5 Q32 5 32 18 V34Z" fill="#FFF6D6"/><path d="M14 34 V8 M20 34 V5 M26 34 V8" stroke-width="1.1"/><path d="M11 22 H29" stroke="#C98A4B" stroke-width="2"/><rect x="6" y="33" width="28" height="4" rx="2" fill="#FFC531"/><path d="M20 5 V2" />'),
+ akv:UTV('<rect x="4" y="9" width="32" height="25" rx="3" fill="#BFE9FF"/><path d="M4 15 Q10 12 16 15 T28 15 T36 15" fill="none" stroke="#3BA7FF"/><path d="M9 34 Q10 26 8 22 M13 34 Q15 28 13 25" fill="none" stroke="#2EBD6B" stroke-width="2"/><rect x="3" y="33" width="34" height="4" rx="2" fill="#1B2A4E"/><circle cx="29" cy="29" r="2.5" fill="#C9CED8"/>'),
+ ter:UTV('<rect x="4" y="10" width="32" height="24" rx="3" fill="#E6F7E0"/><path d="M4 28 Q20 22 36 28 V34 H4Z" fill="#E9D3A1"/><ellipse cx="27" cy="26" rx="5" ry="3" fill="#9AA3B2"/><path d="M10 28 Q9 20 12 17 M13 28 Q15 22 17 20" fill="none" stroke="#2EBD6B" stroke-width="2"/>'),
+ miska:UTV('<path d="M6 22 H34 L30 34 H10Z" fill="#E53935"/><ellipse cx="20" cy="22" rx="14" ry="4" fill="#B56A3A"/>'),
+ napaj:UTV('<path d="M6 24 H34 L30 34 H10Z" fill="#3BA7FF"/><ellipse cx="20" cy="24" rx="14" ry="4" fill="#BFE9FF"/>'),
+ plot:UTV('<path d="M5 36 V14 L9 9 L13 14 V36Z M16 36 V14 L20 9 L24 14 V36Z M27 36 V14 L31 9 L35 14 V36Z" fill="#F4EEDC"/><path d="M2 20 H38 M2 30 H38" stroke="#C9B58A" stroke-width="2.5"/>'),
+ chodnik:UTV('<ellipse cx="11" cy="28" rx="8" ry="5" fill="#C9CED8"/><ellipse cx="27" cy="31" rx="9" ry="5" fill="#B5BBC8"/><ellipse cx="21" cy="19" rx="8" ry="5" fill="#D7DBE4"/>'),
+ jazero:UTV('<ellipse cx="20" cy="26" rx="18" ry="10" fill="#6CC5F5"/><path d="M10 25 Q13 23 16 25 M22 29 Q25 27 28 29" fill="none" stroke="#fff"/><ellipse cx="30" cy="20" rx="4" ry="2.5" fill="#2EBD6B"/>'),
+ lavicka:UTV('<rect x="4" y="14" width="32" height="5" rx="2" fill="#C98A4B"/><rect x="4" y="22" width="32" height="5" rx="2" fill="#C98A4B"/><path d="M8 27 V36 M32 27 V36 M8 14 V22 M32 14 V22" stroke-width="2.5"/>')};
+/* [kluc, kategoria, nazov, cena, obrazok (emoji alebo kluc kresby), velkost v % sirky dvora, dalsie: g = skupina zvierata, h = byvanie pre skupiny + pocet miest, b = misky (miest), t = hracky (miest)] */
+const UTC=['Zvieratká','Bývanie','Starostlivosť','Dvor'],UTI=[
+ ['d1',0,'Šteniatko',8,'🐶',13,{g:'d'}],['d2',0,'Psík',8,'🐕',15,{g:'d'}],['d3',0,'Pudlík',10,'🐩',14,{g:'d'}],['d4',0,'Labrador',10,'🦮',16,{g:'d'}],
+ ['c1',0,'Mačiatko',8,'🐱',12,{g:'c'}],['c2',0,'Mačka',8,'🐈',14,{g:'c'}],['c3',0,'Čierna mačka',10,'🐈‍⬛',14,{g:'c'}],
+ ['s1',0,'Škrečok',5,'🐹',10,{g:'s'}],['s2',0,'Zajačik',6,'🐰',11,{g:'s'}],['s3',0,'Zajac',6,'🐇',12,{g:'s'}],['s4',0,'Myška',5,'🐭',9,{g:'s'}],['s5',0,'Morča',6,'🐹',12,{g:'s',f:'sepia(1) saturate(2.4) hue-rotate(-18deg)'}],
+ ['b1',0,'Papagáj',7,'🦜',12,{g:'b'}],['b2',0,'Andulka',6,'🐦',10,{g:'b'}],['b3',0,'Kanárik',6,'🐤',10,{g:'b'}],
+ ['f1',0,'Rybička',4,'🐠',9,{g:'f'}],['f2',0,'Rybka',4,'🐟',9,{g:'f'}],['t1',0,'Korytnačka',7,'🐢',11,{g:'t'}],
+ ['buda',1,'Búda',6,'buda',20,{h:'d',n:1}],['buda2',1,'Veľká búda',9,'buda2',25,{h:'d',n:2}],['pelech',1,'Pelech',4,'pelech',15,{h:'dc',n:1}],['cdom',1,'Mačací domček',7,'cdom',19,{h:'c',n:2}],
+ ['klietka',1,'Klietka',5,'klietka',16,{h:'s',n:1}],['vybeh',1,'Výbeh',8,'vybeh',24,{h:'s',n:3}],['vklietka',1,'Vtáčia klietka',6,'vklietka',17,{h:'b',n:2}],['akv',1,'Akvárium',8,'akv',19,{h:'f',n:3}],['ter',1,'Terárium',6,'ter',17,{h:'t',n:1}],
+ ['miska',2,'Miska s jedlom',2,'miska',9,{b:2}],['napaj',2,'Miska s vodou',2,'napaj',9,{b:2}],['lopta',2,'Loptička',2,'🎾',7,{t:2}],['kost',2,'Kosť',2,'🦴',8,{t:1}],['klbko',2,'Klbko',2,'🧶',8,{t:1}],['plys',2,'Plyšák',3,'🧸',9,{t:2}],['skrab',2,'Škrabadlo',5,'skrab',17,{t:3}],['frisbee',2,'Lietajúci tanier',2,'🥏',7,{t:1}],['hrebien',2,'Kefa na srsť',2,'🪮',7,{}],
+ ['plot',3,'Plot',1,'plot',14,{}],['chodnik',3,'Chodník',1,'chodnik',14,{}],['strom',3,'Strom',3,'🌳',22,{}],['smrek',3,'Smrek',3,'🌲',20,{}],['ker',3,'Kvetináč',2,'🪴',10,{}],['tulipan',3,'Tulipán',1,'🌷',8,{}],['slnecnica',3,'Slnečnica',1,'🌻',9,{}],['kvet',3,'Kvietok',1,'🌸',7,{}],['jazero',3,'Jazierko',5,'jazero',26,{}],['lavicka',3,'Lavička',3,'lavicka',17,{}],['fontana',3,'Fontána',6,'⛲',18,{}],['slnecnik',3,'Slnečník',4,'⛱️',18,{}],['motyl',3,'Motýľ',1,'🦋',7,{}]];
+const UTH=[0,20,30,40],UTHN=['Malý domček','Väčší dom','Veľký dom','Zámoček pre zvieratká'];
+const utS=p=>{if(!p.ut)p.ut={it:[],eu:0,lv:0};return p.ut},utI=k=>UTI.find(x=>x[0]===k);
+const utG=x=>UTG[x[4]]||`<span class="em"${x[6].f?` style="filter:${x[6].f}"`:''}>${x[4]}</span>`;
+let UTS=-1,UTT=0,UTM='',UTD=null,UTN=0;
+function utHearts(p){const it=utS(p).it,an=it.map((o,i)=>[i,utI(o.k)]).filter(a=>a[1]&&a[1][6].g),cap={},res={};let bowl=0,toy=0;
+  it.forEach(o=>{const x=utI(o.k);if(!x)return;const e=x[6];if(e.h)cap[e.h]=(cap[e.h]||0)+e.n;bowl+=e.b||0;toy+=e.t||0});
+  an.forEach(([i,x])=>{const g=x[6].g,solo=g==='f'||g==='t';let h=0,need=[];const ks=Object.keys(cap).filter(k=>k.includes(g)&&cap[k]>0).sort((a,b)=>a.length-b.length);
+    if(ks.length){cap[ks[0]]--;h++}else need.push('bývanie');
+    if(solo)h+=ks.length?2:0;else{if(bowl>0){bowl--;h++}else need.push('misku');if(toy>0){toy--;h++}else need.push('hračku')}
+    res[i]={h,need}});return res}
+function utHouse(l){const w=[26,34,42,50][l],c=['#F2B56B','#F7D58B','#FFE9A8','#FFD9EC'][l],r=['#E0564B','#E0564B','#8E44AD','#FF5FA2'][l];
+  return`<svg class="uth" style="width:${w}cqw" viewBox="0 0 100 60" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="2" stroke-linejoin="round"><path d="M8 28 H92 V58 H8Z" fill="${c}"/><path d="M2 30 L50 4 L98 30Z" fill="${r}"/>${l>1?`<path d="M70 12 V2 H80 V18" fill="${r}"/>`:''}<path d="M42 58 V38 Q50 30 58 38 V58Z" fill="#8A4B24"/><rect x="16" y="36" width="16" height="12" rx="2" fill="#BFE9FF"/><rect x="68" y="36" width="16" height="12" rx="2" fill="#BFE9FF"/>${l>2?'<path d="M50 4 V-4 L60 -1 L50 2" fill="#FFC531"/>':''}</g><text x="50" y="27" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="none">ÚTULOK</text></svg>`}
+function utCard(p){if(p.mode!=='type')return'';const u=utS(p),n=u.it.filter(o=>utI(o.k)&&utI(o.k)[6].g).length;return`<button class="btn cat" data-act="gout" style="--c:#2EBD6B"><span class="big">🐾</span><span class="grow">Môj útulok<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${n?`Zvieratká: ${n}. Zariaď im dvor podľa seba.`:'Postav si útulok pre zvieratká a zariaď ho podľa seba.'}</small></span></button>`}
+function utView(p){const u=utS(p),H=utHearts(p),ids=Object.keys(H),sum=ids.reduce((a,i)=>a+H[i].h,0),o=u.it[UTS],x=o&&utI(o.k),hs=o&&H[UTS];
+  return head('Môj útulok','profile')+`<div class="row"><div class="stat" style="flex:1;font-size:18px">🐾 ${ids.length}<small>zvieratká</small></div><div class="stat" style="flex:1;font-size:18px">❤ ${sum} / ${ids.length*3}<small>spokojnosť</small></div><button class="btn star" style="flex:1.2;font-size:18px" data-act="goshop">🛒 Obchod</button></div>
+  <div class="uty" id="uty">${utHouse(u.lv||0)}${u.it.map((q,i)=>{const y=utI(q.k);return y?`<div class="uti${i===UTS?' sel':''}${H[i]&&H[i].h===3?' hap':''}" data-i="${i}" style="left:${q.x}%;top:${q.y}%;--s:${y[5]};z-index:${Math.round(q.y*10)}">${utG(y)}</div>`:''}).join('')}${u.it.length?'':'<div class="utn">Dvor je zatiaľ prázdny. Ťukni na Obchod a kúp si prvé zvieratko.</div>'}</div>
+  ${UTM?`<div class="fb ok" style="font-size:17px">${esc(UTM)}</div>`:''}
+  ${x?`<div class="panel"><div class="row"><b class="grow" style="font-size:20px">${esc(o.n||x[2])}${hs?' '+'❤'.repeat(hs.h)+'<span style="opacity:.25">'+'❤'.repeat(3-hs.h)+'</span>':''}</b><button class="btn white icon" data-act="utdes" aria-label="Zavrieť">✕</button></div>
+    ${hs?`<div class="muted small">${hs.h===3?'Je šťastné a spokojné!':'Ešte potrebuje: '+hs.need.join(', ')+'.'}</div>`:''}
+    ${x[6].g?(UTN?`<label class="f">Meno <input type="text" id="ut-nm" maxlength="14" value="${esc(o.n||'')}"></label><button class="btn" data-act="utnmok">Uložiť meno</button>`:`<button class="btn white" style="font-size:18px" data-act="utnm">✏️ ${o.n?'Zmeniť meno':'Dať meno'}</button>`):''}
+    <button class="btn white" style="font-size:18px" data-act="utsell">💶 ${x[6].g?'Dať do nového domova':'Predať'} (+${x[3]} €)</button></div>`:`<p class="muted small" style="margin:0;text-align:center">Veci ťahaj prstom, kam chceš. Ťukni na vec a uvidíš, čo potrebuje. Zvieratko je šťastné, keď má bývanie, misku a hračku.</p>`}`}
+function utShop(p){const u=utS(p),w=wal(p),lv=u.lv||0;
+  return head('Obchod pre útulok','gout')+walBar(p)+`<div class="seg s3" style="grid-template-columns:repeat(4,1fr)">${UTC.map((c,i)=>`<button class="btn ${UTT===i?'':'white'}" style="font-size:13px" data-act="uttab" data-t="${i}">${c}</button>`).join('')}</div>
+  ${UTM?`<div class="fb no" style="font-size:17px">${esc(UTM)}</div>`:''}
+  <div class="utg">${UTT===3&&lv<3?`<button class="btn white utc" data-act="utup" style="grid-column:1/-1;flex-direction:row;gap:12px"><span class="big" style="font-size:34px">🏠</span><span><b>${UTHN[lv+1]}</b><small>Prestavať dom útulku · ${UTH[lv+1]} €</small></span></button>`:''}${UTI.filter(x=>x[1]===UTT).map(x=>{const has=x[6].g&&u.it.some(o=>o.k===x[0]),e=x[6],d=e.h?'pre '+e.n+(e.n===1?' zvieratko':' zvieratká'):e.b?'pre '+e.b+' zvieratká':e.t?'pre '+e.t+(e.t===1?' zvieratko':' zvieratká'):'';return`<button class="btn white utc" data-act="utbuy" data-k="${x[0]}" ${has?'disabled':''}><span class="big">${utG(x)}</span><b>${x[2]}</b><small>${has?'✓ už býva u teba':x[3]+' €'+(d?' · '+d:'')}</small></button>`}).join('')}</div>
+  ${UTT===1?'<p class="muted small" style="margin:0;text-align:center">Búda je pre psíkov, mačací domček pre mačky, pelech pre psíka alebo mačku. Klietka a výbeh sú pre škrečky, zajace, myšky a morčatá.</p>':''}`}
 function creditsView(){const c=cimg(),ks=Object.keys(c);return head('Zdroje obrázkov','lgback')+`<div class="panel"><p class="muted small">Fotografie pochádzajú z Wikimedia Commons a zobrazujú sa priamo odtiaľ, zmenšené. Pri každej je autor a licencia.</p>${ks.length?ks.map(k=>{const n=k[0]==='z'&&ZOO[+k.slice(1)]?ZOO[+k.slice(1)][3]:(CARS.find(x=>x[0]===k)||[0,k])[1];return`<p class="small" style="margin:8px 0;word-break:break-word"><b>${esc(n)}</b>: ${esc(c[k].a)}, ${esc(c[k].l)}. <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[k].f)}" target="_blank" rel="noopener">Zdroj</a></p>`}).join(''):'<p class="small">Zatiaľ sa nenačítala žiadna fotografia.</p>'}</div>`}
 
 /* Ninkina postava: vrstvy SVG; veci sa kupuju za hviezdicky a potom sa daju obliekat */
@@ -562,7 +622,7 @@ function avView(p){const a=av(p),list=AVI.filter(x=>x[1]===AVT),cl=a.col||{},cur
   <div class="avgrid">${list.map(x=>{const own=a.own.includes(x[0]),on=a.on[x[1]]===x[0]&&!(a.on.dress&&(x[1]==='top'||x[1]==='bot'));return`<button class="btn white avit${on?' on':''}" data-act="avitem" data-id="${x[0]}"><span class="avp">${avSvg(a.on,a.hc,x[0],cl)}</span><b>${esc(x[2])}</b><small>${on?'✓ mám na sebe':own?'obliecť':avPrice(x)+' €'}</small></button>`}).join('')}</div>
   <p class="muted small" style="margin:0;text-align:center">Kúpené veci ti ostávajú navždy a môžeš ich zadarmo prefarbiť. Šaty sa nosia namiesto vrchu a spodku.</p>`}
 function avCard(p){if(p.mode!=='type')return'';const a=av(p);return`<button class="btn cat" data-act="goav"><span class="big avmini">${avSvg(a.on,a.hc,null,a.col)}</span><span class="grow">Moja postava a šatník<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Zameň ★ za eurá a nakupuj. V peňaženke: ${wal(p)} €</small></span></button>`}
-function colLine(q){return(q.mode==='pick'?`<div>Garáž: <b>${col(q).cars.length}</b> z ${CARS.length} áut, futbalisti: <b>${fbo(q).fb.length}</b> z ${FB.length}${fbo(q).ball?' a Zlatá lopta':''}, minuté ${col(q).eu||0} €.`:`<div>Šatník: <b>${av(q).own.length}</b> z ${AVI.length} vecí, minuté ${av(q).eu||0} €.`)+` V peňaženke ${wal(q)} € (1 ★ = 1 €).</div>`}
+function colLine(q){return(q.mode==='pick'?`<div>Garáž: <b>${col(q).cars.length}</b> z ${CARS.length} áut, futbalisti: <b>${fbo(q).fb.length}</b> z ${FB.length}${fbo(q).ball?' a Zlatá lopta':''}, minuté ${col(q).eu||0} €.`:`<div>Šatník: <b>${av(q).own.length}</b> z ${AVI.length} vecí, minuté ${av(q).eu||0} €. Útulok: <b>${utS(q).it.length}</b> vecí, minuté ${utS(q).eu||0} €.`)+` V peňaženke ${wal(q)} € (1 ★ = 1 €).</div>`}
 
 /* ---- opakovanie chyb: pokazena uloha sa vrati o den, potom o tyzden ---- */
 const dplus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -1038,7 +1098,7 @@ function render(){
     ${can||m.e>=st.cap?rewardBtn(p):''}
     ${gameBtn(p)}
     <div class="jrow"><div class="jen sm">${jenny()}</div><div class="bubble">${esc(PMSG||mustMsg(p)||cheerText(p))}</div></div>
-    ${p.mode==='pick'?'':`<div class="duo">${lgCard(p)}${avCard(p)}</div>`}
+    ${p.mode==='pick'?'':`<div class="duo">${lgCard(p)}${avCard(p)}</div>${utCard(p)}`}
     ${p.mode==='type'?`<div class="seg"><button class="btn ${ptab==='kviz'?'':'white'}" data-act="ptab" data-t="kviz">★ Kvíz</button><button class="btn ${ptab==='uc'?'':'white'}" data-act="ptab" data-t="uc">📖 Učenie</button></div>`:''}
     ${p.mode==='type'&&ptab==='uc'?learnMenu(p):p.mode==='pick'?kidMenu(p):`<div class="stack">${cats(p).map(c=>`<button class="btn cat${c.fin?' fin':''}" data-act="start" data-cat="${c.id}" ${c.off?'disabled':''}><span class="big">${c.big}</span><span class="grow">${c.t}${c.s?`<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${c.s}</small>`:''}</span></button>`).join('')}</div>`}
     ${p.mode==='type'&&p.own===true?`<button class="btn white" style="font-size:20px" data-act="topics">Vybrať si okruhy</button>`:''}`;
@@ -1079,6 +1139,8 @@ function render(){
   else if(view==='col')app.innerHTML=colView(p);
   else if(view==='card')app.innerHTML=cardView(p);
   else if(view==='fb')app.innerHTML=fbView(p);
+  else if(view==='ut')app.innerHTML=utView(p);
+  else if(view==='utshop')app.innerHTML=utShop(p);
   else if(view==='fcard')app.innerHTML=fcardView(p);
   else if(view==='credits')app.innerHTML=creditsView();
   else if(view==='av')app.innerHTML=avView(p);
@@ -1624,6 +1686,10 @@ function lgrView(p){const t=HG.test,again=t||lgState(p)==='open',f=p.g==='f';
   <button class="btn ${again?'white':''}" data-act="${t?'lgback':'profile'}">${t?'Späť k rodičovi':'Späť'}</button>`}
 function lgLine(q){const w=q.lgw||{};return`<div>Logické hry dnes: <b>${lgDay(q).n}</b>${lgMax(q)>50?' (bez obmedzenia)':' z '+lgMax(q)}. Výhry spolu: Kačky <b>${w.duck||0}</b>, Pretekár <b>${w.car||0}</b>, Pavúky <b>${w.spider||0}</b>.</div>`}
 app.addEventListener('pointerdown',lgTap);
+app.addEventListener('pointerdown',e=>{if(view!=='ut')return;const el=e.target.closest&&e.target.closest('.uti');if(!el)return;e.preventDefault();UTD={i:+el.dataset.i,el,x:e.clientX,y:e.clientY,mv:false}});
+addEventListener('pointermove',e=>{if(!UTD||view!=='ut')return;const y=document.getElementById('uty');if(!y)return;if(!UTD.mv&&Math.hypot(e.clientX-UTD.x,e.clientY-UTD.y)<7)return;UTD.mv=true;UTD.el.classList.add('drag');const b=y.getBoundingClientRect(),px=Math.max(4,Math.min(96,(e.clientX-b.left)/b.width*100)),py=Math.max(20,Math.min(98,(e.clientY-b.top)/b.height*100+3));UTD.px=px;UTD.py=py;UTD.el.style.left=px+'%';UTD.el.style.top=py+'%';UTD.el.style.zIndex=Math.round(py*10)});
+addEventListener('pointerup',()=>{if(!UTD)return;const d=UTD;UTD=null;if(view!=='ut'||!cur)return;const p=S.profiles[cur],o=utS(p).it[d.i];if(!o)return;if(d.mv&&d.px!=null){o.x=Math.round(d.px*10)/10;o.y=Math.round(d.py*10)/10;save(cur)}UTS=d.i;UTN=0;UTM='';render()});
+addEventListener('pointercancel',()=>{UTD=null});
 app.addEventListener('pointerdown',e=>{if(view!=='quiz'||!Q||Q.lock)return;const s=e.target.closest&&e.target.closest('#cks');if(!s)return;e.preventDefault();CKD=null;ckMove(e)});
 addEventListener('pointermove',e=>{if(CKD&&view==='quiz')ckMove(e)});addEventListener('pointerup',()=>{CKD=null});addEventListener('pointercancel',()=>{CKD=null});
 app.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tp],[data-ti]');if(!t)return;
@@ -1696,6 +1762,16 @@ app.addEventListener('click',e=>{
   if(a==='carsellok'){if(!COLN)return;const o=col(p),c=CARS.find(x=>x[0]===COLN.id);if(c&&o.cars.includes(c[0])){o.cars=o.cars.filter(x=>x!==c[0]);wal(p);p.eur+=CTIER[c[2]][2];o.eu=Math.max(0,(o.eu||0)-CTIER[c[2]][2]);save(cur)}COLN=null;return go('col')}
   if(a==='pack'){const t=+b.dataset.t,o=col(p),left=CARS.filter(c=>c[2]===t&&!o.cars.includes(c[0])),cost=CTIER[t][2];if(!left.length)return;if(wal(p)<cost){COLM='Na tento balíček ti chýba ešte '+(cost-wal(p))+' €. Zameň si hviezdičky za eurá.';return render()}
     const c=pick(left);p.eur-=cost;o.eu=(o.eu||0)+cost;o.cars.push(c[0]);save(cur);COLT=t;COLM='';COLN={id:c[0],nw:1};go('card');if(S.settings.sfx!==false)(fxOf(p)==='goal'?cheer:beat)();if(p.speak)setTimeout(()=>{if(view==='card'&&COLN&&COLN.id===c[0])garSay(c[0])},1300);return}
+  if(a==='gout'){UTS=-1;UTM='';UTN=0;return go('ut')}
+  if(a==='goshop'){UTM='';return go('utshop')}
+  if(a==='uttab'){UTT=+b.dataset.t;UTM='';return render()}
+  if(a==='utdes'){UTS=-1;UTN=0;return render()}
+  if(a==='utnm'){UTN=1;return render()}
+  if(a==='utnmok'){const o=utS(p).it[UTS];if(o){o.n=(document.getElementById('ut-nm').value||'').trim().slice(0,14);save(cur)}UTN=0;return render()}
+  if(a==='utsell'){const u=utS(p),o=u.it[UTS],x=o&&utI(o.k);if(x){u.it.splice(UTS,1);wal(p);p.eur+=x[3];u.eu=Math.max(0,(u.eu||0)-x[3]);save(cur);UTM=(x[6].g?(o.n||x[2])+' má nový domov.':x[2]+' je predané.')+' Vrátilo sa ti '+x[3]+' €.'}UTS=-1;UTN=0;return render()}
+  if(a==='utbuy'){const u=utS(p),x=utI(b.dataset.k);if(!x)return;if(u.it.length>=90){UTM='Dvor je plný. Niečo najprv predaj.';return render()}if(wal(p)<x[3]){UTM='Na toto ti chýba ešte '+(x[3]-wal(p))+' €. Zameň si hviezdičky za eurá.';return render()}
+    p.eur-=x[3];u.eu=(u.eu||0)+x[3];u.it.push({k:x[0],x:r(15,85),y:r(38,90)});save(cur);UTS=u.it.length-1;UTN=0;UTM=x[2]+' je na dvore. Potiahni prstom, kam chceš.';go('ut');UTM=x[2]+' je na dvore. Potiahni prstom, kam chceš.';render();if(S.settings.sfx!==false)beat();return}
+  if(a==='utup'){const u=utS(p),l=(u.lv||0)+1;if(l>3)return;if(wal(p)<UTH[l]){UTM='Na prestavbu ti chýba ešte '+(UTH[l]-wal(p))+' €.';return render()}p.eur-=UTH[l];u.eu=(u.eu||0)+UTH[l];u.lv=l;save(cur);UTS=-1;go('ut');UTM='Útulok má nový dom: '+UTHN[l]+'!';render();if(S.settings.sfx!==false)cheer();return}
   if(a==='gofb'){FBM='';FBN=null;return go('fb')}
   if(a==='fbt'){FBT=+b.dataset.t;FBM='';return render()}
   if(a==='fcard'){FBN={id:b.dataset.id};go('fcard');if(p.speak)fbSay(b.dataset.id);return}
@@ -1786,7 +1862,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222193611';
+const BUILD='20261222194709';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
