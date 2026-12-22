@@ -219,6 +219,7 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .mrow{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;vertical-align:middle}
 .choices .btn .clk{display:block;margin:0 auto}.choices .btn .dg{font:800 30px var(--display)}
 .enbw{min-height:92px;gap:2px}.enbw .tb b{font:800 34px var(--display)}.choices .btn b{font-weight:800}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .cat{flex-direction:column;gap:6px;padding:10px 6px;text-align:center;font-size:17px}.duo .cat .big{min-width:0;width:100%}.duo .cat small{font-size:12px!important}
 .sec{font:800 14px var(--body);color:#fff;opacity:.92;margin:6px 4px -6px;text-transform:uppercase;letter-spacing:.6px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;min-height:100px}
@@ -903,10 +904,9 @@ function render(){
     ${can||m.e>=st.cap?rewardBtn(p):''}
     ${gameBtn(p)}
     <div class="jrow"><div class="jen sm">${jenny()}</div><div class="bubble">${esc(PMSG||cheerText(p))}</div></div>
+    ${p.mode==='pick'?'':`<div class="duo">${lgCard(p)}${avCard(p)}</div>`}
     ${p.mode==='type'?`<div class="seg"><button class="btn ${ptab==='kviz'?'':'white'}" data-act="ptab" data-t="kviz">★ Kvíz</button><button class="btn ${ptab==='uc'?'':'white'}" data-act="ptab" data-t="uc">📖 Učenie</button></div>`:''}
     ${p.mode==='type'&&ptab==='uc'?learnMenu(p):p.mode==='pick'?kidMenu(p):`<div class="stack">${cats(p).map(c=>`<button class="btn cat${c.fin?' fin':''}" data-act="start" data-cat="${c.id}" ${c.off?'disabled':''}><span class="big">${c.big}</span><span class="grow">${c.t}${c.s?`<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${c.s}</small>`:''}</span></button>`).join('')}</div>`}
-    ${p.mode==='pick'?'':lgCard(p)}
-    ${avCard(p)}
     ${p.mode==='type'&&p.own===true?`<button class="btn white" style="font-size:20px" data-act="topics">Vybrať si okruhy</button>`:''}`;
   }
   else if(view==='quiz'){
@@ -1350,11 +1350,11 @@ function kidMenu(p){brLoad();const by={};cats(p).forEach(c=>by[c.id]=c);const ti
   fun.push(`<button class="btn tile" data-act="gocol"><span class="tb">🏎️</span><span class="tl">Garáž<br>${col(p).cars.length} / ${CARS.length}</span></button>`);
   if(fun.length)h+=`<div class="sec">Zábava</div><div class="tiles">${fun.join('')}</div>`;return h}
 function lgCard(p){if(lgMax(p)<1)return'';const s=lgState(p),left=lgMax(p)-lgDay(p).n;
-  return`<button class="btn cat lgc ${s}" data-act="lgo"><span class="big">${s==='lock'?'🔒':'🎮'}</span><span class="grow">Hry<small style="display:block;font:800 14px/1.2 var(--body);opacity:.95">${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED+(p.mode==='type'?' dnes, potom sa odomknú':''):s==='done'?'Zajtra znova 🌙':'Dnes ešte '+lgCnt(left)}</small></span></button>`}
+  return`<button class="btn cat lgc ${s}" data-act="lgo"><span class="big">${s==='lock'?'🔒':'🎮'}</span><span class="grow">Hry<small style="display:block;font:800 14px/1.2 var(--body);opacity:.95">${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED+(p.mode==='type'?' dnes, potom sa odomknú':''):s==='done'?'Zajtra znova 🌙':(left>50?'Hraj, koľko chceš':'Dnes ešte '+lgCnt(left))}</small></span></button>`}
 const lgHold=(tok,dur)=>{if(HG&&HG.phase==='play')HG.hold=performance.now()+dur*1000+250};
 function lgSay(k,txt){const p=S.profiles[cur];if(!p||!p.speak)return 900;if(!k||(p.g==='f'&&LGF[k])){const t=txt||LGF[k];if(t)speak(t);return 3000}const g=k[0]==='d'?'hg1':k[0]==='c'?'hg2':k[0]==='s'?'hg7':'hg0',e=QIDX[g]&&QIDX[g][k];playQ(g,k,LGT[k],lgHold);return e?e[1]*1000+250:2600}
 function carSay(q){if(!q.ar)return lgSay(q.v,q.say);const p=S.profiles[cur],e=QIDX[q.ar[0]]&&QIDX[q.ar[0]][q.ar[1]];if(!p||!p.speak)return 900;playQ(q.ar[0],q.ar[1],q.ar[2],lgHold);return e?e[1]*1000+250:2600}
-function lgsView(p){const t=HG&&HG.test,left=lgMax(p)-lgDay(p).n;return head('Hry',t?'lgback':'profile')+`<p class="muted small" style="margin:0;text-align:center">${t?'Skúška pre rodiča. Deťom sa nezapočíta.':'Dnes ešte '+lgCnt(left)+'.'}</p>
+function lgsView(p){const t=HG&&HG.test,left=lgMax(p)-lgDay(p).n;return head('Hry',t?'lgback':'profile')+`<p class="muted small" style="margin:0;text-align:center">${t?'Skúška pre rodiča. Deťom sa nezapočíta.':(left>50?'Hraj, koľko chceš':'Dnes ešte '+lgCnt(left))+'.'}</p>
   <div class="stack">${Object.keys(LGN).map(k=>`<button class="btn gpick" data-act="lgplay" data-g="${k}"><span class="big">${LGN[k][0]}</span><span class="grow">${LGN[k][1]}<small>${LGD[p.mode][k]}</small></span></button>`).join('')}</div>`}
 function lgView(p){const k=HG.k,top=`<div class="row"><button class="btn white icon" data-act="lgquit" aria-label="Ukončiť">✕</button><div class="grow gtitle">${LGN[k][1]}</div><div class="gtime" id="l-tm">${k!=='car'?Math.ceil(HG.left):'🏁 0/8'}</div></div><div class="gtarget lq" id="l-rule">👂 Počúvaj Jenny</div>`;
   return k!=='car'?top+`<div class="field ${k==='duck'?'pond':'web'}" id="l-field"></div>`:top+`<div class="field road" id="l-field"><div class="lanes"></div><div class="gates" id="l-gates"></div><div class="car" id="l-car">${CARSVG}</div></div>`}
@@ -1607,7 +1607,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222135752';
+const BUILD='20261222142738';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
