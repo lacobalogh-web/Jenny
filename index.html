@@ -1185,7 +1185,7 @@ function goals(p){const st=S.settings,m=mins(p),need=Math.max(0,st.starsPer-p.st
   return`<div class="goal"><div class="bar"><i style="width:${Math.min(100,100*p.stars/st.starsPer)}%"></i></div><small>${need?`Ešte ${pl(need,HV)} do +${pl(mp(p),MI)} na mobile`:'Máš na odmenu!'}</small></div>
   <div class="goal"><div class="bar day"><i style="width:${Math.min(100,100*m.e/st.cap)}%"></i></div><small>Dnes ${m.e} z ${st.cap} minút navyše</small></div>`}
 function cheerText(p){const st=S.settings,m=mins(p),need=st.starsPer-p.stars;
-  if(m.e>=st.cap)return`Dnes máš plný čas, ${p.name}! Hviezdičky si šetríš na zajtra.`;
+  if(m.e>=st.cap)return`Dnes máš plný čas, ${p.name}! Hviezdičky zbieraj ďalej, minieš ich ${p.mode==='pick'?'v garáži a na futbalistov':'v šatníku'}.`;
   if(need<=0)return`Máš na odmenu, ${p.name}! Vymeň si hviezdičky za čas.`;
   return`Ahoj ${p.name}, vítaj späť! Ešte ${pl(need,HV)} a máš +${pl(mp(p),MI)} na mobile.`}
 const INTRO_REC={m:4,f:2};
@@ -1197,7 +1197,7 @@ function playIntro(p){
 function rewardBtn(p){
   const st=S.settings,m=mins(p),room=st.cap-m.e;
   if(p.stars<st.starsPer)return`<p class="muted small" style="margin:0;text-align:center">Ešte ${pl(st.starsPer-p.stars,HV)} do ďalšieho času na mobile.</p>`;
-  if(room<=0)return`<p class="muted small" style="margin:0;text-align:center">Dnes už máš plný čas (${st.cap} min). Hviezdičky ti ostávajú na zajtra.</p>`;
+  if(room<=0)return`<p class="muted small" style="margin:0;text-align:center">Dnes už máš plný čas (${st.cap} min). Hviezdičky zbieraj ďalej: zameň ich za eurá a nakupuj ${p.mode==='pick'?'v garáži':'v šatníku'}.</p>`;
   return`<button class="btn star" data-act="getmin">Vymeniť ${st.starsPer} ★ za ${pl(Math.min(mp(p),room),MI)}</button>`;
 }
 function freeCards(p){
@@ -1786,7 +1786,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222185937';
+const BUILD='20261222193035';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
