@@ -200,6 +200,7 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .gpick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px}.gpick .big{font-size:44px;min-width:64px;text-align:center}
 .lgc.lock{filter:saturate(.35);opacity:.85}.lgc.done{opacity:.7}
 .gtarget.lq{position:relative;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 58px 8px 12px;font-size:19px}.gtarget.lq b{font-size:30px;white-space:nowrap}.gtarget .rd{font:800 13px var(--body);background:#E8ECF7;border-radius:10px;padding:4px 8px;color:#1B2A4E}
+.gtarget .lt{font:800 16px/1.3 var(--body);text-align:center}.gates.tx .gate{font-size:19px;line-height:1.1;display:flex;align-items:center;justify-content:center;padding:0 2px}
 .gtarget .cnt{font-size:26px;line-height:1.25;letter-spacing:2px;word-break:break-all}
 .btn.rep{position:absolute;right:6px;top:50%;margin-top:-22px;width:44px;height:44px;min-height:0;padding:0;font-size:20px;border-radius:14px;box-shadow:none;background:#E8ECF7}
 .field.pond{background:linear-gradient(#8AD4FF,#3E9BDB)}
@@ -726,7 +727,7 @@ function render(){
       <div class="row2"><button class="btn white" data-act="photo" data-id="${id}">${q.photo?'Zmeniť fotku':'Pridať fotku'}</button>${q.photo?`<button class="btn white" data-act="photodel" data-id="${id}">Odstrániť fotku</button>`:'<span></span>'}</div><input type="file" accept="image/*" class="phin" data-id="${id}" id="ph-${id}" hidden>
       <label class="f">Minút za ${st.starsPer} ★ <input type="number" id="min-${id}" min="1" max="60" value="${mp(q)}"></label>
       <label class="f">Čítať nahlas <input type="checkbox" id="speak-${id}" ${q.speak?'checked':''}></label>
-      ${q.mode==='pick'?`<label class="f">Logických hier denne (0 = skryť) <input type="number" id="lgmax-${id}" min="0" max="20" value="${lgMax(q)}"></label>`:''}
+      <label class="f">Logických hier denne (0 = skryť) <input type="number" id="lgmax-${id}" min="0" max="20" value="${lgMax(q)}"></label>
       ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):''}
       <button class="btn white" style="font-size:16px" data-act="reset" data-id="${id}">${armed===id?'Naozaj vymazať? Ťuknite znova':'Vymazať pokrok'}</button></section>`}).join('')+`
     <section class="panel"><h2>Pravidlá odmien</h2>
@@ -738,7 +739,7 @@ function render(){
       <label class="f">PIN (4 číslice) <input type="text" id="set-pin" inputmode="numeric" maxlength="4" value="${esc(st.pin)}"></label>
       <button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button>
       <div class="fb ok" aria-live="polite" style="font-size:18px;min-height:24px">${savedMsg}</div>
-      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button><button class="btn white" style="font-size:18px" data-act="lgtest">Vyskúšať logické hry</button>
+      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button>${['a','b'].map(i=>`<button class="btn white" style="font-size:18px" data-act="lgtest" data-id="${i}">Vyskúšať logické hry: ${esc(S.profiles[i].name)}</button>`).join('')}
       <div class="muted small">${voiceInfo()}</div>
       <div class="muted small">${dbOk?'Pokrok sa ukladá do účtu a je rovnaký na všetkých zariadeniach.':'Pokrok sa ukladá len v tomto zariadení.'}</div></section>`;
     savedMsg='';
@@ -1064,6 +1065,8 @@ app.addEventListener('pointerdown',gTap);
 let HG=null;
 const LGNEED=10,LGN={duck:['🦆','Kačky s číslami','Traf správne čísla'],car:['🏎️','Pretekár','Prejdi správnou bránou']};
 const LGT={"locked": "Hry sa odomknú, keď dnes získaš desať hviezdičiek. Poď najprv počítať!", "limit": "Dnes si už hry odohral. Zajtra si zahráme znova.", "pick": "Ktorú hru si dnes zahráme? Kačky, alebo pretekára?", "dintro": "Budeme strieľať kačky! Na každej kačke je číslo. Ja ti poviem, ktoré máš trafiť, a ty na ne ťukni prstom. Máš na to jednu minútu.", "dup": "Zostreľ kačky pekne po poradí, od jedna do desať.", "ddn5": "Teraz odzadu! Zostreľ kačky od päť po jedna.", "ddn10": "Teraz odzadu! Zostreľ kačky od desať po jedna.", "dgt3": "Zostreľ všetky kačky s číslom väčším ako tri.", "dgt4": "Zostreľ všetky kačky s číslom väčším ako štyri.", "dgt5": "Zostreľ všetky kačky s číslom väčším ako päť.", "dgt6": "Zostreľ všetky kačky s číslom väčším ako šesť.", "dgt7": "Zostreľ všetky kačky s číslom väčším ako sedem.", "dlt4": "Zostreľ všetky kačky s číslom menším ako štyri.", "dlt5": "Zostreľ všetky kačky s číslom menším ako päť.", "dlt6": "Zostreľ všetky kačky s číslom menším ako šesť.", "dlt7": "Zostreľ všetky kačky s číslom menším ako sedem.", "dlt8": "Zostreľ všetky kačky s číslom menším ako osem.", "dwin": "Hurá! Všetky kačky sú dole. Vyhral si!", "dlose": "Čas vypršal. Nevadí, nabudúce to určite stihneš.", "cintro": "Si pretekár! Ja ti dám hádanku a pred tebou budú tri brány. Ťukni na správnu bránu a auto ňou prejde.", "cpat": "Čo nasleduje v rade?", "codd": "Čo medzi ostatné nepatrí?", "cmis": "Ktoré číslo v rade chýba?", "ccnt": "Spočítaj obrázky. Koľko ich je?", "cmax": "Ktoré číslo je najväčšie?", "cmin": "Ktoré číslo je najmenšie?", "cno": "Ajaj, to nebola správna brána. Pozri sa, ktorá bola dobrá.", "cwin": "Si v cieli! Vyhral si preteky!", "close": "Si v cieli. Dnes to tesne nevyšlo, nabudúce určite vyhráš."};
+const LGD={pick:{duck:'Traf správne čísla',car:'Prejdi správnou bránou'},type:{duck:'Násobilka a čísla, 90 sekúnd',car:'Logika a hádanky, bez časomiery'}};
+const LGF={limit:'Dnes si už hry odohrala. Zajtra si zahráš znova.',pick:'Ktorú hru si dnes zahráš? Kačky, alebo pretekára?',dwin:'Hurá! Všetky kačky sú dole. Vyhrala si!',cwin:'Si v cieli! Vyhrala si preteky!'};
 const REP=' <button class="btn white rep" data-act="lgrep" aria-label="Povedať znova">🔊</button>';
 const CARSVG='<svg viewBox="0 0 60 96" width="56" height="90" aria-hidden="true"><g fill="#1B2A4E"><rect x="2" y="16" width="12" height="20" rx="4"/><rect x="46" y="16" width="12" height="20" rx="4"/><rect x="2" y="62" width="12" height="20" rx="4"/><rect x="46" y="62" width="12" height="20" rx="4"/></g><rect x="9" y="4" width="42" height="88" rx="17" fill="#E63946" stroke="#1B2A4E" stroke-width="3"/><rect x="27" y="6" width="6" height="84" fill="#fff" opacity=".9"/><rect x="16" y="24" width="28" height="18" rx="6" fill="#BFE6FF" stroke="#1B2A4E" stroke-width="2"/><rect x="18" y="62" width="24" height="12" rx="5" fill="#BFE6FF" stroke="#1B2A4E" stroke-width="2"/></svg>';
 const lgDay=p=>{if(!p.lg||p.lg.d!==today())p.lg={d:today(),n:0};return p.lg};
@@ -1071,35 +1074,45 @@ const lgMax=p=>p.lgMax==null?3:p.lgMax;
 const starsToday=p=>{const d=day(p);return d.st!=null?d.st:d.ok};
 const lgState=p=>starsToday(p)<LGNEED?'lock':lgDay(p).n>=lgMax(p)?'done':'open';
 const lgCnt=n=>n+(n===1?' hra':n<5?' hry':' hier');
-function lgCard(p){if(p.mode!=='pick'||lgMax(p)<1)return'';const s=lgState(p),left=lgMax(p)-lgDay(p).n;
-  return`<button class="btn cat lgc ${s}" data-act="lgo"><span class="big">${s==='lock'?'🔒':'🎮'}</span><span class="grow">Hry<small style="display:block;font:800 14px/1.2 var(--body);opacity:.95">${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED:s==='done'?'Zajtra znova 🌙':'Dnes ešte '+lgCnt(left)}</small></span></button>`}
+function lgCard(p){if(lgMax(p)<1)return'';const s=lgState(p),left=lgMax(p)-lgDay(p).n;
+  return`<button class="btn cat lgc ${s}" data-act="lgo"><span class="big">${s==='lock'?'🔒':'🎮'}</span><span class="grow">Hry<small style="display:block;font:800 14px/1.2 var(--body);opacity:.95">${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED+(p.mode==='type'?' dnes, potom sa odomknú':''):s==='done'?'Zajtra znova 🌙':'Dnes ešte '+lgCnt(left)}</small></span></button>`}
 const lgHold=(tok,dur)=>{if(HG&&HG.phase==='play')HG.hold=performance.now()+dur*1000+250};
-function lgSay(k){const p=S.profiles[cur],g=k[0]==='d'?'hg1':k[0]==='c'?'hg2':'hg0',e=QIDX[g]&&QIDX[g][k];if(!p||!p.speak)return 900;playQ(g,k,LGT[k],lgHold);return e?e[1]*1000+250:2600}
-function carSay(q){if(!q.ar)return lgSay(q.v);const p=S.profiles[cur],e=QIDX[q.ar[0]]&&QIDX[q.ar[0]][q.ar[1]];if(!p||!p.speak)return 900;playQ(q.ar[0],q.ar[1],q.ar[2],lgHold);return e?e[1]*1000+250:2600}
+function lgSay(k,txt){const p=S.profiles[cur];if(!p||!p.speak)return 900;if(!k||(p.g==='f'&&LGF[k])){const t=txt||LGF[k];if(t)speak(t);return 3000}const g=k[0]==='d'?'hg1':k[0]==='c'?'hg2':'hg0',e=QIDX[g]&&QIDX[g][k];playQ(g,k,LGT[k],lgHold);return e?e[1]*1000+250:2600}
+function carSay(q){if(!q.ar)return lgSay(q.v,q.say);const p=S.profiles[cur],e=QIDX[q.ar[0]]&&QIDX[q.ar[0]][q.ar[1]];if(!p||!p.speak)return 900;playQ(q.ar[0],q.ar[1],q.ar[2],lgHold);return e?e[1]*1000+250:2600}
 function lgsView(p){const t=HG&&HG.test,left=lgMax(p)-lgDay(p).n;return head('Hry',t?'lgback':'profile')+`<p class="muted small" style="margin:0;text-align:center">${t?'Skúška pre rodiča. Deťom sa nezapočíta.':'Dnes ešte '+lgCnt(left)+'.'}</p>
-  <div class="stack">${Object.keys(LGN).map(k=>`<button class="btn gpick" data-act="lgplay" data-g="${k}"><span class="big">${LGN[k][0]}</span><span class="grow">${LGN[k][1]}<small>${LGN[k][2]}</small></span></button>`).join('')}</div>`}
+  <div class="stack">${Object.keys(LGN).map(k=>`<button class="btn gpick" data-act="lgplay" data-g="${k}"><span class="big">${LGN[k][0]}</span><span class="grow">${LGN[k][1]}<small>${LGD[p.mode][k]}</small></span></button>`).join('')}</div>`}
 function lgView(p){const k=HG.k,top=`<div class="row"><button class="btn white icon" data-act="lgquit" aria-label="Ukončiť">✕</button><div class="grow gtitle">${LGN[k][1]}</div><div class="gtime" id="l-tm">${k==='duck'?Math.ceil(HG.left):'🏁 0/8'}</div></div><div class="gtarget lq" id="l-rule">👂 Počúvaj Jenny</div>`;
   return k==='duck'?top+`<div class="field pond" id="l-field"></div>`:top+`<div class="field road" id="l-field"><div class="lanes"></div><div class="gates" id="l-gates"></div><div class="car" id="l-car">${CARSVG}</div></div>`}
 function lgStart(k){const p=S.profiles[cur],test=!!(HG&&HG.test);if(!test&&lgState(p)!=='open')return go('profile');
-  gClear();stopClips();p.lgp=p.lgp||{};const intro=test||(p.lgp[k]||0)<2;
-  HG={k,test,left:60,round:0,gate:0,ok:0,lane:1,bad:0,phase:'intro',last:performance.now(),hold:0};
-  if(k==='duck'){const w=(p.lgw||{}).duck||0,gt=Math.random()<.5;HG.rounds=[{t:'up',n:10},{t:gt?'gt':'lt',x:gt?r(3,7):r(4,8)},{t:'dn',n:w>=3?10:5}]}else HG.qs=carQs();
+  gClear();stopClips();p.lgp=p.lgp||{};const kid=p.mode==='pick',intro=kid&&(test||(p.lgp[k]||0)<2);
+  HG={k,test,left:kid?60:90,round:0,gate:0,ok:0,lane:1,bad:0,phase:'intro',last:performance.now(),hold:0,hintW:kid?2:3,hintT:kid?6:12};
+  if(k==='duck')HG.rounds=kid?duckKid(p):duckBig(p);else HG.qs=kid?carQs():carBig(p);
   go('lg');const d=intro?lgSay(k==='duck'?'dintro':'cintro'):0;
   gLater(()=>{if(view!=='lg'||!HG)return;if(!HG.test){lgDay(p).n++;p.lgp[k]=(p.lgp[k]||0)+1;const dd=day(p);dd.lg=(dd.lg||0)+1;save(cur)}HG.last=performance.now();k==='duck'?duckRound():carGate();lgLoop()},d)}
-function duckRound(){const f=document.getElementById('l-field'),rl=document.getElementById('l-rule'),rd=HG.rounds[HG.round];if(!f)return;f.innerHTML='';
-  const nums=rd.t==='dn'?ALLT.slice(0,rd.n):ALLT.slice();
-  HG.seq=rd.t==='up'?nums.slice():rd.t==='dn'?nums.slice().reverse():null;HG.set=rd.t==='gt'?nums.filter(n=>n>rd.x):rd.t==='lt'?nums.filter(n=>n<rd.x):null;
-  HG.need=(HG.seq||HG.set).length;HG.hit=0;HG.wr=0;HG.idle=0;
+function duckKid(p){const w=(p.lgw||{}).duck||0,gt=Math.random()<.5,x=gt?r(3,7):r(4,8),n=w>=3?10:5;
+  return[{nums:ALLT.slice(),seq:ALLT.slice(),ban:'<b>1 → 10</b>',vk:'dup'},{nums:ALLT.slice(),set:ALLT.filter(v=>gt?v>x:v<x),ban:(gt?'Väčšie ako ':'Menšie ako ')+`<b>${x}</b>`,vk:(gt?'dgt':'dlt')+x},{nums:ALLT.slice(0,n),seq:ALLT.slice(0,n).reverse(),ban:`<b>${n} → 1</b>`,vk:'ddn'+n}]}
+const bigTabs=p=>{const t=cfgOf(p).mul.tabs.filter(n=>n>1&&n<10);return t.length?t:[2,3,4,5,6,7,8,9]};
+function duckBig(p){const tabs=bigTabs(p),N=pick(tabs),mult=ALLT.map(i=>i*N),RU=[['párne čísla',n=>n%2===0],['nepárne čísla',n=>n%2===1],['čísla väčšie ako 50',n=>n>50],['čísla menšie ako 50',n=>n<50],['násobky čísla 5',n=>n%5===0]];
+  let nums,rule,c=0;while(c<3||c>6){nums=shuf(Array.from({length:100},(_,i)=>i+1)).slice(0,10);rule=pick(RU);c=nums.filter(rule[1]).length}
+  const ex=[],cn=[];while(ex.length<5){const a=pick(tabs),b=r(2,9);if(!cn.includes(a*b)){cn.push(a*b);ex.push([a,b])}}
+  const sq=cn.slice();while(cn.length<8){const v=r(4,81);if(!cn.includes(v))cn.push(v)}
+  return[{nums:mult,seq:mult.slice(),ban:`Násobky <b>${N}</b> po poradí`,say:`Zostreľ násobky čísla ${N}, od najmenšieho po najväčší.`},
+    {nums,set:nums.filter(rule[1]),ban:`Všetky <b style="font-size:22px">${rule[0]}</b>`,say:`Zostreľ všetky ${rule[0]}.`},
+    {nums:cn,seq:sq,caps:ex.map(e=>`<b>${e[0]} × ${e[1]} = ?</b>`),say:'Zostreľ kačku so správnym výsledkom.'}]}
+const lgRep=()=>S.profiles[cur]&&S.profiles[cur].speak?REP:'';
+function duckBan(){const rl=document.getElementById('l-rule'),rd=HG.rounds[HG.round];if(rl&&rd)rl.innerHTML=`<span class="rd">${HG.round+1}/3</span> `+(rd.caps?rd.caps[Math.min(HG.hit,rd.caps.length-1)]:rd.ban)+lgRep()}
+function duckRound(){const f=document.getElementById('l-field'),rd=HG.rounds[HG.round];if(!f)return;f.innerHTML='';
+  const nums=rd.nums;HG.seq=rd.seq?rd.seq.slice():null;HG.set=rd.set||null;
+  HG.need=(HG.seq||HG.set).length;HG.hit=0;HG.wr=0;HG.idle=0;HG.hinted=false;
   const W=f.clientWidth,H=f.clientHeight,lanes=nums.length>5?4:3,wrap=W+70,sh=shuf(nums.slice()),per=[];for(let i=0;i<lanes;i++)per.push(sh.filter((_,j)=>j%lanes===i).length);
   const off=per.map(()=>Math.random()*wrap),seen=per.map(()=>0);
   HG.ducks=sh.map((n,j)=>{const ln=j%lanes,el=document.createElement('button');el.type='button';el.className='duck'+(ln%2?'':' rv');el.dataset.n=n;el.innerHTML='<i>🦆</i><b>'+n+'</b>';f.appendChild(el);
     return{n,el,dir:ln%2?-1:1,sp:[38,50,44,56][ln],y:6+ln*(H-82)/(lanes-1),x:(off[ln]+seen[ln]++*wrap/per[ln])%wrap}});
-  rl.innerHTML=`<span class="rd">${HG.round+1}/3</span> `+(rd.t==='up'?'<b>1 → 10</b>':rd.t==='dn'?`<b>${rd.n} → 1</b>`:(rd.t==='gt'?'Väčšie ako ':'Menšie ako ')+`<b>${rd.x}</b>`)+REP;
-  HG.vk=rd.t==='up'?'dup':rd.t==='dn'?'ddn'+rd.n:(rd.t==='gt'?'dgt':'dlt')+rd.x;HG.hold=performance.now()+lgSay(HG.vk);HG.phase='play'}
+  duckBan();HG.vk=rd.vk;HG.vt=rd.say;HG.hold=performance.now()+lgSay(rd.vk,rd.say);HG.phase='play'}
 function duckHint(){if(HG.hinted)return;const n=HG.seq?HG.seq[HG.hit]:HG.set.find(x=>!HG.ducks.find(d=>d.n===x).dead),d=HG.ducks.find(x=>x.n===n);if(d){d.el.classList.add('hintd');HG.hinted=true}}
 function lgLoop(){if(view!=='lg'||!HG)return;const now=performance.now(),dt=Math.min(.1,(now-HG.last)/1000);HG.last=now;const f=document.getElementById('l-field');if(!f)return;
   if(HG.k==='duck'&&HG.ducks){const wrap=f.clientWidth+70;HG.ducks.forEach(d=>{if(d.dead)return;d.x=((d.x+d.dir*d.sp*dt)%wrap+wrap)%wrap;d.el.style.transform=`translate(${Math.round(d.x-66)}px,${Math.round(d.y)}px)`});
-    if(HG.phase==='play'&&now>HG.hold){HG.left-=dt;HG.idle+=dt;const tm=document.getElementById('l-tm');if(tm)tm.textContent=Math.max(0,Math.ceil(HG.left));if(HG.idle>6||HG.wr>=2)duckHint();if(HG.left<=0)return lgEnd(false)}}
+    if(HG.phase==='play'&&now>HG.hold){HG.left-=dt;HG.idle+=dt;const tm=document.getElementById('l-tm');if(tm)tm.textContent=Math.max(0,Math.ceil(HG.left));if(HG.idle>HG.hintT||HG.wr>=HG.hintW)duckHint();if(HG.left<=0)return lgEnd(false)}}
   if(HG.k==='car'&&HG.phase==='play'){const g=document.getElementById('l-gates'),H=f.clientHeight,stop=H-184,fast=HG.picked&&now>HG.hold;
     HG.y+=(fast?560:(stop-6)/6)*dt;if(!fast&&HG.y>=stop){HG.y=stop;if(!HG.picked&&now>HG.hold)g.classList.add('pulse')}
     g.style.transform=`translateY(${Math.round(HG.y)}px)`;if(fast&&HG.y>=H-172)carHit()}
@@ -1107,7 +1120,7 @@ function lgLoop(){if(view!=='lg'||!HG)return;const now=performance.now(),dt=Math
 function lgTap(e){if(view!=='lg'||!HG||HG.phase!=='play')return;
   if(HG.k==='duck'){const el=e.target.closest('.duck');if(!el)return;const n=+el.dataset.n,d=HG.ducks.find(x=>x.n===n);if(!d||d.dead)return;
     if(!(HG.seq?HG.seq[HG.hit]===n:HG.set.includes(n))){HG.wr++;HG.bad++;gSfx(false);el.classList.remove('no');el.offsetWidth;el.classList.add('no');return}
-    d.dead=true;HG.hit++;HG.wr=0;HG.idle=0;HG.hinted=false;gSfx(true);const f=document.getElementById('l-field'),s=document.createElement('span');s.className='boom';s.textContent='💥';s.style.left=Math.round(d.x-56)+'px';s.style.top=Math.round(d.y+6)+'px';f.appendChild(s);gLater(()=>s.remove(),400);el.remove();
+    d.dead=true;HG.hit++;HG.wr=0;HG.idle=0;HG.hinted=false;gSfx(true);duckBan();const f=document.getElementById('l-field'),s=document.createElement('span');s.className='boom';s.textContent='💥';s.style.left=Math.round(d.x-56)+'px';s.style.top=Math.round(d.y+6)+'px';f.appendChild(s);gLater(()=>s.remove(),400);el.remove();
     if(HG.hit>=HG.need){HG.phase='gap';HG.round++;if(HG.round>=HG.rounds.length)return gLater(()=>lgEnd(true),450);gLater(()=>{if(view==='lg'&&HG)duckRound()},700)}return}
   const f=e.target.closest('#l-field');if(!f)return;const rc=f.getBoundingClientRect();HG.lane=Math.min(2,Math.max(0,Math.floor(3*(e.clientX-rc.left)/rc.width)));HG.picked=true;
   const c=document.getElementById('l-car'),g=document.getElementById('l-gates');c.style.left=((HG.lane*2+1)/6*100)+'%';g.classList.remove('pulse');[...g.children].forEach((x,i)=>x.classList.toggle('sel',i===HG.lane))}
@@ -1124,12 +1137,40 @@ function carQs(){const E=[['🔴','🔵','🟡','🟢'],['⭐','🌙','☀️','
     sub(){const a=r(3,10),b=r(1,a-1);return mk(null,`<b>${a} − ${b} = ❓</b>`,three(a-b,0,10),a-b,['m'+a,b,`Koľko je ${a} mínus ${b}?`])}};
   return['cnt'].concat(shuf(['pat','odd','mis',pick(['max','min']),'add','sub','pat'])).map(k=>T[k]())}
 function carGate(){const q=HG.qs[HG.gate],g=document.getElementById('l-gates'),rl=document.getElementById('l-rule'),tm=document.getElementById('l-tm');if(!g)return;
-  rl.innerHTML=q.panel+REP;g.className='gates';g.innerHTML=q.opts.map(o=>`<div class="gate">${o}</div>`).join('');if(tm)tm.textContent='🏁 '+(HG.gate+1)+'/8';
+  rl.innerHTML=q.panel+lgRep();g.className='gates'+(q.opts.some(o=>/\p{L}/u.test(String(o)))?' tx':'');g.innerHTML=q.opts.map(o=>`<div class="gate">${o}</div>`).join('');if(tm)tm.textContent='🏁 '+(HG.gate+1)+'/8';
   HG.y=6;HG.picked=false;g.style.transform='translateY(6px)';HG.hold=performance.now()+carSay(q);HG.phase='play'}
-function carHit(){HG.phase='hit';const q=HG.qs[HG.gate],ok=HG.lane===q.ans,gs=[...document.querySelectorAll('#l-gates .gate')],c=document.getElementById('l-car');gs.forEach(x=>x.classList.remove('sel'));gs[q.ans].classList.add('ok');
+function carHit(){HG.phase='hit';const p=S.profiles[cur],q=HG.qs[HG.gate],ok=HG.lane===q.ans,gs=[...document.querySelectorAll('#l-gates .gate')],c=document.getElementById('l-car');gs.forEach(x=>x.classList.remove('sel'));gs[q.ans].classList.add('ok');
   if(ok)HG.ok++;else{HG.bad++;gs[HG.lane].classList.add('no');c.classList.remove('bump');c.offsetWidth;c.classList.add('bump')}gSfx(ok);
-  let d=ok?750:1600;if(!ok&&!HG.said){HG.said=1;d=Math.max(d,lgSay('cno'))}
+  let d=ok?750:1600;if(q.ex){const rl=document.getElementById('l-rule');if(rl)rl.innerHTML=`<span class="lt">${ok?'✓ ':''}${q.ex}</span>`;d=ok?2200:4200}
+  if(!ok&&!HG.said&&p.mode==='pick'){HG.said=1;d=Math.max(d,lgSay('cno'))}
   gLater(()=>{if(view!=='lg'||!HG)return;HG.gate++;if(HG.gate>=HG.qs.length)return lgEnd(HG.ok>=6);carGate()},d)}
+function carBig(p){const tabs=bigTabs(p),NM=['Eva','Jana','Zuzka','Lea','Ema','Sára','Soňa'];
+  const mk=(panel,opts,ans,ex)=>{const o=shuf(opts.slice());return{v:null,say:panel.replace(/<[^>]+>/g,' '),panel,opts:o,ans:o.indexOf(ans),ex}};
+  const near=(ans,ds)=>{const s=[ans];for(const d of shuf(ds.slice())){const c=ans+d;if(c>0&&!s.includes(c)&&s.length<3)s.push(c)}let k=1;while(s.length<3){if(!s.includes(ans+k))s.push(ans+k);k++}return s};
+  const lt=t=>`<span class="lt">${t}</span>`;
+  const TR=[['Čo je ťažšie: kilo peria, alebo kilo železa?',['perie','železo','rovnako'],'rovnako','Kilo je vždy kilo. Vážia rovnako.'],
+    ['Koľko mesiacov v roku má 28 dní?',[1,6,12],12,'Všetkých 12. Každý mesiac má aspoň 28 dní.'],
+    ['Kohút zniesol vajce na vrchole strechy. Kam sa skotúľa?',['vľavo','vpravo','nikam'],'nikam','Kohút vajcia neznáša. Znáša ich sliepka.'],
+    ['Mama má 3 dcéry. Každá dcéra má jedného brata. Koľko detí má mama?',[4,6,3],4,'Brat je len jeden, spoločný pre všetky. 3 + 1 = 4.'],
+    ['V miske je 5 jabĺk. Ty si vezmeš 2. Koľko jabĺk máš ty?',[2,3,5],2,'Vzala si si 2, takže máš 2.'],
+    ['Na pretekoch predbehneš bežca, ktorý je druhý. Koľká si teraz?',['prvá','druhá','tretia'],'druhá','Zaujala si jeho miesto, si druhá.'],
+    ['Lekár ti dá 3 tabletky. Jednu máš zjesť každú polhodinu. Za koľko minút budú preč?',[60,90,30],60,'Prvú zješ hneď, druhú o 30 minút, tretiu o 60 minút.'],
+    ['Dnes je pondelok. Aký deň bol predvčerom?',['sobota','nedeľa','piatok'],'sobota','Včera bola nedeľa, predvčerom sobota.'],
+    ['Čo príde dva dni po utorku?',['streda','štvrtok','piatok'],'štvrtok','Utorok, streda, štvrtok.'],
+    ['Otec má 4 synov. Každý syn má jednu sestru. Koľko detí má otec?',[5,8,4],5,'Sestra je len jedna, spoločná. 4 + 1 = 5.'],
+    ['Na strome sedí 6 vrabcov. Dva odletia a jeden priletí. Koľko ich je na strome?',[5,4,7],5,'6 − 2 = 4 a 4 + 1 = 5.']];
+  const WM=[[n=>`Pavúk má 8 nôh. Koľko nôh majú ${n} pavúky?`,8],[n=>`Týždeň má 7 dní. Koľko dní majú ${n} týždne?`,7],[n=>`V balíčku je 6 ceruziek. Koľko ceruziek je v ${n} balíčkoch?`,6],[n=>`Auto má 4 kolesá. Koľko kolies majú ${n} autá?`,4],[n=>`Ruka má 5 prstov. Koľko prstov je na ${n} rukách?`,5],[n=>`Trojkolka má 3 kolesá. Koľko kolies majú ${n} trojkolky?`,3],[n=>`Chobotnica má 8 chápadiel. Koľko chápadiel majú ${n} chobotnice?`,8]];
+  const E=[['🔴','🔵','🟡','🟢'],['⭐','🌙','☀️','☁️'],['🍎','🍌','🍇','🍓'],['🐶','🐱','🐰','🦊']];
+  const T={mul(){const a=pick(tabs),b=r(2,9);return mk(`<b>${a} × ${b} = ?</b>`,near(a*b,[a,-a,b,-b,10,-10]),a*b)},
+    div(){const a=pick(tabs),b=r(2,9);return mk(`<b>${a*b} : ${a} = ?</b>`,near(b,[1,-1,2,-2]),b)},
+    seq(){const m=r(0,2);let s,ans,ds;if(m===0){const k=r(2,9),a=k*r(1,4);s=[a,a+k,a+2*k];ans=a+3*k;ds=[1,-1,k,-k]}else if(m===1){const a=pick([1,2,3,5]);s=[a,a*2,a*4];ans=a*8;ds=[-a,a,-a*2,a*2]}else{const k=pick([2,3,5,10]),a=k*r(6,10);s=[a,a-k,a-2*k];ans=a-3*k;ds=[1,-1,k,-k]}
+      return mk(`<b>${s.join(', ')}, ?</b>`,near(ans,ds),ans,m===1?'Každé ďalšie číslo je dvojnásobok.':m===0?`Čísla rastú vždy o ${s[1]-s[0]}.`:`Čísla klesajú vždy o ${s[0]-s[1]}.`)},
+    ord(){const [A,B,C]=shuf(NM.slice()),R=pick([['vyššia','najvyššia','najnižšia'],['staršia','najstaršia','najmladšia'],['rýchlejšia','najrýchlejšia','najpomalšia']]),top=Math.random()<.5,st=[`${A} je ${R[0]} ako ${B}.`,`${B} je ${R[0]} ako ${C}.`];if(Math.random()<.5)st.reverse();
+      return mk(lt(`${st.join(' ')} Kto je ${R[top?1:2]}?`),[A,B,C],top?A:C,`Poradie: ${A}, ${B}, ${C}.`)},
+    trick(){const t=pick(TR);return mk(lt(t[0]),t[1],t[2],t[3])},
+    legs(){const w=pick(WM),n=r(2,4);return mk(lt(w[0](n)),near(n*w[1],[w[1],-w[1],n,-n]),n*w[1],`${n} × ${w[1]} = ${n*w[1]}`)},
+    pat(){const [a,b,c]=shuf(pick(E).slice()),f=pick([[[a,b,c,c,a,b,c],c],[[a,a,b,b,a,a,b],b],[[a,b,a,c,a,b,a],c],[[a,b,b,c,a,b,b],c]]);return mk(`<span class="cnt">${f[0].join(' ')} ❓</span>`,[a,b,c],f[1])}};
+  return['mul'].concat(shuf(['mul','div','seq','ord','trick','legs','pat'])).map(k=>T[k]())}
 function lgEnd(win){if(!HG||view!=='lg')return;gClear();const p=S.profiles[cur];HG.win=win;if(!HG.test&&win){p.lgw=p.lgw||{};p.lgw[HG.k]=(p.lgw[HG.k]||0)+1;save(cur)}
   go('lgr');if(win&&S.settings.sfx!==false)(fxOf(p)==='goal'?cheer:beat)();lgSay(HG.k==='duck'?(win?'dwin':'dlose'):(win?'cwin':'close'))}
 function lgrView(p){const t=HG.test,again=t||lgState(p)==='open',f=p.g==='f';
@@ -1137,7 +1178,7 @@ function lgrView(p){const t=HG.test,again=t||lgState(p)==='open',f=p.g==='f';
   <p class="lead" style="text-align:center">${HG.k==='duck'?(HG.win?'Všetky kačky sú dole.':'Čas vypršal. Nabudúce to stihneš.'):'Správne brány: '+HG.ok+' z 8'}</p>
   ${again?`<button class="btn" data-act="${t?'lgtest':'lgo'}">🎮 Ďalšia hra</button>`:`<p class="muted" style="text-align:center;margin:0">Dnes už máš odohrané. Zajtra si zahráme znova.</p>`}
   <button class="btn ${again?'white':''}" data-act="${t?'lgback':'profile'}">${t?'Späť k rodičovi':'Späť'}</button>`}
-function lgLine(q){if(q.mode!=='pick')return'';const w=q.lgw||{};return`<div>Logické hry dnes: <b>${lgDay(q).n}</b> z ${lgMax(q)} (odomknú sa po ${LGNEED} ★ za deň, dnes ${starsToday(q)} ★). Výhry spolu: Kačky <b>${w.duck||0}</b>, Pretekár <b>${w.car||0}</b>.</div>`}
+function lgLine(q){const w=q.lgw||{};return`<div>Logické hry dnes: <b>${lgDay(q).n}</b> z ${lgMax(q)} (odomknú sa po ${LGNEED} ★ za deň, dnes ${starsToday(q)} ★). Výhry spolu: Kačky <b>${w.duck||0}</b>, Pretekár <b>${w.car||0}</b>.</div>`}
 app.addEventListener('pointerdown',lgTap);
 
 
@@ -1184,11 +1225,11 @@ app.addEventListener('click',e=>{
   if(a==='gback'){gClear();G=null;cur=null;return go('parent',null)}
   if(a==='play')return startGame(b.dataset.g);
   if(a==='lgo'){const s=lgState(p);gClear();HG=null;if(s!=='open'){lgSay(s==='lock'?'locked':'limit');return}go('lgs');lgSay('pick');if(p.speak)['hg1','hg2'].forEach(g=>loadQ(g).catch(()=>{}));return}
-  if(a==='lgtest'){gClear();stopClips();if(!cur)cur='b';HG={test:true};return go('lgs')}
+  if(a==='lgtest'){gClear();stopClips();if(b.dataset.id)cur=b.dataset.id;if(!cur)cur='b';HG={test:true};return go('lgs')}
   if(a==='lgback'){gClear();stopClips();HG=null;cur=null;return go('parent',null)}
   if(a==='lgplay')return lgStart(b.dataset.g);
   if(a==='lgquit'){gClear();stopClips();if(HG&&HG.test){HG={test:true};return go('lgs')}HG=null;return go('profile')}
-  if(a==='lgrep'){if(!HG||HG.phase==='intro')return;if(HG.k==='duck'){if(HG.vk)lgSay(HG.vk)}else if(HG.qs[HG.gate])carSay(HG.qs[HG.gate]);return}
+  if(a==='lgrep'){if(!HG||HG.phase==='intro')return;if(HG.k==='duck'){if(HG.vk||HG.vt)lgSay(HG.vk,HG.vt)}else if(HG.qs[HG.gate])carSay(HG.qs[HG.gate]);return}
   if(a==='gthrow')return gThrow();
   if(a==='gquit'){gClear();if(G&&G.test){G={test:true};return go('games')}G=null;return go('profile')}
   if(a==='goen'){D=null;ENM='learn';return go('ent')}
@@ -1232,7 +1273,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222060009';
+const BUILD='20261222062846';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
