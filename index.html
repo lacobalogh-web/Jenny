@@ -640,7 +640,7 @@ const catMax=()=>S.settings.catMax==null?20:+S.settings.catMax,catUsed=(p,c)=>((
 const catMsg=p=>`Tu si už dnes ${p.g==='f'?'získala':'získal'} ${catMax()} hviezdičiek. Vyber si iné úlohy, aj tam môžeš získať hviezdičky.`;
 function cats(p){const m=mustLeft(p),o=cats0(p).map(c=>m&&c.id!==m?Object.assign({},c,{s:'🔒 Najprv: '+(CATNAME[m]||m),fin:1}):m&&c.id===m?Object.assign({},c,{s:'⭐ Začni tu. Po jednom kvíze sa odomkne ostatné.'}):catFull(p,c.id)?Object.assign({},c,{s:'★ Dnes tu už máš '+catMax()+' ★. Skús iné úlohy.',fin:1}):c);return m?o.filter(c=>c.id===m).concat(o.filter(c=>c.id!==m)):o}
 function cats0(p){
-  if(p.mode==='pick')return CATS.pick.map(c=>DCATS.includes(c.id)&&poolLeft(p,c.id)<10?Object.assign({},c,{s:'✓ Dnes hotové. Zajtra znova.',fin:1}):c);
+  if(p.mode==='pick')return CATS.pick.filter(c=>!(p.off||[]).includes(c.id)).map(c=>DCATS.includes(c.id)&&poolLeft(p,c.id)<10?Object.assign({},c,{s:'✓ Dnes hotové. Zajtra znova.',fin:1}):c);
   const c=cfgOf(p),o=[];
   if(c.add.on)o.push({id:'add',big:'+',t:'Sčítanie do '+c.add.max});
   if(c.sub.on)o.push({id:'sub',big:'−',t:'Odčítanie do '+c.sub.max});
@@ -1103,7 +1103,7 @@ function render(){
       <label class="f">${q.mode==='type'?'Hlas Jenny v hrách a tlačidlo 🔊 v kvíze':'Čítať nahlas'} <input type="checkbox" id="speak-${id}" ${gvo(q)?'checked':''}></label>
       <label class="f">Povinný prvý okruh dňa <select id="must-${id}"><option value="">žiadny</option>${cats0(q).filter(c=>c.id!=='day').map(c=>`<option value="${c.id}" ${mustCat(q)===c.id?'selected':''}>${esc(CATNAME[c.id]||c.t)}</option>`).join('')}</select></label>
       <label class="f">Logických hier denne (0 = skryť, 99 = bez obmedzenia) <input type="number" id="lgmax-${id}" min="0" max="99" value="${lgMax(q)}"></label>
-      ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):''}
+      ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):`<div class="topic"><b>Okruhy a zbierky</b><span class="muted small">Vypnutý okruh dieťa v ponuke neuvidí.</span></div>${CATS.pick.map(c=>[c.id,KLBL[c.id]||CATNAME[c.id]||c.t]).concat([['col','Garáž'],['fb','Futbalisti']]).map(([k,t])=>`<label class="f">${esc(String(t).replace(/<br>/g,' '))} <input type="checkbox" id="on-${id}-${k}" ${(q.off||[]).includes(k)?'':'checked'}></label>`).join('')}`}
       <button class="btn white" style="font-size:16px" data-act="reset" data-id="${id}">${armed===id?'Naozaj vymazať? Ťuknite znova':'Vymazať pokrok'}</button></section>`}).join('')+`
     <section class="panel"><h2>Pravidlá odmien</h2>
       <label class="f">Hviezdičiek na výmenu <input type="number" id="set-starsPer" min="1" max="100" value="${st.starsPer}"></label>
@@ -1469,8 +1469,8 @@ const KSEC=[['Počítanie',['p10','w10','clk','mon']],['Hlavolamy',['log','geo',
 function kidMenu(p){brLoad();const by={};cats(p).forEach(c=>by[c.id]=c);const tile=c=>`<button class="btn tile${c.fin?' fin':''}" data-act="start" data-cat="${c.id}"><span class="tb">${c.big}</span><span class="tl">${KLBL[c.id]||c.t}</span>${c.fin?'<span class="tf">✓</span>':''}</button>`;
   let h=KSEC.map(([t,ids])=>{const it=ids.filter(i=>by[i]);return it.length?`<div class="sec">${t}</div><div class="tiles">${it.map(i=>tile(by[i])).join('')}</div>`:''}).join('');
   const fun=[];if(lgMax(p)>=1){const s=lgState(p),left=lgMax(p)-lgDay(p).n;fun.push(`<button class="btn tile lgc ${s}" data-act="lgo"><span class="tb">${s==='lock'?'🔒':'🎮'}</span><span class="tl">Hry<br>${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED:s==='done'?'zajtra 🌙':left>50?'hraj a trénuj':'ešte '+left+'×'}</span></button>`)}
-  fun.push(`<button class="btn tile" data-act="gocol"><span class="tb">🏎️</span><span class="tl">Garáž<br>${col(p).cars.length} / ${CARS.length}</span></button>`);
-  fun.push(`<button class="btn tile" data-act="gofb"><span class="tb">⚽</span><span class="tl">Futbalisti<br>${fbo(p).fb.length} / ${FB.length}</span></button>`);
+  if(!(p.off||[]).includes('col'))fun.push(`<button class="btn tile" data-act="gocol"><span class="tb">🏎️</span><span class="tl">Garáž<br>${col(p).cars.length} / ${CARS.length}</span></button>`);
+  if(!(p.off||[]).includes('fb'))fun.push(`<button class="btn tile" data-act="gofb"><span class="tb">⚽</span><span class="tl">Futbalisti<br>${fbo(p).fb.length} / ${FB.length}</span></button>`);
   if(fun.length)h+=`<div class="sec">Zábava</div><div class="tiles">${fun.join('')}</div>`;return h}
 function lgCard(p){if(lgMax(p)<1)return'';const s=lgState(p),left=lgMax(p)-lgDay(p).n;
   return`<button class="btn cat lgc ${s}" data-act="lgo"><span class="big">${s==='lock'?'🔒':'🎮'}</span><span class="grow">Hry<small style="display:block;font:800 14px/1.2 var(--body);opacity:.95">${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED+(p.mode==='type'?' dnes, potom sa odomknú':''):s==='done'?'Zajtra znova 🌙':(left>50?'Hraj, koľko chceš':'Dnes ešte '+lgCnt(left))}</small></span></button>`}
@@ -1760,14 +1760,14 @@ app.addEventListener('click',e=>{
     st.starsPer=num('set-starsPer',1,100,st.starsPer);st.catMax=num('set-catMax',0,100,catMax());
     st.cap=num('set-cap',1,240,st.cap);st.sfx=document.getElementById('set-sfx').checked;
     const np=document.getElementById('set-pin').value.trim();if(/^\d{4}$/.test(np))st.pin=np;
-    for(const id of['a','b']){const q=S.profiles[id],n=document.getElementById('name-'+id).value.trim();if(n)q.name=n;q.must=document.getElementById('must-'+id).value;if(q.mode==='type')q.gv=document.getElementById('speak-'+id).checked;else q.speak=document.getElementById('speak-'+id).checked;q.minPer=num('min-'+id,1,60,mp(q));const nc=readCfg(id);if(nc)q.cfg=nc;const ow=document.getElementById('own-'+id);if(ow)q.own=ow.checked;if(document.getElementById('lgmax-'+id))q.lgMax=num('lgmax-'+id,0,99,lgMax(q));save(id)}
+    for(const id of['a','b']){const q=S.profiles[id],n=document.getElementById('name-'+id).value.trim();if(n)q.name=n;q.must=document.getElementById('must-'+id).value;if(q.mode==='pick')q.off=CATS.pick.map(c=>c.id).concat(['col','fb']).filter(k=>{const e=document.getElementById('on-'+id+'-'+k);return e&&!e.checked});if(q.mode==='type')q.gv=document.getElementById('speak-'+id).checked;else q.speak=document.getElementById('speak-'+id).checked;q.minPer=num('min-'+id,1,60,mp(q));const nc=readCfg(id);if(nc)q.cfg=nc;const ow=document.getElementById('own-'+id);if(ow)q.own=ow.checked;if(document.getElementById('lgmax-'+id))q.lgMax=num('lgmax-'+id,0,99,lgMax(q));save(id)}
     save('settings');savedMsg=/^\d{4}$/.test(np)?'Uložené.':'Uložené. PIN musí mať 4 číslice, ostal pôvodný.';return render();
   }
 });
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222173438';
+const BUILD='20261222174609';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
