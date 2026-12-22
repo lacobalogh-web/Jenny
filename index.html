@@ -198,6 +198,17 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .boom{position:absolute;font-size:40px;pointer-events:none;animation:boom .35s ease-out forwards}@keyframes boom{to{transform:scale(1.7);opacity:0}}
 .gtarget{background:#fff;color:#1B2A4E;border-radius:16px;padding:10px 12px;text-align:center;font:800 20px/1.2 var(--display)}.gtarget b{font-size:30px;color:var(--c)}
 .gpick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px}.gpick .big{font-size:44px;min-width:64px;text-align:center}
+.seg.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg.s3 .btn{font-size:15px;padding:9px 2px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pack{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;font-size:15px}.pack .big{font-size:34px;line-height:1}.pack small{font:800 13px var(--body);opacity:.95}.pack.t1{--c:#E65A1F}.pack.t2{--c:#B8860B}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ccard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;font-size:14px;line-height:1.15;min-height:128px}.ccard b{font:800 14px/1.15 var(--body)}.ccard small{font:800 13px var(--body);opacity:.8}.ccard.lk{opacity:.75}
+.cpic{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#E8ECF7}.cpic{position:relative}.cpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}.cpic svg{width:100%;height:100%}
+.cbig .cpic{aspect-ratio:4/3}.cstat{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font:800 18px var(--body);margin:6px 0}.cstat b{font-size:22px}
+.avtop{display:flex;gap:12px;align-items:stretch}.avfig{flex:1;background:linear-gradient(#FFE3F1,#E7DBFF);border-radius:20px;padding:6px;display:grid;place-items:center}.avfig svg{height:230px;width:auto;max-width:100%}.avside{display:flex;flex-direction:column;gap:10px;justify-content:center;width:112px}
+.avtabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.avtabs .btn{padding:8px 0;font-size:22px;min-height:0}
+.avcol{display:flex;gap:8px;justify-content:center}.avcol .btn{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:18px;background:var(--c);color:#fff}
+.avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.avit{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:13px;line-height:1.1}.avit b{font:800 13px/1.1 var(--body);text-align:center}.avit small{font:800 12px var(--body);opacity:.8}.avit.on{box-shadow:0 0 0 4px #2EBD6B,0 6px 0 rgba(0,0,0,.2)}
+.avp{display:block;width:100%;height:62px;background:#F4F0FF;border-radius:10px}.avp svg{width:100%;height:100%}
+.avmini{padding:2px 8px!important;height:58px;display:grid!important;place-items:center}.avmini svg{height:52px;width:auto}
 .sec{font:800 14px var(--body);color:#fff;opacity:.92;margin:6px 4px -6px;text-transform:uppercase;letter-spacing:.6px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;min-height:100px}
@@ -299,6 +310,88 @@ const dRounds=()=>S.settings.dRounds||4,dPct=()=>S.settings.dPct==null?75:S.sett
 function daily(p){if(!p.daily||p.daily.d!==today())p.daily={d:today(),r:0,f:0,done:false};return p.daily}
 const allCfg=p=>{const c=cfgOf(p);return{add:{on:true,max:Math.max(100,c.add.max)},sub:{on:true,max:Math.max(100,c.sub.max)},mul:{on:true,tabs:ALLT.slice()},div:{on:true,tabs:ALLT.slice()},word:{on:true}}};
 const cfgOf=p=>{const d=DEFCFG(),c=p.cfg||{};for(const k in d)Object.assign(d[k],c[k]||{});return d};
+/* ---- zbierky za hviezdicky: Riskove auta (balicky) a Ninkina postava (oblecenie). Plati sa tymi istymi hviezdickami ako minuty. ---- */
+const CARS=[["octavia","Škoda Octavia",0,"🇨🇿",220,150,"#2E7D5B"],["fabia","Škoda Fabia",0,"🇨🇿",205,110,"#D93025"],["golf","Volkswagen Golf",0,"🇩🇪",214,130,"#3B6FD4"],["ceed","Kia Ceed",0,"🇰🇷",200,120,"#8A8F9C"],["p208","Peugeot 208",0,"🇫🇷",190,100,"#F2B705"],["fiat500","Fiat 500",0,"🇮🇹",160,70,"#7FD1C7"],["mini","Mini Cooper",0,"🇬🇧",210,136,"#B3261E"],["duster","Dacia Duster",0,"🇷🇴",175,110,"#C96F2B"],["corolla","Toyota Corolla",0,"🇯🇵",180,140,"#5E6B7A"],["model3","Tesla Model 3",0,"🇺🇸",261,460,"#E8ECF7"],["touareg","Volkswagen Touareg",0,"🇩🇪",250,340,"#30343F"],["wrangler","Jeep Wrangler",0,"🇺🇸",180,272,"#4F7A28"],["p911","Porsche 911",1,"🇩🇪",293,385,"#F2B705"],["mustang","Ford Mustang",1,"🇺🇸",250,450,"#1F4FBF"],["corvette","Chevrolet Corvette",1,"🇺🇸",296,482,"#D93025"],["m3","BMW M3",1,"🇩🇪",250,480,"#2BA36B"],["r8","Audi R8",1,"🇩🇪",331,620,"#8A8F9C"],["gtr","Nissan GT-R",1,"🇯🇵",315,570,"#5E6B7A"],["amggt","Mercedes-AMG GT",1,"🇩🇪",315,585,"#C9A227"],["supra","Toyota Supra",1,"🇯🇵",250,340,"#E65A1F"],["mx5","Mazda MX-5",1,"🇯🇵",219,184,"#B3261E"],["challenger","Dodge Challenger",1,"🇺🇸",320,717,"#7A2BBF"],["a110","Alpine A110",1,"🇫🇷",250,252,"#2F6FE0"],["ttrs","Audi TT RS",1,"🇩🇪",250,400,"#3DB6E0"],["huracan","Lamborghini Huracán",2,"🇮🇹",325,640,"#8BD32B"],["aventador","Lamborghini Aventador",2,"🇮🇹",350,770,"#F2B705"],["f40","Ferrari F40",2,"🇮🇹",324,478,"#D21F1F"],["laferrari","Ferrari LaFerrari",2,"🇮🇹",350,963,"#D21F1F"],["chiron","Bugatti Chiron",2,"🇫🇷",420,1500,"#2456C9"],["veyron","Bugatti Veyron",2,"🇫🇷",407,1001,"#1B2A4E"],["p1","McLaren P1",2,"🇬🇧",350,916,"#F28C1B"],["agera","Koenigsegg Agera RS",2,"🇸🇪",447,1160,"#E8ECF7"],["huayra","Pagani Huayra",2,"🇮🇹",370,730,"#9AA3B2"],["phantom","Rolls-Royce Phantom",2,"🇬🇧",250,571,"#30343F"],["contgt","Bentley Continental GT",2,"🇬🇧",333,635,"#1E5C46"],["p918","Porsche 918 Spyder",2,"🇩🇪",345,887,"#C9CED8"]],CWIKI={"octavia":"Škoda Octavia","fabia":"Škoda Fabia","golf":"Volkswagen Golf","ceed":"Kia Ceed","p208":"Peugeot 208","fiat500":"Fiat 500 (2007)","mini":"Mini Hatch","duster":"Dacia Duster","corolla":"Toyota Corolla","model3":"Tesla Model 3","touareg":"Volkswagen Touareg","wrangler":"Jeep Wrangler","p911":"Porsche 911","mustang":"Ford Mustang","corvette":"Chevrolet Corvette","m3":"BMW M3","r8":"Audi R8","gtr":"Nissan GT-R","amggt":"Mercedes-AMG GT","supra":"Toyota Supra","mx5":"Mazda MX-5","challenger":"Dodge Challenger","a110":"Alpine A110 (2017)","ttrs":"Audi TT","huracan":"Lamborghini Huracán","aventador":"Lamborghini Aventador","f40":"Ferrari F40","laferrari":"LaFerrari","chiron":"Bugatti Chiron","veyron":"Bugatti Veyron","p1":"McLaren P1","agera":"Koenigsegg Agera","huayra":"Pagani Huayra","phantom":"Rolls-Royce Phantom VIII","contgt":"Bentley Continental GT","p918":"Porsche 918 Spyder"},CFT={},CTIER=[['🚗','Bežné',5],['🏎️','Športové',10],['👑','Super',15]];
+const col=p=>{if(!p.col)p.col={cars:[],spent:0};return p.col};
+/* fotky: nahladovy obrazok z clanku na Wikipedii (len volne licencovane subory z Wikimedia Commons), autor a licencia sa nacitaju z Commons a ulozia sa */
+const cimg=()=>S.cimg||(S.cimg={});
+async function wikiImg(key,title){const c=cimg();if(c[key]||CFT[key])return;CFT[key]=1;try{
+  const r=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=960&pilicense=free&titles='+encodeURIComponent(title))).json();
+  const pg=Object.values(r.query.pages)[0];if(!pg||!pg.thumbnail||!/\/wikipedia\/commons\//.test(pg.thumbnail.source))throw 0;
+  const m=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&titles='+encodeURIComponent('File:'+pg.pageimage))).json();
+  const x=Object.values(m.query.pages)[0].imageinfo[0].extmetadata,strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,90),lic=strip(x.LicenseShortName&&x.LicenseShortName.value);if(!lic)throw 0;
+  c[key]={u:pg.thumbnail.source,a:strip(x.Artist&&x.Artist.value)||'neznámy autor',l:lic,f:pg.pageimage};saveLocal();if(view==='col'||view==='card')render()}catch(e){CFT[key]=2}}
+function carPic(c,own){const im=own&&cimg()[c[0]];
+  const f=own?c[6]:'#6B7285',w=own?'#BFE6FF':'#8A90A3',b=['M10 62 Q12 44 40 42 L62 22 Q70 16 100 16 L140 16 Q156 16 168 34 L176 44 Q196 46 196 62 L196 70 L10 70Z','M6 64 Q10 48 50 44 L80 26 Q96 20 126 22 Q150 24 170 44 Q198 48 198 64 L198 70 L6 70Z','M4 66 Q8 54 56 48 L92 30 Q112 24 140 28 L176 46 Q200 50 200 64 L200 70 L4 70Z'][c[2]],g=['M68 24 L100 22 L100 42 L50 42Z M108 22 L138 22 Q150 24 158 42 L108 42Z','M86 30 Q98 26 122 28 L122 44 L62 44Z M130 28 Q146 30 160 44 L130 44Z','M96 34 Q112 30 136 33 L160 46 L72 46Z'][c[2]];
+  return(im?`<img src="${esc(im.u)}" alt="" loading="lazy" onerror="this.remove()">`:'')+`<svg viewBox="0 0 204 90" aria-hidden="true"><ellipse cx="102" cy="84" rx="92" ry="5" fill="rgba(0,0,0,.18)"/><path d="${b}" fill="${f}" stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"/>${c[2]===2?`<path d="M176 40 L200 34 L200 42Z" fill="${f}" stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"/>`:''}<path d="${g}" fill="${w}" stroke="#1B2A4E" stroke-width="2"/><g fill="#1B2A4E"><circle cx="52" cy="70" r="14"/><circle cx="154" cy="70" r="14"/></g><g fill="#C9CED8"><circle cx="52" cy="70" r="6"/><circle cx="154" cy="70" r="6"/></g>${own?'':'<text x="102" y="60" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">?</text>'}</svg>`}
+function colView(p){const o=col(p).cars,t=COLT;o.filter(id=>CARS.find(c=>c[0]===id)[2]===t).forEach((id,i)=>setTimeout(()=>wikiImg(id,CWIKI[id]),300+i*500));return head('Garáž','profile')+`<div class="stats"><div class="stat">★ ${p.stars}<small>hviezdičky</small></div><div class="stat">${o.length} / ${CARS.length}<small>áut v garáži</small></div></div>
+  <div class="packs">${CTIER.map((x,i)=>{const left=CARS.filter(c=>c[2]===i&&!o.includes(c[0])).length,need=x[2]-p.stars;return`<button class="btn pack t${i}" data-act="pack" data-t="${i}" ${left?'':'disabled'}><span class="big">${x[0]}</span><b>${x[1]}</b><small>${left?(need>0?'chýba '+need+' ★':'★ '+x[2]):'✓ máš všetky'}</small></button>`}).join('')}</div>
+  <p class="muted small" style="margin:0;text-align:center">Balíček ti dá jedno nové auto. Žiadne sa nezopakuje.</p>
+  ${COLM?`<div class="fb no" style="font-size:17px">${esc(COLM)}</div>`:''}
+  <div class="seg s3">${CTIER.map((x,i)=>`<button class="btn ${t===i?'':'white'}" data-act="colt" data-t="${i}">${x[0]} ${o.filter(id=>CARS.find(c=>c[0]===id)[2]===i).length}/${CARS.filter(c=>c[2]===i).length}</button>`).join('')}</div>
+  <div class="cgrid">${CARS.filter(c=>c[2]===t).map(c=>{const own=o.includes(c[0]);return`<button class="btn white ccard${own?'':' lk'}" ${own?`data-act="card" data-id="${c[0]}"`:'disabled'}><span class="cpic">${carPic(c,own)}</span><b>${own?esc(c[1]):'? ? ?'}</b>${own?`<small>${c[3]} 🏁 ${c[4]}</small>`:''}</button>`}).join('')}</div>`}
+let COLT=0,COLM='',COLN=null;
+function cardView(p){const c=CARS.find(x=>x[0]===COLN.id),nw=COLN.nw;wikiImg(c[0],CWIKI[c[0]]);return(nw?'':head(esc(c[1]),'gocol'))+`${nw?`<h2 style="text-align:center">Nové auto! 🎉</h2>`:''}
+  <div class="panel cbig ${nw?'hop':''}"><div class="cpic">${carPic(c,true)}</div><h3 style="margin:8px 0 2px;text-align:center">${esc(c[1])}</h3>
+  <div class="cstat"><span>${c[3]}</span><span>🏁 <b>${c[4]}</b> km/h</span><span>🐎 <b>${c[5]}</b> koní</span></div><div class="muted small" style="text-align:center">${CTIER[c[2]][0]} ${CTIER[c[2]][1]} auto. Údaje sú približné.</div></div>
+  <button class="btn" data-act="gocol">${nw?'Do garáže':'Späť'}</button>`}
+function creditsView(){const c=cimg(),ks=Object.keys(c);return head('Zdroje obrázkov','lgback')+`<div class="panel"><p class="muted small">Fotografie pochádzajú z Wikimedia Commons a zobrazujú sa priamo odtiaľ, zmenšené. Pri každej je autor a licencia.</p>${ks.length?ks.map(k=>{const n=(CARS.find(x=>x[0]===k)||[0,k])[1];return`<p class="small" style="margin:8px 0;word-break:break-word"><b>${esc(n)}</b>: ${esc(c[k].a)}, ${esc(c[k].l)}. <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[k].f)}" target="_blank" rel="noopener">Zdroj</a></p>`}).join(''):'<p class="small">Zatiaľ sa nenačítala žiadna fotografia.</p>'}</div>`}
+
+/* Ninkina postava: vrstvy SVG; veci sa kupuju za hviezdicky a potom sa daju obliekat */
+const SK='#F6C9A8',AVH=['#5B3A1E','#2B2118','#E0B55A','#B5562C','#8E44AD','#E84F8A'];
+const AVI=[ // id, miesto, nazov, cena, kresba
+['h_long','hair','Dlhé',0,c=>`<path d="M60 64 Q56 18 100 18 Q144 18 140 64 L146 136 Q100 148 54 136Z" fill="${c}"/>`,c=>`<path d="M66 58 Q68 26 100 26 Q132 26 134 58 Q120 42 100 44 Q80 42 66 58Z" fill="${c}"/>`],
+['h_pony','hair','Cop',3,c=>`<path d="M132 40 Q170 44 162 110 Q158 128 148 120 Q154 80 132 62Z" fill="${c}"/>`,c=>`<path d="M64 62 Q62 24 100 24 Q138 24 136 62 Q122 42 100 44 Q78 42 64 62Z" fill="${c}"/><circle cx="134" cy="48" r="6" fill="#FF5FA2"/>`],
+['h_bun','hair','Drdol',3,c=>`<circle cx="100" cy="20" r="16" fill="${c}"/>`,c=>`<path d="M64 62 Q62 26 100 26 Q138 26 136 62 Q122 44 100 46 Q78 44 64 62Z" fill="${c}"/>`],
+['h_bob','hair','Mikádo',4,c=>`<path d="M60 64 Q56 20 100 20 Q144 20 140 64 L142 96 Q100 104 58 96Z" fill="${c}"/>`,c=>`<path d="M64 60 Q68 30 100 30 Q132 30 136 60 L128 50 L72 50Z" fill="${c}"/>`],
+['h_braid','hair','Vrkoče',5,c=>`<g fill="${c}"><ellipse cx="58" cy="100" rx="9" ry="14"/><ellipse cx="56" cy="124" rx="8" ry="13"/><ellipse cx="55" cy="146" rx="7" ry="11"/><ellipse cx="142" cy="100" rx="9" ry="14"/><ellipse cx="144" cy="124" rx="8" ry="13"/><ellipse cx="145" cy="146" rx="7" ry="11"/></g><g fill="#FFC531"><circle cx="55" cy="160" r="5"/><circle cx="145" cy="160" r="5"/></g>`,c=>`<path d="M64 62 Q62 24 100 24 Q138 24 136 62 Q120 40 100 44 Q80 40 64 62Z" fill="${c}"/>`],
+['t_tee','top','Tričko',0,()=>`<path d="M70 104 L130 104 L152 124 L142 140 L130 130 L130 198 L70 198 L70 130 L58 140 L48 124Z" fill="#3BA7FF"/><path d="M100 150 l5 10 11 1 -8 8 2 11 -10 -6 -10 6 2 -11 -8 -8 11 -1Z" fill="#FFC531"/>`],
+['t_hood','top','Mikina',6,()=>`<path d="M66 100 L134 100 L158 126 L150 190 L138 190 L134 140 L134 202 L66 202 L66 140 L62 190 L50 190 L42 126Z" fill="#7A2BBF"/><path d="M84 100 Q100 122 116 100" fill="none" stroke="#5A1E92" stroke-width="5"/><rect x="82" y="162" width="36" height="22" rx="8" fill="#5A1E92"/><path d="M94 106 v22 M106 106 v22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
+['t_crop','top','Hip-hop tričko',6,()=>`<path d="M68 104 L132 104 L158 130 L146 148 L132 136 L132 190 L68 190 L68 136 L54 148 L42 130Z" fill="#1B2A4E"/><text x="100" y="160" text-anchor="middle" font-size="26" font-weight="800" fill="#FFC531">N</text><path d="M68 190 h64" stroke="#FFC531" stroke-width="5"/>`],
+['t_blouse','top','Blúzka',5,()=>`<path d="M72 104 L128 104 L148 124 L140 138 L128 130 L128 198 L72 198 L72 130 L60 138 L52 124Z" fill="#FFF3F8"/><path d="M86 104 L100 122 L114 104" fill="#FF8DBE"/><g fill="#FF5FA2"><circle cx="100" cy="136" r="3"/><circle cx="100" cy="152" r="3"/><circle cx="100" cy="168" r="3"/></g>`],
+['t_stripe','top','Pásikavé',4,()=>`<path d="M70 104 L130 104 L152 124 L142 140 L130 130 L130 198 L70 198 L70 130 L58 140 L48 124Z" fill="#fff"/><path d="M70 120 h60 M70 140 h60 M70 160 h60 M70 180 h60" stroke="#FF5FA2" stroke-width="8"/>`],
+['b_jeans','bot','Rifle',0,()=>`<path d="M70 194 L130 194 L126 286 L104 286 L100 222 L96 286 L74 286Z" fill="#3F6FB5"/><path d="M70 200 h60" stroke="#2D4F85" stroke-width="3"/>`],
+['b_baggy','bot','Voľné nohavice',6,()=>`<path d="M64 194 L136 194 L138 288 L104 288 L100 228 L96 288 L62 288Z" fill="#4A4F5C"/><path d="M68 200 v84 M132 200 v84" stroke="#FFC531" stroke-width="4"/>`],
+['b_skirt','bot','Sukňa',5,()=>`<path d="M72 194 L128 194 L146 242 L54 242Z" fill="#FF5FA2"/><path d="M72 200 h56" stroke="#D93F85" stroke-width="3"/>`],
+['b_legg','bot','Legíny',4,()=>`<path d="M74 194 L126 194 L120 284 L106 284 L100 220 L94 284 L80 284Z" fill="#1B2A4E"/><path d="M78 240 l8 -8 M114 256 l8 -8" stroke="#FF5FA2" stroke-width="3"/>`],
+['b_shorts','bot','Kraťasy',4,()=>`<path d="M70 194 L130 194 L132 230 L104 230 L100 214 L96 230 L68 230Z" fill="#2EBD6B"/>`],
+['d_eve','dress','Večerné šaty',12,()=>`<path d="M72 104 Q100 118 128 104 L126 152 L160 296 L40 296 L74 152Z" fill="#7A2BBF"/><path d="M74 152 h52" stroke="#FFC531" stroke-width="5"/><g fill="#FFE9A8"><circle cx="86" cy="200" r="3"/><circle cx="120" cy="230" r="3"/><circle cx="76" cy="256" r="3"/><circle cx="108" cy="270" r="3"/><circle cx="134" cy="268" r="3"/><circle cx="100" cy="180" r="3"/></g>`],
+['d_party','dress','Šaty na oslavu',9,()=>`<path d="M72 104 Q100 116 128 104 L126 150 L150 240 L50 240 L74 150Z" fill="#FF5FA2"/><path d="M74 150 h52" stroke="#fff" stroke-width="5"/><path d="M50 240 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0" fill="none" stroke="#fff" stroke-width="4"/>`],
+['d_summer','dress','Letné šaty',7,()=>`<path d="M78 104 L122 104 L126 150 L144 232 L56 232 L74 150Z" fill="#FFC531"/><g fill="#fff"><circle cx="90" cy="180" r="5"/><circle cx="116" cy="204" r="5"/><circle cx="78" cy="214" r="5"/><circle cx="104" cy="140" r="5"/></g>`],
+['d_gold','dress','Zlaté šaty',15,()=>`<path d="M72 104 Q100 120 128 104 L124 154 Q150 220 164 296 L36 296 Q50 220 76 154Z" fill="#E0A91B"/><path d="M76 154 Q100 166 124 154" fill="none" stroke="#fff" stroke-width="4"/><g fill="#fff"><path d="M100 196 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1Z"/><path d="M70 250 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1Z"/><path d="M132 246 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1Z"/></g>`],
+['s_snk','shoes','Tenisky',0,()=>`<g fill="#fff" stroke="#1B2A4E" stroke-width="2.5"><rect x="66" y="284" width="32" height="14" rx="7"/><rect x="102" y="284" width="32" height="14" rx="7"/></g><path d="M72 291 h14 M108 291 h14" stroke="#FF5FA2" stroke-width="3"/>`],
+['s_high','shoes','Vysoké tenisky',5,()=>`<g fill="#FFC531" stroke="#1B2A4E" stroke-width="2.5"><path d="M72 268 h20 v16 h8 v14 h-34 v-14z"/><path d="M108 268 h20 v16 h8 v14 h-34 v-14z" transform="translate(236,0) scale(-1,1)"/></g>`],
+['s_ball','shoes','Balerínky',4,()=>`<g fill="#FF5FA2" stroke="#1B2A4E" stroke-width="2.5"><ellipse cx="84" cy="292" rx="15" ry="7"/><ellipse cx="116" cy="292" rx="15" ry="7"/></g>`],
+['s_boot','shoes','Čižmy',6,()=>`<g fill="#7A4A21" stroke="#1B2A4E" stroke-width="2.5"><path d="M74 256 h20 v28 h6 v14 h-32 v-14z"/><path d="M106 256 h20 v42 h-32 v-14 h12z" transform="translate(232,0) scale(-1,1)"/></g>`],
+['s_gold','shoes','Zlaté lodičky',8,()=>`<g fill="#E0A91B" stroke="#1B2A4E" stroke-width="2.5"><path d="M68 298 q2 -14 16 -14 q14 0 16 14z"/><path d="M100 298 q2 -14 16 -14 q14 0 16 14z"/></g>`],
+['a_cap','acc','Šiltovka',5,()=>`<path d="M66 44 Q68 14 100 14 Q132 14 134 44Z" fill="#D93025" stroke="#1B2A4E" stroke-width="2.5"/><path d="M130 40 Q160 38 164 50 L130 50Z" fill="#B3261E" stroke="#1B2A4E" stroke-width="2.5"/>`],
+['a_tiara','acc','Korunka',8,()=>`<path d="M74 34 L82 14 L92 28 L100 8 L108 28 L118 14 L126 34Z" fill="#FFC531" stroke="#1B2A4E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="24" r="4" fill="#FF5FA2"/>`],
+['a_glass','acc','Slnečné okuliare',5,()=>`<g fill="#1B2A4E"><rect x="74" y="52" width="22" height="15" rx="6"/><rect x="104" y="52" width="22" height="15" rx="6"/><rect x="94" y="56" width="12" height="4"/></g>`],
+['a_phones','acc','Slúchadlá',6,()=>`<path d="M64 64 Q62 14 100 14 Q138 14 136 64" fill="none" stroke="#1B2A4E" stroke-width="7"/><g fill="#FF5FA2" stroke="#1B2A4E" stroke-width="2.5"><rect x="54" y="52" width="16" height="28" rx="7"/><rect x="130" y="52" width="16" height="28" rx="7"/></g>`],
+['a_neck','acc','Náhrdelník',4,()=>`<path d="M84 100 Q100 122 116 100" fill="none" stroke="#FFC531" stroke-width="3"/><circle cx="100" cy="113" r="5" fill="#3BA7FF" stroke="#1B2A4E" stroke-width="1.5"/>`],
+['a_bow','acc','Mašľa',3,()=>`<g fill="#FF5FA2" stroke="#1B2A4E" stroke-width="2.5" stroke-linejoin="round"><path d="M100 24 L80 12 L80 36Z"/><path d="M100 24 L120 12 L120 36Z"/><circle cx="100" cy="24" r="6"/></g>`],
+['p_star','paint','Hviezdičky',3,()=>`<g fill="#FFC531"><path d="M76 70 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1Z"/><path d="M124 70 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1Z"/></g>`],
+['p_cat','paint','Mačička',4,()=>`<path d="M100 66 l-4 -4 h8z" fill="#1B2A4E"/><path d="M82 68 h-14 M82 73 l-13 4 M118 68 h14 M118 73 l13 4" stroke="#1B2A4E" stroke-width="1.8" stroke-linecap="round"/>`],
+['p_bfly','paint','Motýľ',5,()=>`<g transform="translate(122 72)"><ellipse cx="-5" cy="-3" rx="6" ry="5" fill="#8E44AD"/><ellipse cx="5" cy="-3" rx="6" ry="5" fill="#8E44AD"/><ellipse cx="-4" cy="5" rx="4" ry="4" fill="#3BA7FF"/><ellipse cx="4" cy="5" rx="4" ry="4" fill="#3BA7FF"/><rect x="-1" y="-6" width="2" height="14" rx="1" fill="#1B2A4E"/></g>`],
+['p_heart','paint','Srdiečko',3,()=>`<path d="M73 76 q-5 -6 0 -9 q4 -2 5 2 q1 -4 5 -2 q5 3 0 9 l-5 5z" fill="#FF5FA2"/>`]];
+const AVS=[['hair','💇','Účes'],['top','👕','Vrch'],['bot','👖','Spodok'],['dress','👗','Šaty'],['shoes','👟','Topánky'],['acc','👑','Doplnky'],['paint','🎨','Maľovanie']];
+const av=p=>{if(!p.av)p.av={own:['h_long','t_tee','b_jeans','s_snk'],on:{hair:'h_long',top:'t_tee',bot:'b_jeans',shoes:'s_snk'},hc:AVH[0],spent:0};return p.av};
+const avI=id=>AVI.find(x=>x[0]===id);
+function avSvg(on,hc,only){const it=k=>on[k]&&avI(on[k]),h=it('hair'),d=it('dress');
+  const body=`<rect x="92" y="90" width="16" height="18" fill="${SK}"/><g fill="${SK}"><rect x="48" y="116" width="15" height="74" rx="7"/><rect x="137" y="116" width="15" height="74" rx="7"/><rect x="80" y="196" width="17" height="94" rx="8"/><rect x="103" y="196" width="17" height="94" rx="8"/><path d="M70 104 h60 v96 h-60z"/></g>`;
+  const face=`<circle cx="100" cy="62" r="34" fill="${SK}"/><g fill="#1B2A4E"><circle cx="88" cy="60" r="4"/><circle cx="112" cy="60" r="4"/></g><g fill="#FF9BB5" opacity=".7"><circle cx="78" cy="72" r="6"/><circle cx="122" cy="72" r="6"/></g><path d="M89 76 Q100 86 111 76" fill="none" stroke="#1B2A4E" stroke-width="3" stroke-linecap="round"/>`;
+  if(only){const x=avI(only);return`<svg viewBox="${x[1]==='hair'||x[1]==='acc'||x[1]==='paint'?'40 0 120 120':x[1]==='shoes'?'50 240 100 66':x[1]==='dress'?'20 90 160 215':x[1]==='bot'?'40 180 120 116':'30 90 140 124'}" aria-hidden="true">${x[1]==='hair'?x[4](hc)+face+x[5](hc):x[1]==='acc'||x[1]==='paint'?face+`<path d="M66 58 Q68 30 100 30 Q132 30 134 58 Q120 44 100 46 Q80 44 66 58Z" fill="${hc}"/>`+x[4]():x[4]()}</svg>`}
+  return`<svg viewBox="20 0 160 304" aria-hidden="true">${h?h[4](hc):''}${body}${d?'':(it('bot')?it('bot')[4]():'')}${d?'':(it('top')?it('top')[4]():'')}${d?d[4]():''}${it('shoes')?it('shoes')[4]():''}${face}${it('paint')?it('paint')[4]():''}${h?h[5](hc):''}${it('acc')?it('acc')[4]():''}</svg>`}
+let AVT='hair',AVM='',AVB=null;
+function avView(p){const a=av(p),list=AVI.filter(x=>x[1]===AVT);return head('Moja postava','profile')+`<div class="avtop"><div class="avfig">${avSvg(a.on,a.hc)}</div><div class="avside"><div class="stat">★ ${p.stars}<small>hviezdičky</small></div><div class="stat">${a.own.length} / ${AVI.length}<small>vecí v šatníku</small></div></div></div>
+  <div class="avtabs">${AVS.map(s=>`<button class="btn ${AVT===s[0]?'':'white'}" data-act="avt" data-t="${s[0]}" aria-label="${s[2]}">${s[1]}</button>`).join('')}</div>
+  ${AVT==='hair'?`<div class="avcol">${AVH.map(c=>`<button class="btn" data-act="avhc" data-c="${c}" style="--c:${c}" aria-label="Farba vlasov">${a.hc===c?'✓':''}</button>`).join('')}</div>`:''}
+  ${AVB?`<div class="panel" style="text-align:center"><b>${esc(avI(AVB)[2])}</b> stojí ★ ${avI(AVB)[3]}. Kúpiť?<div class="row" style="margin-top:8px"><button class="btn" style="flex:1" data-act="avbuy">Kúpiť</button><button class="btn white" style="flex:1" data-act="avno">Nie</button></div></div>`:AVM?`<div class="fb no" style="font-size:17px">${esc(AVM)}</div>`:''}
+  <div class="avgrid">${list.map(x=>{const own=a.own.includes(x[0]),on=a.on[x[1]]===x[0]&&!(a.on.dress&&(x[1]==='top'||x[1]==='bot'));return`<button class="btn white avit${on?' on':''}" data-act="avitem" data-id="${x[0]}"><span class="avp">${avSvg(a.on,a.hc,x[0])}</span><b>${esc(x[2])}</b><small>${on?'✓ mám na sebe':own?'obliecť':'★ '+x[3]}</small></button>`}).join('')}</div>
+  <p class="muted small" style="margin:0;text-align:center">Šaty sa nosia namiesto vrchu a spodku. Ťuknutím na oblečenú vec ju vyzlečieš.</p>`}
+function avCard(p){if(p.mode!=='type')return'';const a=av(p);return`<button class="btn cat" data-act="goav"><span class="big avmini">${avSvg(a.on,a.hc)}</span><span class="grow">Moja postava<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Obliekaj ju a kupuj veci za ★</small></span></button>`}
+function colLine(q){return q.mode==='pick'?`<div>Garáž: <b>${col(q).cars.length}</b> z ${CARS.length} áut, minuté ★ ${col(q).spent||0}.</div>`:`<div>Postava: <b>${av(q).own.length}</b> z ${AVI.length} vecí, minuté ★ ${av(q).spent||0}.</div>`}
+
 /* ---- opakovanie chyb: pokazena uloha sa vrati o den, potom o tyzden ---- */
 const dplus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const dnum=s=>{const a=String(s).split('-');return a[0]*10000+a[1]*100+ +a[2]};
@@ -712,6 +805,7 @@ function render(){
     ${p.mode==='type'?`<div class="seg"><button class="btn ${ptab==='kviz'?'':'white'}" data-act="ptab" data-t="kviz">★ Kvíz</button><button class="btn ${ptab==='uc'?'':'white'}" data-act="ptab" data-t="uc">📖 Učenie</button></div>`:''}
     ${p.mode==='type'&&ptab==='uc'?learnMenu(p):p.mode==='pick'?kidMenu(p):`<div class="stack">${cats(p).map(c=>`<button class="btn cat${c.fin?' fin':''}" data-act="start" data-cat="${c.id}" ${c.off?'disabled':''}><span class="big">${c.big}</span><span class="grow">${c.t}${c.s?`<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${c.s}</small>`:''}</span></button>`).join('')}</div>`}
     ${p.mode==='pick'?'':lgCard(p)}
+    ${avCard(p)}
     ${p.mode==='type'&&p.own===true?`<button class="btn white" style="font-size:20px" data-act="topics">Vybrať si okruhy</button>`:''}`;
   }
   else if(view==='quiz'){
@@ -745,6 +839,10 @@ function render(){
   else if(view==='games')app.innerHTML=gamesView(p);
   else if(view==='game')app.innerHTML=gameView(p);
   else if(view==='gres')app.innerHTML=gresView(p);
+  else if(view==='col')app.innerHTML=colView(p);
+  else if(view==='card')app.innerHTML=cardView(p);
+  else if(view==='credits')app.innerHTML=creditsView();
+  else if(view==='av')app.innerHTML=avView(p);
   else if(view==='lgs')app.innerHTML=lgsView(p);
   else if(view==='lg')app.innerHTML=lgView(p);
   else if(view==='lgr')app.innerHTML=lgrView(p);
@@ -773,7 +871,7 @@ function render(){
       const rows=Object.keys(q.stats).map(k=>{const s=q.stats[k];return`<tr><td>${CATNAME[k]||k}</td><td>${s.quiz||0}</td><td>${s.q?Math.round(100*s.first/s.q):0} %</td></tr>`}).join('');
       return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars}</b></div>
       <div>Čas dnes: získané <b>${m.e} min</b>, uplatnené <b>${m.u} min</b>.</div>
-      ${dayTable(q)}${learnLine(q)}${lgLine(q)}${errLine(q)}
+      ${dayTable(q)}${learnLine(q)}${lgLine(q)}${colLine(q)}${errLine(q)}
       <button class="btn" style="font-size:20px" data-act="redeem" data-id="${id}" ${av>0?'':'disabled'}>${av>0?'Uplatniť '+av+' min':'Žiadne minúty na uplatnenie'}</button>
       ${rows?`<table><tr><th>Kategória</th><th>Kvízy</th><th>Na 1. pokus</th></tr>${rows}</table>`:'<div class="muted small">Zatiaľ žiadny dokončený kvíz.</div>'}
       <label class="f">Meno <input type="text" id="name-${id}" maxlength="14" value="${esc(q.name)}"></label>
@@ -792,7 +890,7 @@ function render(){
       <label class="f">PIN (4 číslice) <input type="text" id="set-pin" inputmode="numeric" maxlength="4" value="${esc(st.pin)}"></label>
       <button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button>
       <div class="fb ok" aria-live="polite" style="font-size:18px;min-height:24px">${savedMsg}</div>
-      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button>${['a','b'].map(i=>`<button class="btn white" style="font-size:18px" data-act="lgtest" data-id="${i}">Vyskúšať logické hry: ${esc(S.profiles[i].name)}</button>`).join('')}
+      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button><button class="btn white" style="font-size:18px" data-act="credits">Zdroje obrázkov v zbierkach</button>${['a','b'].map(i=>`<button class="btn white" style="font-size:18px" data-act="lgtest" data-id="${i}">Vyskúšať logické hry: ${esc(S.profiles[i].name)}</button>`).join('')}
       <div class="muted small">${voiceInfo()}</div>
       <div class="muted small">${dbOk?'Pokrok sa ukladá do účtu a je rovnaký na všetkých zariadeniach.':'Pokrok sa ukladá len v tomto zariadení.'}</div></section>`+bkPanel();
     savedMsg='';
@@ -1135,6 +1233,7 @@ const KSEC=[['Počítanie',['p10','w10','clk','mon']],['Hlavolamy',['log','geo',
 function kidMenu(p){const by={};cats(p).forEach(c=>by[c.id]=c);const tile=c=>`<button class="btn tile${c.fin?' fin':''}" data-act="start" data-cat="${c.id}"><span class="tb">${c.big}</span><span class="tl">${KLBL[c.id]||c.t}</span>${c.fin?'<span class="tf">✓</span>':''}</button>`;
   let h=KSEC.map(([t,ids])=>{const it=ids.filter(i=>by[i]);return it.length?`<div class="sec">${t}</div><div class="tiles">${it.map(i=>tile(by[i])).join('')}</div>`:''}).join('');
   const fun=[];if(lgMax(p)>=1){const s=lgState(p),left=lgMax(p)-lgDay(p).n;fun.push(`<button class="btn tile lgc ${s}" data-act="lgo"><span class="tb">${s==='lock'?'🔒':'🎮'}</span><span class="tl">Hry<br>${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED:s==='done'?'zajtra 🌙':'ešte '+left+'×'}</span></button>`)}
+  fun.push(`<button class="btn tile" data-act="gocol"><span class="tb">🏎️</span><span class="tl">Garáž<br>${col(p).cars.length} / ${CARS.length}</span></button>`);
   if(fun.length)h+=`<div class="sec">Zábava</div><div class="tiles">${fun.join('')}</div>`;return h}
 function lgCard(p){if(lgMax(p)<1)return'';const s=lgState(p),left=lgMax(p)-lgDay(p).n;
   return`<button class="btn cat lgc ${s}" data-act="lgo"><span class="big">${s==='lock'?'🔒':'🎮'}</span><span class="grow">Hry<small style="display:block;font:800 14px/1.2 var(--body);opacity:.95">${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED+(p.mode==='type'?' dnes, potom sa odomknú':''):s==='done'?'Zajtra znova 🌙':'Dnes ešte '+lgCnt(left)}</small></span></button>`}
@@ -1287,6 +1386,21 @@ app.addEventListener('click',e=>{
   if(a==='gtest'){gClear();if(!cur)cur='b';G={test:true};return go('games')}
   if(a==='gback'){gClear();G=null;cur=null;return go('parent',null)}
   if(a==='play')return startGame(b.dataset.g);
+  if(a==='gocol'){COLM='';COLN=null;return go('col')}
+  if(a==='colt'){COLT=+b.dataset.t;COLM='';return render()}
+  if(a==='credits')return go('credits');
+  if(a==='card'){COLN={id:b.dataset.id};return go('card')}
+  if(a==='pack'){const t=+b.dataset.t,o=col(p),left=CARS.filter(c=>c[2]===t&&!o.cars.includes(c[0])),cost=CTIER[t][2];if(!left.length)return;if(p.stars<cost){COLM='Na tento balíček ti chýba ešte '+(cost-p.stars)+' ★.';return render()}
+    const c=pick(left);p.stars-=cost;o.spent=(o.spent||0)+cost;o.cars.push(c[0]);save(cur);COLT=t;COLM='';COLN={id:c[0],nw:1};go('card');if(S.settings.sfx!==false)(fxOf(p)==='goal'?cheer:beat)();return}
+  if(a==='goav'){AVM='';AVB=null;return go('av')}
+  if(a==='avt'){AVT=b.dataset.t;AVM='';AVB=null;return render()}
+  if(a==='avhc'){av(p).hc=b.dataset.c;save(cur);return render()}
+  if(a==='avno'){AVB=null;return render()}
+  if(a==='avitem'){const A=av(p),x=avI(b.dataset.id);AVM='';AVB=null;if(!x)return;
+    if(!A.own.includes(x[0])){if(x[3]>p.stars)AVM='Na túto vec ti chýba ešte '+(x[3]-p.stars)+' ★.';else AVB=x[0];return render()}
+    const tb=x[1]==='top'||x[1]==='bot';if(tb&&A.on.dress){A.on[x[1]]=x[0];delete A.on.dress}else if(A.on[x[1]]===x[0]){if(x[1]!=='hair')delete A.on[x[1]]}else A.on[x[1]]=x[0];
+    if(!A.on.dress){if(!A.on.top)A.on.top='t_tee';if(!A.on.bot)A.on.bot='b_jeans'}save(cur);return render()}
+  if(a==='avbuy'){const A=av(p),x=avI(AVB);AVB=null;if(!x||A.own.includes(x[0])||p.stars<x[3])return render();p.stars-=x[3];A.spent=(A.spent||0)+x[3];A.own.push(x[0]);A.on[x[1]]=x[0];if(x[1]==='top'||x[1]==='bot')delete A.on.dress;save(cur);render();if(S.settings.sfx!==false)(fxOf(p)==='goal'?cheer:beat)();return}
   if(a==='bkmake'){BK={code:bkCode(),msg:'Kód je pripravený. Uložte si ho.'};S.settings.bk=new Date().toLocaleDateString('sk-SK');saveLocal();return render()}
   if(a==='bkcopy'){const t=document.getElementById('bk-out');if(t){t.select();try{(navigator.clipboard?navigator.clipboard.writeText(BK.code):Promise.reject()).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}BK.msg='Skopírované. Vložte si kód do e-mailu alebo poznámok.';render()}return}
   if(a==='bkshare'){if(!BK||!BK.code)return;const name='Jenny-zaloha-'+today()+'.txt';try{const f=new File([BK.code],name,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Jenny záloha'}).catch(()=>{});return}}catch(e){}
@@ -1342,7 +1456,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222093904';
+const BUILD='20261222104413';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
