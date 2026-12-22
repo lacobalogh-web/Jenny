@@ -205,6 +205,7 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .dg{display:block;margin:4px auto;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dg g[data-tp],.dg g[data-ti]{cursor:pointer}.dg g.dim{opacity:.4}.dgc{margin:6px auto 2px;width:max-content;max-width:100%;background:var(--k,#2EBD6B);color:#fff;font:800 18px var(--body);padding:5px 14px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 #cks{display:block;width:min(100%,236px);height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .stt{font-size:14px;margin:6px 0}.stt th,.stt td{padding:5px 4px;text-align:center}.stt td:first-child,.stt th:first-child{text-align:left}select{font:800 16px var(--body);padding:8px;border-radius:10px;border:2px solid #C9CED8;max-width:55%}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.stg .stat{font-size:22px;padding:8px 2px}.stb{display:flex;align-items:flex-end;height:110px;margin:8px 0 4px;padding-bottom:16px}.stb span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:linear-gradient(#EEF1F7,#EEF1F7) bottom/100% 100% no-repeat;border-radius:4px 4px 0 0}.stb i{display:block;background:#2EBD6B}.stb i.e{background:#F2994A;border-radius:4px 4px 0 0}.stb em{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font:800 10px var(--body);color:var(--muted)}
 .cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ccard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;font-size:14px;line-height:1.15;min-height:128px}.ccard b{font:800 14px/1.15 var(--body)}.ccard small{font:800 13px var(--body);opacity:.8}.ccard.lk{opacity:.75}
 .cpic{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#E8ECF7}.cpic{position:relative}.cpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#E8ECF7;display:block;z-index:1}.cpic svg{width:100%;height:100%}
 .cbig .cpic{aspect-ratio:4/3}.cstat{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font:800 18px var(--body);margin:6px 0}.cstat b{font-size:22px}
@@ -599,7 +600,7 @@ async function nsPull(force){if(!NS)return false;try{const r=await nsReq('GET');
       if(!rem){if(own&&loc.ts&&(id==='settings'||nsScore(loc)>0))nsPush(id);return}
       const take=rem.ts!==loc.ts&&(mine?(force||nsScore(loc)===0||rem.ts>(loc.ts||0)):rem.ts>(loc.ts||0));
       if(take){const ph=loc.photo;Object.keys(loc).forEach(k=>delete loc[k]);Object.assign(loc,rem.d);if(ph)loc.photo=ph;ch=true}else if(own&&(loc.ts||0)>rem.ts)nsPush(id)});
-    nsSt={t:Date.now(),e:''};if(ch){saveLocal();if(['home','profile','parent'].includes(view))render()}return true}catch(e){nsSt.e=e.message||'bez spojenia';return false}}
+    nsSt={t:Date.now(),e:''};if(ch){saveLocal();if(['home','profile','parent','stats'].includes(view))render()}return true}catch(e){nsSt.e=e.message||'bez spojenia';return false}}
 function nsBoot(){const m=location.hash.match(/k=([a-z0-9-]{16,40})&o=([abp])/);if(m){NS={k:m[1],o:m[2]};try{localStorage.setItem(NSK,JSON.stringify(NS))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}if(NS)nsPull()}
 function nsPanel(){const t=nsSt.t?new Date(nsSt.t).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'}):'';
   return`<section class="panel"><b>Automatická záloha</b>`+(NS?`<div class="muted small">Zapnutá. ${NS.o==='p'?'Toto je <b>telefón rodiča</b>: pokrok oboch detí sa sem len načítava, odosielajú sa iba spoločné nastavenia.':`Tento telefón ukladá pokrok: <b>${esc(S.profiles[NS.o].name)}</b>. Pokrok druhého dieťaťa sa sem len načítava.`} Fotky sa neposielajú.${t?' Posledné spojenie o '+t+'.':''}</div>${nsSt.e?`<div class="fb no" style="font-size:16px">Záloha sa nepodarila: ${esc(nsSt.e)}. Skúsim to znova pri ďalšej zmene.</div>`:''}
@@ -620,6 +621,21 @@ function statTable(q){const ks=Object.keys(q.days||{}),agg=n=>{const a={q:0,ok:0
   return`<table class="stt"><tr><th></th><th>Úloh</th><th>Na 1. pokus</th><th>S chybou</th><th>%</th><th>★</th><th>min</th></tr>${R.map(([n,a])=>`<tr><td><b>${n}</b></td><td>${a.q}</td><td>${a.ok}</td><td>${a.q-a.ok}</td><td>${a.q?Math.round(100*a.ok/a.q):0}</td><td>${a.st}</td><td>${Math.round(a.sec/60)}</td></tr>`).join('')}</table>
   <div class="muted small">Aktívnych dní: ${R[1][1].d} zo 7, ${R[2][1].d} z 30. „S chybou“ sú úlohy, ktoré nevyšli na prvý pokus alebo s nápovedou.</div>
   ${cs.length?`<table class="stt"><tr><th>Okruhy za 7 dní, od najslabšieho</th><th>Úloh</th><th>Na 1. pokus</th></tr>${cs.map(x=>`<tr><td>${CATNAME[x[0]]||x[0]}</td><td>${x[1]}</td><td>${Math.round(100*x[2]/x[1])} %</td></tr>`).join('')}</table>`:'<div class="muted small">Prehľad podľa okruhov sa zbiera od 22. 12. a ukáže sa po prvých kvízoch.</div>'}`}
+/* ---- statistika pre rodicov: samostatna obrazovka za PIN-om ---- */
+let PINTO='parent',STP=7;
+function statCard(id,n){const q=S.profiles[id],D=q.days||{},days=[...Array(n)].map((_,i)=>{const k=dplus(i-n+1);return[k,D[k]||{}]}),a={q:0,ok:0,sec:0,st:0,d:0,c:{}};
+  days.forEach(([k,d])=>{if(d.q)a.d++;a.q+=d.q||0;a.ok+=d.ok||0;a.sec+=d.sec||0;a.st+=d.st!=null?d.st:(d.ok||0);Object.keys(d.c||{}).forEach(c=>{const x=a.c[c]=a.c[c]||[0,0];x[0]+=d.c[c][0];x[1]+=d.c[c][1]})});
+  const mx=Math.max(10,...days.map(x=>x[1].q||0)),cs=Object.keys(a.c).map(c=>[c,a.c[c][0],a.c[c][1]]).filter(x=>x[1]>0).sort((x,y)=>x[2]/x[1]-y[2]/y[1]),t=D[today()]||{},box=(v,l)=>`<div class="stat">${v}<small>${l}</small></div>`;
+  return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars||0}</b></div>
+  ${a.q?`<div class="stg">${box(a.q,'úloh')}${box(a.ok,'na 1. pokus')}${box(a.q-a.ok,'s chybou')}${box(Math.round(100*a.ok/a.q)+' %','úspešnosť')}${box(a.st,'★ získané')}${box(Math.round(a.sec/60),'minút v appke')}</div>
+  <div class="stb" style="gap:${n>7?2:6}px" aria-hidden="true">${days.map(([k,d],i)=>{const qq=d.q||0,ok=d.ok||0;return`<span><i style="height:${Math.round(100*(qq-ok)/mx)}%" class="e"></i><i style="height:${Math.round(100*ok/mx)}%"></i>${n<=7||i%5===n%5-1||i===n-1?`<em>${k.split('-')[2]}.</em>`:'<em></em>'}</span>`}).join('')}</div>
+  <div class="muted small"><b style="color:#2EBD6B">■</b> na prvý pokus &nbsp; <b style="color:#F2994A">■</b> s chybou. Aktívnych dní: <b>${a.d}</b> z ${n}. Dnes: ${t.q||0} úloh, ${t.ok||0} na prvý pokus.</div>
+  ${cs.length?`<table class="stt"><tr><th>Okruhy, od najslabšieho</th><th>Úloh</th><th>Na 1. pokus</th></tr>${cs.map(x=>`<tr><td>${CATNAME[x[0]]||x[0]}</td><td>${x[1]}</td><td>${Math.round(100*x[2]/x[1])} %</td></tr>`).join('')}</table>`:'<div class="muted small">Rozpis podľa okruhov sa zbiera od 22. 12.</div>'}`
+  :`<div class="muted" style="font-size:16px">Za posledných ${n} dní tu nie sú žiadne úlohy. Ak má ${esc(q.name)} vlastný telefón, zapnite na ňom automatickú zálohu (Rodič → Automatická záloha → Telefón: ${esc(q.name)}).</div>`}</section>`}
+function statsView(){const t=nsSt.t?new Date(nsSt.t).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'}):'';
+  return head('Štatistika','home')+`<div class="seg"><button class="btn ${STP===7?'':'white'}" data-act="stp" data-n="7">Týždeň</button><button class="btn ${STP===30?'':'white'}" data-act="stp" data-n="30">Mesiac</button></div>${statCard('a',STP)}${statCard('b',STP)}
+  <p class="muted small" style="text-align:center;margin:0">${NS?(nsSt.e?'Načítanie zo zálohy sa nepodarilo: '+esc(nsSt.e)+'.':t?'Údaje zo zálohy načítané o '+t+'.':'Načítavam údaje zo zálohy…'):'Automatická záloha je na tomto telefóne vypnutá, vidíte len to, čo sa hralo tu.'}</p>
+  <button class="btn white" style="font-size:18px" data-act="statpar">Rodičovská zóna a nastavenia</button>`}
 function bkPanel(){const last=S.settings.bk;return`<section class="panel"><b>Záloha pokroku</b>
   <div class="muted small">Hviezdičky, medaily, zbierky a nastavenia sú uložené len v tomto telefóne. Záložný kód si uložte (napr. pošlite si ho e-mailom). Na novom telefóne ho vložíte nižšie. ${last?'Posledná záloha: '+esc(last)+'.':'Záloha ešte nebola vytvorená.'}</div>
   <button class="btn white" style="font-size:18px" data-act="bkmake">Vytvoriť záložný kód</button>
@@ -1008,7 +1024,7 @@ function render(){
   document.body.className=cur&&view!=='home'&&view!=='pin'&&view!=='parent'?'c-'+cur:'';
   const p=cur?S.profiles[cur]:null,st=S.settings;
   if(view==='home'){
-    app.innerHTML=`<div class="row"><span class="grow"></span><button class="btn white pill" data-act="pin">Rodič</button></div>
+    app.innerHTML=`<div class="row"><span class="grow"></span><button class="btn white pill" data-act="pinstat">📊 Štatistika</button><button class="btn white pill" data-act="pin">Rodič</button></div>
     <div class="hero2"><div class="moon"></div><div class="jen">${jenny()}</div><h1>Jenny</h1><p class="tag">Hav! Kto sa ide dnes učiť?</p></div>
     <div class="whos">${['a','b'].map(id=>{const q=S.profiles[id],m=mins(q);return`<button class="btn who c-${id}" data-act="open" data-id="${id}">${q.photo?`<span class="ava ph" style="background-image:url('${q.photo}')"></span>`:`<span class="ava">${esc((q.name||'?').trim().charAt(0).toUpperCase())}</span>`}<b>${esc(q.name)}</b></button>`}).join('')}</div>`;
   }
@@ -1087,8 +1103,9 @@ function render(){
     app.innerHTML=head('Moje okruhy','profile')+`<section class="panel">${cfgForm(cur,cfgOf(p))}<button class="btn" data-act="savetopics">Uložiť</button></section>`;
   }
   else if(view==='pin'){
-    app.innerHTML=head('Rodičovská zóna','home')+`<p class="lead">Zadajte PIN</p><div class="pin">${'●'.repeat(pin.length)||'&nbsp;'}</div><div class="fb no" aria-live="polite">${pinMsg}</div>`+keypad(false);
+    app.innerHTML=head(PINTO==='stats'?'Štatistika':'Rodičovská zóna','home')+`<p class="lead">Zadajte PIN</p><div class="pin">${'●'.repeat(pin.length)||'&nbsp;'}</div><div class="fb no" aria-live="polite">${pinMsg}</div>`+keypad(false);
   }
+  else if(view==='stats')app.innerHTML=statsView();
   else if(view==='parent'){
     app.innerHTML=head('Rodičovská zóna','home')+['a','b'].map(id=>{const q=S.profiles[id],m=mins(q),av=m.e-m.u;
       const rows=Object.keys(q.stats).map(k=>{const s=q.stats[k];return`<tr><td>${CATNAME[k]||k}</td><td>${s.quiz||0}</td><td>${s.q?Math.round(100*s.first/s.q):0} %</td></tr>`}).join('');
@@ -1624,7 +1641,7 @@ app.addEventListener('click',e=>{
     if(view==='pin'){
       if(k==='del')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
       pinMsg='';
-      if(pin.length===4){if(pin===st.pin){pin='';return go('parent',null)}pin='';pinMsg='Nesprávny PIN'}
+      if(pin.length===4){if(pin===st.pin){pin='';if(PINTO==='stats'){go('stats',null);if(NS)nsPull().then(()=>{if(view==='stats')render()});return}return go('parent',null)}pin='';pinMsg='Nesprávny PIN'}
       return render();
     }
     if(view==='drill'&&D&&!D.lock){
@@ -1641,7 +1658,9 @@ app.addEventListener('click',e=>{
   }
   const a=b.dataset.act;
   if(a==='home'){gClear();stopClips();cur=null;armed=null;return go('home')}
-  if(a==='pin'){pin='';pinMsg='';return go('pin',null)}
+  if(a==='pin'||a==='pinstat'){PINTO=a==='pinstat'?'stats':'parent';pin='';pinMsg='';return go('pin',null)}
+  if(a==='stp'){STP=+b.dataset.n;return render()}
+  if(a==='statpar')return go('parent',null);
   if(a==='open'){go('profile',b.dataset.id);const pp=S.profiles[cur];if(!pp.introDone){pp.introDone=true;save(cur);return playIntro(pp)}return sayClip(['w'+r(1,3)],'Ahoj '+S.profiles[cur].name+', vítaj späť! Poď si precvičiť matematiku.')}
   if(a==='profile'||a==='quit'){if(a==='quit')save(cur);Q=a==='quit'?null:Q;return go('profile')}
   if(a==='togglevoice'){p.speak=!p.speak;save(cur);render();if(p.speak)sayClip(['voiceon'],'Hlas je zapnutý.');else{stopClips();try{speechSynthesis.cancel()}catch(e){}if(T)try{T.stop()}catch(e){}}return}
@@ -1767,7 +1786,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222185235';
+const BUILD='20261222185937';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
@@ -1775,7 +1794,7 @@ function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)retur
 setTimeout(checkVer,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NS&&(view==='home'||view==='profile'))nsPull()});
 let lastTouch=Date.now(),tk=0;
 document.addEventListener('pointerdown',()=>{lastTouch=Date.now();ac()},{passive:true});
-setInterval(()=>{const p=cur&&S.profiles[cur];if(!p||view==='home'||view==='pin'||view==='parent'||document.hidden||Date.now()-lastTouch>60000)return;day(p).sec++;if(++tk%15===0)saveLocal()},1000);
+setInterval(()=>{const p=cur&&S.profiles[cur];if(!p||view==='home'||view==='pin'||view==='parent'||view==='stats'||document.hidden||Date.now()-lastTouch>60000)return;day(p).sec++;if(++tk%15===0)saveLocal()},1000);
 function start(d){if(d&&d.v==='profile'&&S.profiles[d.id]){view='profile';cur=d.id}render();initDb();nsBoot()}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({v:view==='home'||view==='pin'||view==='parent'?'home':'profile',id:cur}));
