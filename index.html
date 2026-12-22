@@ -1786,7 +1786,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261222193035';
+const BUILD='20261222193611';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
@@ -1795,7 +1795,7 @@ setTimeout(checkVer,1500);document.addEventListener('visibilitychange',()=>{if(!
 let lastTouch=Date.now(),tk=0;
 document.addEventListener('pointerdown',()=>{lastTouch=Date.now();ac()},{passive:true});
 setInterval(()=>{const p=cur&&S.profiles[cur];if(!p||view==='home'||view==='pin'||view==='parent'||view==='stats'||document.hidden||Date.now()-lastTouch>60000)return;day(p).sec++;if(++tk%15===0)saveLocal()},1000);
-function start(d){if(d&&d.v==='profile'&&S.profiles[d.id]){view='profile';cur=d.id}render();initDb();nsBoot()}
+function start(d){if(d&&d.v==='profile'&&S.profiles[d.id]){view='profile';cur=d.id}(()=>{const q=S.profiles.b;if(q&&!q.mpv){q.mpv=1;if(q.mode==='pick'&&q.minPer===4){q.minPer=3;save('b')}else saveLocal()}})();render();initDb();nsBoot()}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({v:view==='home'||view==='pin'||view==='parent'?'home':'profile',id:cur}));
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
