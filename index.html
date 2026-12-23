@@ -739,7 +739,7 @@ async function uimSync(idx){if(!NS)return;await UIMR;let ch=false;const ks=new S
   if(ch&&['fb','fcard','gball','uimg','profile'].includes(view))render()}
 function uimFile(f){const k=UIMK;if(!f||!k)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=360,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);uimSet(k,{ts:Date.now(),d:c.toDataURL('image/jpeg',.74)});UIMT='';uimPush(k);render()};im.onerror=()=>{UIMT='Tento súbor sa nedá otvoriť ako obrázok.';render()};im.src=u}
 function uimView(){const row=(k,t)=>`<div class="uir">${uim(k)?`<img src="${uim(k)}" alt="">`:'<span class="uie">—</span>'}<b class="grow">${esc(t)}</b><button class="btn white" data-act="uimadd" data-k="${k}">${uim(k)?'Zmeniť':'Pridať'}</button>${uim(k)?`<button class="btn white icon" data-act="uimdel" data-k="${k}" aria-label="Odstrániť">✕</button>`:''}</div>`,T=['Futbalisti','Znaky áut','Zlatá lopta'];
-  return head('Vlastné obrázky','uimback')+`<p class="lead" style="font-size:15px">Obrázky vyberáte z galérie tohto telefónu. Uložia sa len v telefónoch vašej rodiny a v súkromnej zálohe${NS?'':' (záloha je na tomto telefóne vypnutá, obrázok ostane len tu)'}. Na verejnú stránku sa nedostanú.</p>
+  return head('Vlastné obrázky','uimback')+`<p class="lead" style="font-size:15px">Obrázky vyberáte z galérie tohto telefónu. Uložia sa len v telefónoch vašej rodiny a v súkromnej zálohe. Na verejnú stránku sa nedostanú.</p>${NS?'':'<div class="panel" style="background:#FFE3E3;color:#8A1C1C;font-weight:700;font-size:15px">⚠️ Toto zariadenie nie je prepojené s rodinnou zálohou. Obrázky ostanú len tu a deti ich neuvidia. Otvorte rodičovský odkaz s kódom alebo zapnite zálohu v zóne Rodič.</div>'}
   <input type="file" id="uim-file" accept="image/*" style="display:none">
   <div class="seg s3">${T.map((t,i)=>`<button class="btn ${UIMS===i?'':'white'}" style="font-size:14px" data-act="uimtab" data-t="${i}">${t}</button>`).join('')}</div>
   ${UIMT?`<div class="fb no" style="font-size:16px">${esc(UIMT)}</div>`:''}
@@ -1924,7 +1924,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261223140036';
+const BUILD='20261223145537';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
