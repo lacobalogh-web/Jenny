@@ -1229,7 +1229,7 @@ function render(){
       <label class="f">Meno <input type="text" id="name-${id}" maxlength="14" value="${esc(q.name)}"></label>
       <div class="row2"><button class="btn white" data-act="photo" data-id="${id}">${q.photo?'Zmeniť fotku':'Pridať fotku'}</button>${q.photo?`<button class="btn white" data-act="photodel" data-id="${id}">Odstrániť fotku</button>`:'<span></span>'}</div><input type="file" accept="image/*" class="phin" data-id="${id}" id="ph-${id}" hidden>
       <label class="f">Minút za ${st.starsPer} ★ <input type="number" id="min-${id}" min="1" max="60" value="${mp(q)}"></label>
-      <label class="f">${q.mode==='type'?'Hlas Jenny v hrách a tlačidlo 🔊 v kvíze':'Čítať nahlas'} <input type="checkbox" id="speak-${id}" ${gvo(q)?'checked':''}></label>
+      <label class="f">${q.mode==='type'?'Hlas Jenny v hrách a tlačidlo 🔊 v kvíze':'Čítať nahlas'} <input type="checkbox" id="speak-${id}" ${(q.mode==='type'?q.gv!==false:q.speak)?'checked':''}></label>
       <label class="f">Povinný prvý okruh dňa <select id="must-${id}"><option value="">žiadny</option>${cats0(q).filter(c=>c.id!=='day').map(c=>`<option value="${c.id}" ${mustCat(q)===c.id?'selected':''}>${esc(CATNAME[c.id]||c.t)}</option>`).join('')}</select></label>
       <label class="f">Logických hier denne (0 = skryť, 99 = bez obmedzenia) <input type="number" id="lgmax-${id}" min="0" max="99" value="${lgMax(q)}"></label>
       ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):`<div class="topic"><b>Okruhy a zbierky</b><span class="muted small">Vypnutý okruh dieťa v ponuke neuvidí.</span></div>${CATS.pick.map(c=>[c.id,KLBL[c.id]||CATNAME[c.id]||c.t]).concat([['col','Garáž'],['fb','Futbalisti']]).map(([k,t])=>`<label class="f">${esc(String(t).replace(/<br>/g,' '))} <input type="checkbox" id="on-${id}-${k}" ${(q.off||[]).includes(k)?'':'checked'}></label>`).join('')}`}
@@ -1919,7 +1919,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261223095244';
+const BUILD='20261223120713';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
@@ -1928,7 +1928,7 @@ setTimeout(checkVer,1500);document.addEventListener('visibilitychange',()=>{if(!
 let lastTouch=Date.now(),tk=0;
 document.addEventListener('pointerdown',()=>{lastTouch=Date.now();ac()},{passive:true});
 setInterval(()=>{const p=cur&&S.profiles[cur];if(!p||view==='home'||view==='pin'||view==='parent'||view==='stats'||view==='uimg'||document.hidden||Date.now()-lastTouch>60000)return;day(p).sec++;if(++tk%15===0)saveLocal()},1000);
-function start(d){if(d&&d.v==='profile'&&S.profiles[d.id]){view='profile';cur=d.id}(()=>{const q=S.profiles.b;if(q&&!q.mpv){q.mpv=1;if(q.mode==='pick'&&q.minPer===4){q.minPer=3;save('b')}else saveLocal()}})();UIMR=uimLoad().then(()=>{if(Object.keys(UIM).length&&view!=='quiz')render()});render();initDb();nsBoot()}
+function start(d){if(d&&d.v==='profile'&&S.profiles[d.id]){view='profile';cur=d.id}(()=>{const q=S.profiles.a;if(q&&q.mode==='type'&&!q.gvf){q.gvf=1;if(q.gv===false){q.gv=true;save('a')}else saveLocal()}})();(()=>{const q=S.profiles.b;if(q&&!q.mpv){q.mpv=1;if(q.mode==='pick'&&q.minPer===4){q.minPer=3;save('b')}else saveLocal()}})();UIMR=uimLoad().then(()=>{if(Object.keys(UIM).length&&view!=='quiz')render()});render();initDb();nsBoot()}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({v:view==='home'||view==='pin'||view==='parent'?'home':'profile',id:cur}));
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
