@@ -400,11 +400,11 @@ function ckQ(){if(Math.random()<.35)return ckSet();const x=Math.random(),h=r(1,1
   if(x<.8){const H=r(7,19),M=pick([0,15,30,45]),d=pick([20,25,35,40,45,50]),e=H*60+M+d,E=tm(Math.floor(e/60),e%60),bad=n=>tm(Math.floor((e+n)/60),(e+n)%60),W=pick(['Film','Tréning','Krúžok','Rozprávka']);
     return TQ(`${W} začne o ${tm(H,M)} a trvá ${d} minút. Kedy skončí?`,[E,bad(10),bad(-10),bad(60),bad(-5)],E,`${tm(H,M)} + ${d} minút = ${E}.`+(M+d>=60?` Do celej hodiny chýba ${60-M} minút, zvyšných ${d-(60-M)} pripočítaš potom.`:''),'ck:c'+H+M+d)}
   const H=r(6,20),a=r(0,7)*5,b=a+r(2,(55-a)/5)*5,d=b-a;return TQ(`Koľko minút prejde od ${tm(H,a)} do ${tm(H,b)}?`,[d,d+5,d-5,d+10,60-d].filter(v=>v>0).map(String),String(d),`${b} − ${a} = ${d} minút.`,'ck:d'+H+a+b)}
-function mnQ(){const x=Math.random(),TH=[['zošit',120],['pero',250],['guma',80],['pravítko',150],['nálepky',190],['džús',130],['rožok',40],['jogurt',90],['čokoláda',170],['ceruzka',60]];
+function mnQ(){const x=Math.random(),TH=[['zošit',150],['pero',250],['gumu',50],['pravítko',150],['nálepky',200],['džús',150],['rožok',50],['jogurt',100],['čokoládu',200],['ceruzku',50],['knihu',350],['loptu',300]];
   const O=(ans,ds)=>[eur(ans)].concat(shuf(ds).map(d=>ans+d).filter(v=>v>0).map(eur));
-  if(x<.3){let a;do{a=[...Array(r(3,5))].map(()=>pick([10,20,50,50,100,100,200,500]))}while(sum(a)>1500);a.sort((p,q)=>q-p);const s=sum(a);return Object.assign(TQ('Koľko peňazí je tu spolu?',O(s,[10,-10,100,-100,50]),eur(s),'Najprv spočítaj eurá, potom centy. 100 centov je 1 euro.','mn:a'+a.join('-'),`<div class="qpic">${monRow(a)}</div>`),{k:'mn'})}
-  if(x<.6){const [A,B]=shuf(TH.slice()),pay=pick([500,1000]),s=A[1]+B[1],ch=pay-s;return Object.assign(TQ(`Kúpiš ${A[0]} za ${eur(A[1])} a ${B[0]} za ${eur(B[1])}. Platíš ${eur(pay)}. Koľko ti vydajú?`,O(ch,[10,-10,100,-100,s-ch]),eur(ch),`Spolu to stojí ${eur(s)}. ${eur(pay)} − ${eur(s)} = ${eur(ch)}.`,'mn:b'+A[0]+B[0]+pay),{k:'mn'})}
-  if(x<.8){const n=r(2,5),u=pick([30,40,50,60,80,120]),t=n*u,N=pick(['rožky','jogurty','ceruzky','nálepky','lízanky']);return Object.assign(TQ(`${n} ${N} stoja spolu ${eur(t)}. Koľko stojí jeden kus?`,O(u,[10,-10,20,-20,t-u]),eur(u),`${eur(t)} : ${n} = ${eur(u)}.`,'mn:c'+n+u),{k:'mn'})}
+  if(x<.3){let a;do{a=[...Array(r(3,5))].map(()=>pick([50,50,100,100,200,200,500]))}while(sum(a)>1500);a.sort((p,q)=>q-p);const s=sum(a);return Object.assign(TQ('Koľko peňazí je tu spolu?',O(s,[50,-50,100,-100,200]),eur(s),'Najprv spočítaj celé eurá, potom päťdesiatcentovky. Dve päťdesiatcentovky sú 1 euro.','mn:a'+a.join('-'),`<div class="qpic">${monRow(a)}</div>`),{k:'mn'})}
+  if(x<.6){const [A,B]=shuf(TH.slice()),s=A[1]+B[1],pay=s>=450?1000:pick([500,1000]),ch=pay-s;return Object.assign(TQ(`Kúpiš ${A[0]} za ${eur(A[1])} a ${B[0]} za ${eur(B[1])}. Platíš ${eur(pay)}. Koľko ti vydajú?`,O(ch,[50,-50,100,-100,150]),eur(ch),`Spolu to stojí ${eur(s)}. ${eur(pay)} − ${eur(s)} = ${eur(ch)}.`,'mn:b'+A[0]+B[0]+pay),{k:'mn'})}
+  if(x<.8){const n=r(2,5),u=pick([50,100,150,200,250,350]),t=n*u,N=pick(['rožky','jogurty','ceruzky','nálepky','lízanky']);return Object.assign(TQ(`${n} ${N} stoja spolu ${eur(t)}. Koľko stojí jeden kus?`,O(u,[50,-50,100,-100,150]),eur(u),`${eur(t)} : ${n} = ${eur(u)}.`,'mn:c'+n+u),{k:'mn'})}
   const [A,B,C]=shuf(TH.slice()),have=pick([300,500]),s=A[1]+B[1]+C[1],ok=s<=have;return Object.assign(TQ(`Máš ${eur(have)}. Chceš ${A[0]} (${eur(A[1])}), ${B[0]} (${eur(B[1])}) a ${C[0]} (${eur(C[1])}). Stačí ti to?`,['Áno, stačí','Nie, nestačí','Vyjde to presne'],s===have?'Vyjde to presne':ok?'Áno, stačí':'Nie, nestačí',`Spolu to stojí ${eur(s)}. `+(s===have?'Je to presne toľko, koľko máš.':ok?`Ostane ti ${eur(have-s)}.`:`Chýba ti ${eur(s-have)}.`),'mn:d'+A[0]+B[0]+C[0]+have),{k:'mn'})}
 
 /* ---- zbierky za hviezdicky: Riskove auta (balicky) a Ninkina postava (oblecenie). Plati sa tymi istymi hviezdickami ako minuty. ---- */
@@ -1924,7 +1924,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261223122701';
+const BUILD='20261223140036';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
