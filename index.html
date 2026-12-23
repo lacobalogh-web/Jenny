@@ -205,7 +205,7 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .dg{display:block;margin:4px auto;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dg g[data-tp],.dg g[data-ti]{cursor:pointer}.dg g.dim{opacity:.4}.dgc{margin:6px auto 2px;width:max-content;max-width:100%;background:var(--k,#2EBD6B);color:#fff;font:800 18px var(--body);padding:5px 14px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 #cks{display:block;width:min(100%,236px);height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .stt{font-size:14px;margin:6px 0}.stt th,.stt td{padding:5px 4px;text-align:center}.stt td:first-child,.stt th:first-child{text-align:left}select{font:800 16px var(--body);padding:8px;border-radius:10px;border:2px solid #C9CED8;max-width:55%}
-.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.stg .stat{font-size:22px;padding:8px 2px}.stb{display:flex;align-items:flex-end;height:110px;margin:8px 0 4px;padding-bottom:16px}.stb span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:linear-gradient(#EEF1F7,#EEF1F7) bottom/100% 100% no-repeat;border-radius:4px 4px 0 0}.stb i{display:block;background:#2EBD6B}.stb i.e{background:#F2994A;border-radius:4px 4px 0 0}.stb em{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font:800 10px var(--body);color:var(--muted)}
+.ptabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 0;background:var(--bg1,var(--paper))}.ptabs .btn{min-height:0;padding:6px 1px 5px;font:800 11px/1.15 var(--body);display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px;box-shadow:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ptabs .btn span{font-size:19px;line-height:1.1}.ptab{display:flex;flex-direction:column;gap:14px}.pgh{margin:0;font:800 17px var(--body);opacity:.7;text-transform:uppercase;letter-spacing:.04em}.pdet>summary{font:800 17px var(--body);cursor:pointer;padding:6px 0}.pdet[open]>summary{margin-bottom:8px}.pdet{display:flex;flex-direction:column;gap:8px}.pdet>*{margin-top:8px}.pdet>summary{margin-top:0}.psave{position:sticky;bottom:8px;z-index:6}.psave .btn{width:100%;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pfacts{margin:6px 0;padding-left:20px;font-size:15px}.pfacts li{margin:3px 0}.dl{display:block;font:800 11px var(--body);font-style:normal}.dl.up{color:#1E9E57}.dl.dn{color:#D9534F}.pbar{display:block;height:5px;border-radius:3px;background:#E6E9F0;margin-top:3px;overflow:hidden}.pbar i{display:block;height:100%}.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.stg .stat{font-size:22px;padding:8px 2px}.stb{display:flex;align-items:flex-end;height:110px;margin:8px 0 4px;padding-bottom:16px}.stb span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:linear-gradient(#EEF1F7,#EEF1F7) bottom/100% 100% no-repeat;border-radius:4px 4px 0 0}.stb i{display:block;background:#2EBD6B}.stb i.e{background:#F2994A;border-radius:4px 4px 0 0}.stb em{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font:800 10px var(--body);color:var(--muted)}
 .utbg{position:absolute;inset:0;width:100%;height:100%}.gbs:not(.own){filter:grayscale(.75) brightness(1.05);opacity:.8}.gball.own svg{animation:none}.gbv{display:grid;place-items:center;gap:6px;text-align:center}.gbv svg{animation:hop 1.8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,210,63,.75))}
 .uty{position:relative;width:100%;aspect-ratio:1/1.1;border-radius:18px;overflow:hidden;background:linear-gradient(#BFE6FF 0 13%,#8FDB86 13% 100%);container-type:inline-size;border:3px solid #fff}.uth{position:absolute;left:50%;top:3%;transform:translateX(-50%);height:auto;overflow:visible}
 .uti{position:absolute;transform:translate(-50%,-80%);font-size:calc(var(--s)*1cqw);line-height:1;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;-webkit-touch-callout:none}.uti svg{display:block;width:calc(var(--s)*1cqw);height:calc(var(--s)*1cqw)}.uti .em{display:block}.uti.sel{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #FFC531) drop-shadow(0 0 5px #FFC531)}.uti.hap>*{animation:hop 1.6s ease-in-out infinite}.uti.drag>*{animation:none}
@@ -733,18 +733,24 @@ function statTable(q){const ks=Object.keys(q.days||{}),agg=n=>{const a={q:0,ok:0
   <div class="muted small">Aktívnych dní: ${R[1][1].d} zo 7, ${R[2][1].d} z 30. „S chybou“ sú úlohy, ktoré nevyšli na prvý pokus alebo s nápovedou.</div>
   ${cs.length?`<table class="stt"><tr><th>Okruhy za 7 dní, od najslabšieho</th><th>Úloh</th><th>Na 1. pokus</th></tr>${cs.map(x=>`<tr><td>${CATNAME[x[0]]||x[0]}</td><td>${x[1]}</td><td>${Math.round(100*x[2]/x[1])} %</td></tr>`).join('')}</table>`:'<div class="muted small">Prehľad podľa okruhov sa zbiera od 22. 12. a ukáže sa po prvých kvízoch.</div>'}`}
 /* ---- statistika pre rodicov: samostatna obrazovka za PIN-om ---- */
-let PINTO='parent',STP=7;
-function statCard(id,n){const q=S.profiles[id],D=q.days||{},days=[...Array(n)].map((_,i)=>{const k=dplus(i-n+1);return[k,D[k]||{}]}),a={q:0,ok:0,sec:0,st:0,d:0,c:{}};
-  days.forEach(([k,d])=>{if(d.q)a.d++;a.q+=d.q||0;a.ok+=d.ok||0;a.sec+=d.sec||0;a.st+=d.st!=null?d.st:(d.ok||0);Object.keys(d.c||{}).forEach(c=>{const x=a.c[c]=a.c[c]||[0,0];x[0]+=d.c[c][0];x[1]+=d.c[c][1]})});
-  const mx=Math.max(10,...days.map(x=>x[1].q||0)),cs=Object.keys(a.c).map(c=>[c,a.c[c][0],a.c[c][1]]).filter(x=>x[1]>0).sort((x,y)=>x[2]/x[1]-y[2]/y[1]),t=D[today()]||{},box=(v,l)=>`<div class="stat">${v}<small>${l}</small></div>`;
-  return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars||0}</b></div>
-  ${a.q?`<div class="stg">${box(a.q,'úloh')}${box(a.ok,'na 1. pokus')}${box(a.q-a.ok,'s chybou')}${box(Math.round(100*a.ok/a.q)+' %','úspešnosť')}${box(a.st,'★ získané')}${box(Math.round(a.sec/60),'minút v appke')}</div>
-  <div class="stb" style="gap:${n>7?2:6}px" aria-hidden="true">${days.map(([k,d],i)=>{const qq=d.q||0,ok=d.ok||0;return`<span><i style="height:${Math.round(100*(qq-ok)/mx)}%" class="e"></i><i style="height:${Math.round(100*ok/mx)}%"></i>${n<=7||i%5===n%5-1||i===n-1?`<em>${k.split('-')[2]}.</em>`:'<em></em>'}</span>`}).join('')}</div>
-  <div class="muted small"><b style="color:#2EBD6B">■</b> na prvý pokus &nbsp; <b style="color:#F2994A">■</b> s chybou. Aktívnych dní: <b>${a.d}</b> z ${n}. Dnes: ${t.q||0} úloh, ${t.ok||0} na prvý pokus.</div>
-  ${cs.length?`<table class="stt"><tr><th>Okruhy, od najslabšieho</th><th>Úloh</th><th>Na 1. pokus</th></tr>${cs.map(x=>`<tr><td>${CATNAME[x[0]]||x[0]}</td><td>${x[1]}</td><td>${Math.round(100*x[2]/x[1])} %</td></tr>`).join('')}</table>`:'<div class="muted small">Rozpis podľa okruhov sa zbiera od 22. 12.</div>'}`
-  :`<div class="muted" style="font-size:16px">Za posledných ${n} dní tu nie sú žiadne úlohy. Ak má ${esc(q.name)} vlastný telefón, zapnite na ňom automatickú zálohu (Rodič → Automatická záloha → Telefón: ${esc(q.name)}).</div>`}</section>`}
+let PINTO='parent',STP=7,PT=0,PDO={};
+function statCard(id,n){const q=S.profiles[id],D=q.days||{},rng=o=>[...Array(n)].map((_,i)=>{const k=dplus(i-n+1-o);return[k,D[k]||{}]}),sum=ds=>{const a={q:0,ok:0,sec:0,st:0,d:0,c:{}};ds.forEach(([k,d])=>{if(d.q)a.d++;a.q+=d.q||0;a.ok+=d.ok||0;a.sec+=d.sec||0;a.st+=d.st!=null?d.st:(d.ok||0);Object.keys(d.c||{}).forEach(c=>{const x=a.c[c]=a.c[c]||[0,0];x[0]+=d.c[c][0];x[1]+=d.c[c][1]})});return a};
+  const days=rng(0),a=sum(days),pv=n<=7?sum(rng(n)):null,pc=x=>x.q?Math.round(100*x.ok/x.q):0,dl=(v,u)=>!pv||!pv.q||!v?'':`<em class="dl ${v>0?'up':'dn'}">${v>0?'▲':'▼'} ${Math.abs(v)}${u}</em>`;
+  const mx=Math.max(10,...days.map(x=>x[1].q||0)),cs=Object.keys(a.c).map(c=>[c,a.c[c][0],a.c[c][1]]).filter(x=>x[1]>0).sort((x,y)=>x[2]/x[1]-y[2]/y[1]),box=(v,l,e)=>`<div class="stat">${v}<small>${l}</small>${e||''}</div>`,dn=k=>{const p=k.split('-');return p[2]+'. '+p[1]+'.'};
+  let sr=0;for(let i=0;i<30;i++){const d=D[dplus(-i)];if(d&&d.q)sr++;else if(i)break}
+  const best=days.filter(x=>x[1].q).sort((x,y)=>y[1].q-x[1].q)[0],big=cs.filter(x=>x[1]>=5),act=days.filter(x=>x[1].q||x[1].sec>59).reverse();
+  return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars||0} · ${wal(q)} €</b></div>
+  ${a.q?`<div class="stg">${box(a.q,'úloh',dl(pv?a.q-pv.q:0,''))}${box(a.ok,'na 1. pokus')}${box(a.q-a.ok,'s chybou')}${box(pc(a)+' %','úspešnosť',dl(pv?pc(a)-pc(pv):0,' b.'))}${box(a.st,'★ získané',dl(pv?a.st-pv.st:0,''))}${box(Math.round(a.sec/60),'minút v appke')}</div>
+  ${pv&&pv.q?`<div class="muted small">▲▼ oproti ${n===1?'včerajšku':'predchádzajúcim '+n+' dňom'}.</div>`:''}
+  ${n>1?`<div class="stb" style="gap:${n>7?2:6}px" aria-hidden="true">${days.map(([k,d],i)=>{const qq=d.q||0,ok=d.ok||0;return`<span><i style="height:${Math.round(100*(qq-ok)/mx)}%" class="e"></i><i style="height:${Math.round(100*ok/mx)}%"></i>${n<=7||i%5===n%5-1||i===n-1?`<em>${k.split('-')[2]}.</em>`:'<em></em>'}</span>`}).join('')}</div>
+  <div class="muted small"><b style="color:#2EBD6B">■</b> na prvý pokus &nbsp; <b style="color:#F2994A">■</b> s chybou</div>
+  <ul class="pfacts"><li>Aktívnych dní: <b>${a.d}</b> z ${n}, séria <b>${sr}</b> ${sr===1?'deň':sr>1&&sr<5?'dni':'dní'} po sebe.</li><li>Priemer na aktívny deň: <b>${Math.round(a.q/Math.max(1,a.d))}</b> úloh a <b>${Math.round(a.sec/60/Math.max(1,a.d))}</b> min.</li>${best?`<li>Najlepší deň: <b>${dn(best[0])}</b> (${best[1].q} úloh, ${pc(best[1])} % na prvý pokus).</li>`:''}${big.length>1?`<li>Najslabší okruh: <b>${CATNAME[big[0][0]]||big[0][0]}</b> (${Math.round(100*big[0][2]/big[0][1])} %). Najsilnejší: <b>${CATNAME[big[big.length-1][0]]||big[big.length-1][0]}</b> (${Math.round(100*big[big.length-1][2]/big[big.length-1][1])} %).</li>`:''}</ul>`:''}
+  ${cs.length?`<table class="stt"><tr><th>Okruhy, od najslabšieho</th><th>Úloh</th><th>S chybou</th><th>Na 1. pokus</th></tr>${cs.map(x=>{const pr=Math.round(100*x[2]/x[1]);return`<tr><td>${CATNAME[x[0]]||x[0]}<i class="pbar"><i style="width:${pr}%;background:${pr<60?'#E5484D':pr<80?'#F2994A':'#2EBD6B'}"></i></i></td><td>${x[1]}</td><td>${x[1]-x[2]}</td><td><b>${pr} %</b></td></tr>`}).join('')}</table>`:'<div class="muted small">Rozpis podľa okruhov sa zbiera od 22. 12.</div>'}
+  ${n>1&&act.length?`<details class="pdet"><summary>Deň po dni</summary><table class="stt"><tr><th>Deň</th><th>Úloh</th><th>S chybou</th><th>%</th><th>★</th><th>min</th></tr>${act.map(([k,d])=>`<tr><td>${k===today()?'Dnes':dn(k)}</td><td>${d.q||0}</td><td>${(d.q||0)-(d.ok||0)}</td><td>${pc(d)}</td><td>${d.st!=null?d.st:(d.ok||0)}</td><td>${Math.round((d.sec||0)/60)}</td></tr>`).join('')}</table></details>`:''}
+  <details class="pdet"><summary>Hry, zbierky, opakovanie chýb</summary>${learnLine(q)}${lgLine(q)}${colLine(q)}${errLine(q)}</details>`
+  :`<div class="muted" style="font-size:16px">${n===1?'Dnes tu zatiaľ nie sú žiadne úlohy.':'Za posledných '+n+' dní tu nie sú žiadne úlohy.'} Ak má ${esc(q.name)} vlastný telefón, zapnite na ňom automatickú zálohu (Rodič → Ostatné → Automatická záloha).</div>`}</section>`}
 function statsView(){const t=nsSt.t?new Date(nsSt.t).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'}):'';
-  return head('Štatistika','home')+`<div class="seg"><button class="btn ${STP===7?'':'white'}" data-act="stp" data-n="7">Týždeň</button><button class="btn ${STP===30?'':'white'}" data-act="stp" data-n="30">Mesiac</button></div>${statCard('a',STP)}${statCard('b',STP)}
+  return head('Štatistika','home')+`<div class="seg s3">${[[1,'Dnes'],[7,'Týždeň'],[30,'Mesiac']].map(x=>`<button class="btn ${STP===x[0]?'':'white'}" data-act="stp" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>${statCard('a',STP)}${statCard('b',STP)}
   <p class="muted small" style="text-align:center;margin:0">${NS?(nsSt.e?'Načítanie zo zálohy sa nepodarilo: '+esc(nsSt.e)+'.':t?'Údaje zo zálohy načítané o '+t+'.':'Načítavam údaje zo zálohy…'):'Automatická záloha je na tomto telefóne vypnutá, vidíte len to, čo sa hralo tu.'}</p>
   <button class="btn white" style="font-size:18px" data-act="statpar">Rodičovská zóna a nastavenia</button>`}
 /* ---- vlastne obrazky rodiny (karty futbalistov, znaky aut, Zlata lopta). Ulozene v telefone (IndexedDB) a v sukromnej rodinnej zalohe, nikdy na verejnej stranke. ---- */
@@ -1240,34 +1246,42 @@ function render(){
   else if(view==='stats')app.innerHTML=statsView();
   else if(view==='uimg')app.innerHTML=uimView();
   else if(view==='parent'){
-    app.innerHTML=head('Rodičovská zóna','home')+['a','b'].map(id=>{const q=S.profiles[id],m=mins(q),av=m.e-m.u;
-      const rows=Object.keys(q.stats).map(k=>{const s=q.stats[k];return`<tr><td>${CATNAME[k]||k}</td><td>${s.quiz||0}</td><td>${s.q?Math.round(100*s.first/s.q):0} %</td></tr>`}).join('');
-      return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars}</b></div>
-      <div>Čas dnes: získané <b>${m.e} min</b>, uplatnené <b>${m.u} min</b>.</div>
-      ${statTable(q)}${dayTable(q)}${learnLine(q)}${lgLine(q)}${colLine(q)}${errLine(q)}
+    const P=PT,hid=n=>P===n?'':' hidden',box=(v,l)=>`<div class="stat">${v}<small>${l}</small></div>`,ic=q=>q.mode==='type'?'👧':'👦',T=[['📊','Prehľad'],[ic(S.profiles.a),S.profiles.a.name],[ic(S.profiles.b),S.profiles.b.name],['⭐','Pravidlá'],['🔧','Ostatné']];
+    const kidOv=id=>{const q=S.profiles[id],m=mins(q),av=m.e-m.u,t=(q.days||{})[today()]||{},rows=Object.keys(q.stats).map(k=>{const s=q.stats[k];return`<tr><td>${CATNAME[k]||k}</td><td>${s.quiz||0}</td><td>${s.q?Math.round(100*s.first/s.q):0} %</td></tr>`}).join('');
+      return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars} · ${wal(q)} €</b></div>
+      <div class="stg">${box(t.q||0,'úloh dnes')}${box(t.q?Math.round(100*(t.ok||0)/t.q)+' %':'–','na 1. pokus')}${box(Math.round((t.sec||0)/60),'min v appke')}${box(m.e,'min získané')}${box(m.u,'min uplatnené')}${box(t.st!=null?t.st:(t.ok||0),'★ dnes')}</div>
       <button class="btn" style="font-size:20px" data-act="redeem" data-id="${id}" ${av>0?'':'disabled'}>${av>0?'Uplatniť '+av+' min':'Žiadne minúty na uplatnenie'}</button>
-      ${rows?`<table><tr><th>Kategória</th><th>Kvízy</th><th>Na 1. pokus</th></tr>${rows}</table>`:'<div class="muted small">Zatiaľ žiadny dokončený kvíz.</div>'}
+      ${statTable(q)}
+      <details class="pdet"><summary>Posledné dni, hry, zbierky, opakovanie chýb</summary>${dayTable(q)}${learnLine(q)}${lgLine(q)}${colLine(q)}${errLine(q)}${rows?`<table><tr><th>Od začiatku</th><th>Kvízy</th><th>Na 1. pokus</th></tr>${rows}</table>`:'<div class="muted small">Zatiaľ žiadny dokončený kvíz.</div>'}</details></section>`};
+    const kidSet=id=>{const q=S.profiles[id];
+      return`<section class="panel c-${id}"><h3 class="pgh">Profil</h3>
       <label class="f">Meno <input type="text" id="name-${id}" maxlength="14" value="${esc(q.name)}"></label>
-      <div class="row2"><button class="btn white" data-act="photo" data-id="${id}">${q.photo?'Zmeniť fotku':'Pridať fotku'}</button>${q.photo?`<button class="btn white" data-act="photodel" data-id="${id}">Odstrániť fotku</button>`:'<span></span>'}</div><input type="file" accept="image/*" class="phin" data-id="${id}" id="ph-${id}" hidden>
+      <div class="row2"><button class="btn white" data-act="photo" data-id="${id}">${q.photo?'Zmeniť fotku':'Pridať fotku'}</button>${q.photo?`<button class="btn white" data-act="photodel" data-id="${id}">Odstrániť fotku</button>`:'<span></span>'}</div><input type="file" accept="image/*" class="phin" data-id="${id}" id="ph-${id}" hidden></section>
+      <section class="panel"><h3 class="pgh">Odmeny a pravidlá dňa</h3>
       <label class="f">Minút za ${st.starsPer} ★ <input type="number" id="min-${id}" min="1" max="60" value="${mp(q)}"></label>
-      <label class="f">${q.mode==='type'?'Hlas Jenny v hrách a tlačidlo 🔊 v kvíze':'Čítať nahlas'} <input type="checkbox" id="speak-${id}" ${(q.mode==='type'?q.gv!==false:q.speak)?'checked':''}></label>
       <label class="f">Povinný prvý okruh dňa <select id="must-${id}"><option value="">žiadny</option>${cats0(q).filter(c=>c.id!=='day').map(c=>`<option value="${c.id}" ${mustCat(q)===c.id?'selected':''}>${esc(CATNAME[c.id]||c.t)}</option>`).join('')}</select></label>
-      <label class="f">Logických hier denne (0 = skryť, 99 = bez obmedzenia) <input type="number" id="lgmax-${id}" min="0" max="99" value="${lgMax(q)}"></label>
-      ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):`<div class="topic"><b>Okruhy a zbierky</b><span class="muted small">Vypnutý okruh dieťa v ponuke neuvidí.</span></div>${CATS.pick.map(c=>[c.id,KLBL[c.id]||CATNAME[c.id]||c.t]).concat([['col','Garáž'],['fb','Futbalisti'],['dn','Dinosaury']]).map(([k,t])=>`<label class="f">${esc(String(t).replace(/<br>/g,' '))} <input type="checkbox" id="on-${id}-${k}" ${(q.off||[]).includes(k)?'':'checked'}></label>`).join('')}`}
-      <button class="btn white" style="font-size:16px" data-act="reset" data-id="${id}">${armed===id?'Naozaj vymazať? Ťuknite znova':'Vymazať pokrok'}</button></section>`}).join('')+`
-    <section class="panel"><h2>Pravidlá odmien</h2>
-      <label class="f">Hviezdičiek na výmenu <input type="number" id="set-starsPer" min="1" max="100" value="${st.starsPer}"></label>
-      <label class="f">Najviac ★ denne z jedného okruhu (0 = bez limitu) <input type="number" id="set-catMax" min="0" max="100" value="${catMax()}"></label>
-
-
+      <label class="f">Logických hier denne <input type="number" id="lgmax-${id}" min="0" max="99" value="${lgMax(q)}"></label><div class="muted small">0 = hry skryť, 99 = bez obmedzenia.</div>
+      <label class="f">${q.mode==='type'?'Hlas Jenny (dieťa si ho vie vypnúť aj samo)':'Čítať nahlas'} <input type="checkbox" id="speak-${id}" ${(q.mode==='type'?q.gv!==false:q.speak)?'checked':''}></label></section>
+      <section class="panel"><details class="pdet"${PDO[id]?' open':''} data-pd="${id}"><summary>${q.mode==='type'?'Okruhy na precvičovanie':'Okruhy a zbierky v ponuke'}</summary>
+      ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):`<div class="muted small">Vypnutý okruh dieťa v ponuke neuvidí.</div>${CATS.pick.map(c=>[c.id,KLBL[c.id]||CATNAME[c.id]||c.t]).concat([['col','Garáž'],['fb','Futbalisti'],['dn','Dinosaury']]).map(([k,t])=>`<label class="f">${esc(String(t).replace(/<br>/g,' '))} <input type="checkbox" id="on-${id}-${k}" ${(q.off||[]).includes(k)?'':'checked'}></label>`).join('')}`}</details></section>
+      <section class="panel"><h3 class="pgh">Vyskúšať a vymazať</h3><button class="btn white" style="font-size:18px" data-act="lgtest" data-id="${id}">Vyskúšať logické hry</button>
+      <button class="btn white" style="font-size:16px;color:#B3261E" data-act="reset" data-id="${id}">${armed===id?'Naozaj vymazať? Ťuknite znova':'Vymazať celý pokrok'}</button></section>`};
+    app.innerHTML=head('Rodičovská zóna','home')+`<div class="ptabs">${T.map((t,i)=>`<button class="btn ${P===i?'':'white'}" data-act="ptab" data-t="${i}"><span>${t[0]}</span>${esc(t[1])}</button>`).join('')}</div>
+    <div class="ptab" data-pt="0"${hid(0)}>${kidOv('a')}${kidOv('b')}<button class="btn white" style="font-size:18px" data-act="gostats">📊 Podrobná štatistika (týždeň, mesiac)</button></div>
+    <div class="ptab" data-pt="1"${hid(1)}>${kidSet('a')}</div><div class="ptab" data-pt="2"${hid(2)}>${kidSet('b')}</div>
+    <div class="ptab" data-pt="3"${hid(3)}><section class="panel"><h3 class="pgh">Hviezdičky a minúty</h3>
+      <label class="f">Hviezdičiek na výmenu za minúty <input type="number" id="set-starsPer" min="1" max="100" value="${st.starsPer}"></label>
       <label class="f">Denný strop minút navyše <input type="number" id="set-cap" min="1" max="240" value="${st.cap}"></label>
+      <label class="f">Najviac ★ denne z jedného okruhu <input type="number" id="set-catMax" min="0" max="100" value="${catMax()}"></label><div class="muted small">0 = bez limitu. Po dosiahnutí limitu appka pošle dieťa na iný okruh.</div></section>
+      <section class="panel"><h3 class="pgh">Appka</h3>
       <label class="f">Zvuky pri oslave <input type="checkbox" id="set-sfx" ${st.sfx!==false?'checked':''}></label>
-      <label class="f">PIN (4 číslice) <input type="text" id="set-pin" inputmode="numeric" maxlength="4" value="${esc(st.pin)}"></label>
-      <button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button>
-      <div class="fb ok" aria-live="polite" style="font-size:18px;min-height:24px">${savedMsg}</div>
-      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button><button class="btn white" style="font-size:18px" data-act="credits">Zdroje obrázkov v zbierkach</button>${['a','b'].map(i=>`<button class="btn white" style="font-size:18px" data-act="lgtest" data-id="${i}">Vyskúšať logické hry: ${esc(S.profiles[i].name)}</button>`).join('')}
+      <label class="f">PIN (4 číslice) <input type="text" id="set-pin" inputmode="numeric" maxlength="4" value="${esc(st.pin)}"></label></section></div>
+    <div class="ptab" data-pt="4"${hid(4)}>`+nsPanel()+`<section class="panel"><b>Vlastné obrázky</b><div class="muted small">Vlastné obrázky na karty futbalistov, znaky áut a Zlatú loptu. Nahrané: ${Object.keys(UIM).filter(k=>uim(k)).length}.</div><button class="btn white" style="font-size:18px" data-act="gouimg">Pridať alebo zmeniť obrázky</button></section>`+bkPanel()+`<section class="panel"><b>Skúšky a informácie</b>
+      <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button><button class="btn white" style="font-size:18px" data-act="credits">Zdroje obrázkov v zbierkach</button>
       <div class="muted small">${voiceInfo()}</div>
-      <div class="muted small">${dbOk?'Pokrok sa ukladá do účtu a je rovnaký na všetkých zariadeniach.':(NS?'Pokrok sa zálohuje automaticky.':'Pokrok sa ukladá len v tomto zariadení.')}</div></section>`+nsPanel()+`<section class="panel"><b>Vlastné obrázky</b><div class="muted small">Vlastné obrázky na karty futbalistov, znaky áut a Zlatú loptu. Nahrané: ${Object.keys(UIM).filter(k=>uim(k)).length}.</div><button class="btn white" style="font-size:18px" data-act="gouimg">Pridať alebo zmeniť obrázky</button></section>`+bkPanel();
+      <div class="muted small">${dbOk?'Pokrok sa ukladá do účtu a je rovnaký na všetkých zariadeniach.':(NS?'Pokrok sa zálohuje automaticky.':'Pokrok sa ukladá len v tomto zariadení.')}</div></section></div>
+    <div class="psave"${P>=1&&P<=3?'':' hidden'}><button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button></div>
+    <div class="fb ok" aria-live="polite" style="font-size:18px;min-height:24px">${savedMsg}</div>`;
     savedMsg='';
   }
 }
@@ -1761,7 +1775,7 @@ function lgrView(p){const t=HG.test,again=t||lgState(p)==='open',f=p.g==='f';
   ${again?`<button class="btn" data-act="${t?'lgtest':'lgo'}">🎮 Ďalšia hra</button>`:`<p class="muted" style="text-align:center;margin:0">Dnes už máš odohrané. Zajtra si zahráme znova.</p>`}
   <button class="btn ${again?'white':''}" data-act="${t?'lgback':'profile'}">${t?'Späť k rodičovi':'Späť'}</button>`}
 function lgLine(q){const w=q.lgw||{};return`<div>Logické hry dnes: <b>${lgDay(q).n}</b>${lgMax(q)>50?' (bez obmedzenia)':' z '+lgMax(q)}. Výhry spolu: Kačky <b>${w.duck||0}</b>, Pretekár <b>${w.car||0}</b>, Pavúky <b>${w.spider||0}</b>.</div>`}
-app.addEventListener('pointerdown',lgTap);{const r0=render;render=function(){r0.apply(this,arguments);vtInject()}}
+app.addEventListener('pointerdown',lgTap);app.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.pd)PDO[d.dataset.pd]=d.open},true);{const r0=render;render=function(){r0.apply(this,arguments);vtInject()}}
 app.addEventListener('change',e=>{if(e.target&&e.target.id==='uim-file')uimFile(e.target.files&&e.target.files[0])});
 app.addEventListener('pointerdown',e=>{if(view!=='ut')return;const el=e.target.closest&&e.target.closest('.uti');if(!el)return;e.preventDefault();UTD={i:+el.dataset.i,el,x:e.clientX,y:e.clientY,mv:false}});
 addEventListener('pointermove',e=>{if(!UTD||view!=='ut')return;const y=document.getElementById('uty');if(!y)return;if(!UTD.mv&&Math.hypot(e.clientX-UTD.x,e.clientY-UTD.y)<7)return;UTD.mv=true;UTD.el.classList.add('drag');const b=y.getBoundingClientRect(),px=Math.max(4,Math.min(96,(e.clientX-b.left)/b.width*100)),py=Math.max(20,Math.min(98,(e.clientY-b.top)/b.height*100+3));UTD.px=px;UTD.py=py;UTD.el.style.left=px+'%';UTD.el.style.top=py+'%';UTD.el.style.zIndex=Math.round(py*10)});
@@ -1803,7 +1817,9 @@ app.addEventListener('click',e=>{
   if(a==='home'){gClear();stopClips();cur=null;armed=null;return go('home')}
   if(a==='pin'||a==='pinstat'){PINTO=a==='pinstat'?'stats':'parent';pin='';pinMsg='';return go('pin',null)}
   if(a==='stp'){STP=+b.dataset.n;return render()}
-  if(a==='statpar')return go('parent',null);
+  if(a==='statpar'){PT=0;return go('parent',null)}
+  if(a==='gostats'){go('stats',null);if(NS)nsPull().then(()=>{if(view==='stats')render()});return}
+  if(a==='ptab'){PT=+b.dataset.t;document.querySelectorAll('.ptab').forEach(x=>x.hidden=+x.dataset.pt!==PT);document.querySelectorAll('.ptabs .btn').forEach((x,i)=>x.classList.toggle('white',i!==PT));const sv=document.querySelector('.psave');if(sv)sv.hidden=!(PT>=1&&PT<=3);window.scrollTo(0,0);return}
   if(a==='open'){go('profile',b.dataset.id);const pp=S.profiles[cur];if(!pp.introDone){pp.introDone=true;save(cur);return playIntro(pp)}return sayClip(['w'+r(1,3)],'Ahoj '+S.profiles[cur].name+', vítaj späť! Poď si precvičiť matematiku.')}
   if(a==='profile'||a==='quit'){if(a==='quit')save(cur);Q=a==='quit'?null:Q;return go('profile')}
   if(a==='togglevoice'){p.speak=!p.speak;save(cur);render();if(p.speak)sayClip(['voiceon'],'Hlas je zapnutý.');else{stopClips();try{speechSynthesis.cancel()}catch(e){}if(T)try{T.stop()}catch(e){}}return}
@@ -1955,7 +1971,7 @@ app.addEventListener('click',e=>{
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261223153745';
+const BUILD='20261223154539';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
