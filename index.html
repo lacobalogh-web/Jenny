@@ -27,7 +27,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:600 18px/1.4 var(--body);-webkit-tap-highlight-color:transparent}
-.c-a{--c:var(--a)} .c-b{--c:var(--b)}
+.c-a{--c:var(--a)} .c-b{--c:var(--b)} .c-c{--c:#E8590C} .whos.one{grid-template-columns:1fr;max-width:260px;margin:0 auto}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:4px solid var(--star);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -328,7 +328,7 @@ const THEMES={
   auta:{t:'Autíčka',c:[['🚗','auto'],['🚕','taxík'],['🚙','terénne auto'],['🏎️','formula'],['🚓','polícia'],['🚑','sanitka'],['🚒','hasiči'],['🚌','autobus'],['🚎','trolejbus'],['🚚','nákladiak'],['🚛','kamión'],['🚜','traktor'],['🛻','pick-up'],['🚐','mikrobus'],['🏍️','motorka'],['🚲','bicykel']]}
 };
 const CATS={
-  pick:[{id:'p10',big:'1–10',t:'Počítam do 10'},{id:'w10',big:'🦖 10',t:'Slovné úlohy do 10'},{id:'log',big:'🧩',t:'Hádanky'},{id:'geo',big:'<svg viewBox="0 0 92 40" width="76" height="34" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"><path d="M16 5 L30 33 L2 33Z" fill="#FFC531"/><rect x="36" y="8" width="24" height="24" rx="2" fill="#3BA7FF"/><circle cx="78" cy="20" r="12" fill="#FF5FA2"/></g></svg>',t:'Tvary a kreslenie'},{id:'cal',big:'📅',t:'Dni a mesiace'},{id:'let',big:'Aa',t:'Písmená'},{id:'abc',big:'🔤',t:'Abeceda',s:'Prezeraj a počúvaj'},{id:'enk',big:'🇬🇧',t:'Angličtina'},{id:'enb',big:'👂',t:'Anglické slová'},{id:'zoo',big:'🦁',t:'Zvieratá a dinosaury'},{id:'brd',big:'🚘',t:'Značky áut'},{id:'clk',big:'🕒',t:'Hodiny'},{id:'mon',big:'💶',t:'Peniaze'}],
+  pick:[{id:'p10',big:'1–10',t:'Počítam do 10'},{id:'w10',big:'🦖 10',t:'Slovné úlohy do 10'},{id:'p20',big:'1–20',t:'Počítam do 20'},{id:'w20',big:'🦖 20',t:'Slovné úlohy do 20'},{id:'log',big:'🧩',t:'Hádanky'},{id:'geo',big:'<svg viewBox="0 0 92 40" width="76" height="34" aria-hidden="true"><g stroke="#1B2A4E" stroke-width="3" stroke-linejoin="round"><path d="M16 5 L30 33 L2 33Z" fill="#FFC531"/><rect x="36" y="8" width="24" height="24" rx="2" fill="#3BA7FF"/><circle cx="78" cy="20" r="12" fill="#FF5FA2"/></g></svg>',t:'Tvary a kreslenie'},{id:'cal',big:'📅',t:'Dni a mesiace'},{id:'let',big:'Aa',t:'Písmená'},{id:'abc',big:'🔤',t:'Abeceda',s:'Prezeraj a počúvaj'},{id:'enk',big:'🇬🇧',t:'Angličtina'},{id:'enb',big:'👂',t:'Anglické slová'},{id:'zoo',big:'🦁',t:'Zvieratá a dinosaury'},{id:'brd',big:'🚘',t:'Značky áut'},{id:'clk',big:'🕒',t:'Hodiny'},{id:'mon',big:'💶',t:'Peniaze'}],
 };
 const CATNAME={brd:'Značky áut',rd:'Čítanie s porozumením',an:'Ľudské telo',zoo:'Zvieratá a dinosaury',enk:'Angličtina',clk:'Hodiny',mon:'Peniaze',ck:'Hodiny',mn:'Peniaze',lk:'Logika a myslenie',en:'Angličtina',enl:'Angličtina, učenie',let:'Písmená',vs:'Vybrané slová',vsl:'Vybrané slová, učenie',cal:'Dni a mesiace',geo:'Tvary a kreslenie',md:'Násobenie a delenie',p10:'Počítam do 10',p20:'Počítam do 20',mix:'Tréning dňa',all:'Kombinácia všetkého',day:'Tréning dňa',cmp:'Väčšie, menšie, rovná sa',log:'Hádanky',w10:'Slovné úlohy do 10',w20:'Slovné úlohy do 20',add:'Sčítanie',sub:'Odčítanie',mul:'Násobilka',div:'Delenie',word:'Slovné úlohy',t20:'Sčítanie a odčítanie do 20',t100:'Sčítanie a odčítanie do 100'};
 const ALLT=[1,2,3,4,5,6,7,8,9,10],RANGES=[20,100,1000,10000];
@@ -725,16 +725,16 @@ const NSU='https://jenny-sync.netlify.app/api/sync',NSK='jenny-sync';
 let NS=null,nsT={},nsSt={t:0,e:''},NSM='',NSF=0;try{NS=JSON.parse(localStorage.getItem(NSK)||'null')}catch(e){}
 const nsScore=p=>Object.values(p.stats||{}).reduce((a,s)=>a+(s.q||0),0)+(p.stars||0)+(p.eur||0);
 const nsReq=(m,part,body)=>fetch(NSU+(part?'?p='+part:''),{method:m,headers:{'x-jenny-key':NS.k,'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).catch(()=>{throw new Error('bez spojenia s internetom')}).then(r=>{if(!r.ok&&r.status!==409)throw new Error(r.status===403?'nesprávny rodinný kód':'chyba '+r.status);return r.json()});
-function nsPush(id,now){if(!NS||(id!=='settings'&&id!==NS.o))return;clearTimeout(nsT[id]);nsT[id]=setTimeout(()=>{if(!NS)return;const o=JSON.parse(JSON.stringify(obj(id)));delete o.photo;nsReq('PUT',id==='settings'?'s':id,{ts:o.ts||0,d:o}).then(()=>{nsSt={t:Date.now(),e:''};if(view==='parent')render()}).catch(e=>{nsSt.e=e.message||'bez spojenia'})},now?0:2500)}
+function nsPush(id,now){if(!NS||(id!=='settings'&&id!==NS.o)||(id==='settings'&&NS.o==='c'))return;clearTimeout(nsT[id]);nsT[id]=setTimeout(()=>{if(!NS)return;const o=JSON.parse(JSON.stringify(obj(id)));delete o.photo;nsReq('PUT',id==='settings'?'s':id,{ts:o.ts||0,d:o}).then(()=>{nsSt={t:Date.now(),e:''};if(view==='parent')render()}).catch(e=>{nsSt.e=e.message||'bez spojenia'})},now?0:2500)}
 async function nsPull(force){if(!NS)return false;try{const r=await nsReq('GET');let ch=false;
-    [['settings','s'],['a','a'],['b','b']].forEach(([id,part])=>{const rem=r[part],loc=obj(id),mine=id===NS.o,own=mine||id==='settings';
+    (NS.o==='c'?[['c','c']]:[['settings','s'],['a','a'],['b','b'],['c','c']]).forEach(([id,part])=>{const rem=r[part],loc=obj(id),mine=id===NS.o,own=mine||id==='settings';
       if(!rem){if(own&&loc.ts&&(id==='settings'||nsScore(loc)>0))nsPush(id);return}
       const take=rem.ts!==loc.ts&&(mine?(force||nsScore(loc)===0||rem.ts>(loc.ts||0)):rem.ts>(loc.ts||0));
       if(take){const ph=loc.photo;Object.keys(loc).forEach(k=>delete loc[k]);Object.assign(loc,rem.d);if(ph)loc.photo=ph;ch=true}else if(own&&(loc.ts||0)>rem.ts)nsPush(id)});
     uimSync(r.i);nsSt={t:Date.now(),e:''};if(ch){saveLocal();if(['home','profile','parent','stats'].includes(view))render()}return true}catch(e){nsSt.e=e.message||'bez spojenia';return false}}
-function nsBoot(){const m=location.hash.match(/k=([a-z0-9-]{16,40})&o=([abp])/);if(m){NS={k:m[1],o:m[2]};try{localStorage.setItem(NSK,JSON.stringify(NS))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}if(NS)nsPull()}
-function nsPanel(){const t=nsSt.t?new Date(nsSt.t).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'}):'';
-  return`<section class="panel"><b>Automatická záloha</b>`+(NS?`<div class="muted small">Zapnutá. ${NS.o==='p'?'Toto je <b>telefón rodiča</b>: pokrok oboch detí sa sem len načítava, odosielajú sa iba spoločné nastavenia.':`Tento telefón ukladá pokrok: <b>${esc(S.profiles[NS.o].name)}</b>. Pokrok druhého dieťaťa sa sem len načítava.`} Fotky sa neposielajú.${t?' Posledné spojenie o '+t+'.':''}</div>${nsSt.e?`<div class="fb no" style="font-size:16px">Záloha sa nepodarila: ${esc(nsSt.e)}. Skúsim to znova pri ďalšej zmene.</div>`:''}
+function nsBoot(){const m=location.hash.match(/k=([a-z0-9-]{16,40})&o=([abcp])/);if(m){NS={k:m[1],o:m[2]};try{localStorage.setItem(NSK,JSON.stringify(NS))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(view==='home')render()}if(NS)nsPull()}
+function nsPanel(){if(NS&&NS.o==='c')return`<section class="panel"><b>Ukladanie pokroku</b><div class="muted small">Pokrok sa ukladá automaticky, netreba nič nastavovať.${nsSt.e?' Posledný pokus sa nepodaril ('+esc(nsSt.e)+'), skúsi sa to znova.':''}</div><button class="btn white" style="font-size:18px" data-act="nsnow">Uložiť teraz</button></section>`;const t=nsSt.t?new Date(nsSt.t).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'}):'';
+  return`<section class="panel"><b>Automatická záloha</b>`+(NS?`<div class="muted small">Zapnutá. ${NS.o==='p'?'Toto je <b>telefón rodiča</b>: pokrok oboch detí sa sem len načítava, odosielajú sa iba spoločné nastavenia.':`Tento telefón ukladá pokrok: <b>${esc(S.profiles[NS.o].name)}</b>. Pokrok ostatných detí sa sem len načítava.`} Fotky sa neposielajú.${t?' Posledné spojenie o '+t+'.':''}</div>${nsSt.e?`<div class="fb no" style="font-size:16px">Záloha sa nepodarila: ${esc(nsSt.e)}. Skúsim to znova pri ďalšej zmene.</div>`:''}
     ${NSF?`<div class="fb hint" style="font-size:16px">Pokrok, ktorý má ${esc(S.profiles[NS.o].name)} v tomto telefóne, sa nahradí zálohou. Naozaj?</div><div class="row"><button class="btn" style="flex:1" data-act="nsforceok">Áno, obnoviť</button><button class="btn white" style="flex:1" data-act="nsforceno">Nie</button></div>`:`<button class="btn white" style="font-size:18px" data-act="nsnow">Zálohovať a načítať teraz</button>${NS.o==='p'?'':`<button class="btn white" style="font-size:18px" data-act="nsforce">Obnoviť pokrok zo zálohy</button>`}<button class="btn white" style="font-size:18px" data-act="nsoff">Vypnúť na tomto telefóne</button>`}`
   :`<div class="muted small">Vypnutá, pokrok je len v tomto telefóne. Zadajte rodinný kód a ťuknite, komu telefón patrí.</div><label class="f">Rodinný kód <input type="text" id="ns-code" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="xxxxx-xxxxx-xxxxx-xxxxx"></label><div class="row">${['a','b'].map(i=>`<button class="btn" style="flex:1;font-size:17px" data-act="nson" data-id="${i}">Telefón: ${esc(S.profiles[i].name)}</button>`).join('')}</div><button class="btn white" style="font-size:17px" data-act="nson" data-id="p">Telefón rodiča (len prehľad)</button>${NSM?`<div class="fb no" style="font-size:16px">${esc(NSM)}</div>`:''}`)+`</section>`}
 
@@ -770,7 +770,7 @@ function statCard(id,n){const q=S.profiles[id],D=q.days||{},rng=o=>[...Array(n)]
   <details class="pdet"><summary>Hry, zbierky, opakovanie chýb</summary>${learnLine(q)}${lgLine(q)}${colLine(q)}${errLine(q)}</details>`
   :`<div class="muted" style="font-size:16px">${n===1?'Dnes tu zatiaľ nie sú žiadne úlohy.':'Za posledných '+n+' dní tu nie sú žiadne úlohy.'} Ak má ${esc(q.name)} vlastný telefón, zapnite na ňom automatickú zálohu (Rodič → Ostatné → Automatická záloha).</div>`}</section>`}
 function statsView(){const t=nsSt.t?new Date(nsSt.t).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'}):'';
-  return head('Štatistika','home')+`<div class="seg s3">${[[1,'Dnes'],[7,'Týždeň'],[30,'Mesiac']].map(x=>`<button class="btn ${STP===x[0]?'':'white'}" data-act="stp" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>${statCard('a',STP)}${statCard('b',STP)}
+  return head('Štatistika','home')+`<div class="seg s3">${[[1,'Dnes'],[7,'Týždeň'],[30,'Mesiac']].map(x=>`<button class="btn ${STP===x[0]?'':'white'}" data-act="stp" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>${adminKids().map(i=>statCard(i,STP)).join('')}
   <p class="muted small" style="text-align:center;margin:0">${NS?(nsSt.e?'Načítanie zo zálohy sa nepodarilo: '+esc(nsSt.e)+'.':t?'Údaje zo zálohy načítané o '+t+'.':'Načítavam údaje zo zálohy…'):'Automatická záloha je na tomto telefóne vypnutá, vidíte len to, čo sa hralo tu.'}</p>
   <button class="btn white" style="font-size:18px" data-act="statpar">Rodičovská zóna a nastavenia</button>`}
 /* ---- vlastne obrazky rodiny (karty futbalistov, znaky aut, Zlata lopta). Ulozene v telefone (IndexedDB) a v sukromnej rodinnej zalohe, nikdy na verejnej stranke. ---- */
@@ -827,14 +827,16 @@ function cats0(p){
   return o;
 }
 const prof=(name,mode,g,speak,minPer)=>({name,mode,g,speak,minPer,stars:0,cards:[],theme:'zvierata',min:{d:'',e:0,u:0},stats:{},ts:0});
-const DEF=()=>({settings:{pin:'1234',starsPer:10,minPer:1,cardsPer:1,cap:20,v:2,ts:0},profiles:{a:prof('Ninka','type','f',false,2),b:prof('Riško','pick','m',true,4)}});
+const DEF=()=>({settings:{pin:'1234',starsPer:10,minPer:1,cardsPer:1,cap:20,v:2,ts:0},profiles:{a:prof('Ninka','type','f',false,2),b:prof('Riško','pick','m',true,4),c:Object.assign(prof('Frederik','pick','m',true,3),{off:['w20'],mpv:1,k20:1})}});
+const kids=()=>NS&&NS.o==='c'?['c']:['a','b'],adminKids=()=>kids().concat(NS&&NS.o!=='c'&&S.profiles.c&&(S.profiles.c.ts||0)>0?['c']:[]);
 let S=DEF();
-try{const st=JSON.parse(localStorage.getItem(LS)||'null');if(st){Object.assign(S.settings,st.settings||{});for(const id of['a','b'])Object.assign(S.profiles[id],(st.profiles||{})[id]||{})}}catch(e){}
+try{const st=JSON.parse(localStorage.getItem(LS)||'null');if(st){Object.assign(S.settings,st.settings||{});for(const id of['a','b','c'])Object.assign(S.profiles[id],(st.profiles||{})[id]||{})}}catch(e){}
+try{const q=S.profiles.b;if(!q.k20){q.k20=1;q.off=(q.off||[]).concat(['p20','w20'].filter(k=>!(q.off||[]).includes(k)))}}catch(e){}
 if(['Braček','R\u00edško'].includes(S.profiles.b.name))S.profiles.b.name='Riško';
 /* jednorazove vynulovanie testovacich dat: pokrok sa zmaze, mena a nastavenia ostanu */
 const RESET=1;
 function wipe(q){Object.assign(q,{stars:0,cards:[],stats:{},days:{},daily:null,recent:[],introDone:false,min:{d:'',e:0,u:0},rv:RESET})}
-for(const id of['a','b'])if((S.profiles[id].rv||0)<RESET)wipe(S.profiles[id]);
+for(const id of['a','b','c'])if((S.profiles[id].rv||0)<RESET)wipe(S.profiles[id]);
 function rules2(){S.settings.cap=20;S.settings.v=2;S.profiles.a.minPer=2;S.profiles.b.minPer=4}
 if((S.settings.v||0)<2)rules2();
 
@@ -1179,11 +1181,11 @@ function render(){
   if(view==='home'){
     app.innerHTML=`<div class="row"><span class="grow"></span><button class="btn white pill" data-act="pinstat">📊 Štatistika</button><button class="btn white pill" data-act="pin">Rodič</button></div>
     <div class="hero2"><div class="moon"></div><div class="jen">${jenny()}</div><h1>Jenny</h1><p class="tag">Hav! Kto sa ide dnes učiť?</p></div>
-    <div class="whos">${['a','b'].map(id=>{const q=S.profiles[id],m=mins(q);return`<button class="btn who c-${id}" data-act="open" data-id="${id}">${q.photo?`<span class="ava ph" style="background-image:url('${q.photo}')"></span>`:`<span class="ava">${esc((q.name||'?').trim().charAt(0).toUpperCase())}</span>`}<b>${esc(q.name)}</b></button>`}).join('')}</div>`;
+    <div class="whos${kids().length===1?' one':''}">${kids().map(id=>{const q=S.profiles[id],m=mins(q);return`<button class="btn who c-${id}" data-act="open" data-id="${id}">${q.photo?`<span class="ava ph" style="background-image:url('${q.photo}')"></span>`:`<span class="ava">${esc((q.name||'?').trim().charAt(0).toUpperCase())}</span>`}<b>${esc(q.name)}</b></button>`}).join('')}</div>`;
   }
   else if(view==='profile'){
     const m=mins(p),can=p.stars>=st.starsPer;
-    app.innerHTML=head(esc(p.name),'home',`<button class="btn ${p.speak?'':'white'} icon" data-act="togglevoice" aria-pressed="${p.speak?'true':'false'}" aria-label="${p.speak?'Vypnúť hlas':'Zapnúť hlas'}">${p.speak?'🔊':'🔇'}</button>`)+`
+    app.innerHTML=head(esc(p.name),'home',p.mode==='type'&&QIDX.nv0?'':`<button class="btn ${p.speak?'':'white'} icon" data-act="togglevoice" aria-pressed="${p.speak?'true':'false'}" aria-label="${p.speak?'Vypnúť hlas':'Zapnúť hlas'}">${p.speak?'🔊':'🔇'}</button>`)+`
     <div class="stats"><div class="stat">★ ${p.stars}<small>hviezdičky</small></div><div class="stat">✓ ${day(p).ok}<small>správne dnes</small></div><div class="stat">⏱ ${m.e}<small>minút navyše dnes</small></div></div>
     <div class="rule">${st.starsPer} ★ = ${pl(mp(p),MI)} na mobile navyše<button class="btn white pill" style="font-size:14px;padding:6px 12px" data-act="intro">Ako to funguje?</button></div>
     <p class="muted small" style="margin:0;text-align:center">Každý príklad aj slovná úloha na prvý pokus = 1 ★</p>
@@ -1266,11 +1268,11 @@ function render(){
   else if(view==='stats')app.innerHTML=statsView();
   else if(view==='uimg')app.innerHTML=uimView();
   else if(view==='parent'){
-    const P=PT,hid=n=>P===n?'':' hidden',box=(v,l)=>`<div class="stat">${v}<small>${l}</small></div>`,ic=q=>q.mode==='type'?'👧':'👦',T=[['📊','Prehľad'],[ic(S.profiles.a),S.profiles.a.name],[ic(S.profiles.b),S.profiles.b.name],['⭐','Pravidlá'],['🔧','Ostatné']];
+    const hid=n=>PT===n?'':' hidden',box=(v,l)=>`<div class="stat">${v}<small>${l}</small></div>`,ic=q=>q.mode==='type'?'👧':'👦',K=kids(),nK=K.length,T=[['📊','Prehľad']].concat(K.map(i=>[ic(S.profiles[i]),S.profiles[i].name]),[['⭐','Pravidlá'],['🔧','Ostatné']]);if(PT>nK+2)PT=0;
     const kidOv=id=>{const q=S.profiles[id],m=mins(q),av=m.e-m.u,t=(q.days||{})[today()]||{},rows=Object.keys(q.stats).map(k=>{const s=q.stats[k];return`<tr><td>${CATNAME[k]||k}</td><td>${s.quiz||0}</td><td>${s.q?Math.round(100*s.first/s.q):0} %</td></tr>`}).join('');
       return`<section class="panel c-${id}"><div class="row"><h2 class="grow" style="color:var(--c)">${esc(q.name)}</h2><b>★ ${q.stars} · ${wal(q)} €</b></div>
       <div class="stg">${box(t.q||0,'úloh dnes')}${box(t.q?Math.round(100*(t.ok||0)/t.q)+' %':'–','na 1. pokus')}${box(Math.round((t.sec||0)/60),'min v appke')}${box(m.e,'min získané')}${box(m.u,'min uplatnené')}${box(t.st!=null?t.st:(t.ok||0),'★ dnes')}</div>
-      <button class="btn" style="font-size:20px" data-act="redeem" data-id="${id}" ${av>0?'':'disabled'}>${av>0?'Uplatniť '+av+' min':'Žiadne minúty na uplatnenie'}</button>
+      ${kids().includes(id)?`<button class="btn" style="font-size:20px" data-act="redeem" data-id="${id}" ${av>0?'':'disabled'}>${av>0?'Uplatniť '+av+' min':'Žiadne minúty na uplatnenie'}</button>`:'<div class="muted small">Hrá na vlastnom telefóne, tu vidíte len jeho výsledky.</div>'}
       ${statTable(q)}
       <details class="pdet"><summary>Posledné dni, hry, zbierky, opakovanie chýb</summary>${dayTable(q)}${learnLine(q)}${lgLine(q)}${colLine(q)}${errLine(q)}${rows?`<table><tr><th>Od začiatku</th><th>Kvízy</th><th>Na 1. pokus</th></tr>${rows}</table>`:'<div class="muted small">Zatiaľ žiadny dokončený kvíz.</div>'}</details></section>`};
     const kidSet=id=>{const q=S.profiles[id];
@@ -1286,21 +1288,21 @@ function render(){
       ${q.mode==='type'?`<label class="f">Môže si okruhy meniť sama <input type="checkbox" id="own-${id}" ${q.own===true?'checked':''}></label>`+cfgForm(id,cfgOf(q)):`<div class="muted small">Vypnutý okruh dieťa v ponuke neuvidí.</div>${CATS.pick.map(c=>[c.id,KLBL[c.id]||CATNAME[c.id]||c.t]).concat([['col','Garáž'],['fb','Futbalisti'],['dn','Dinosaury']]).map(([k,t])=>`<label class="f">${esc(String(t).replace(/<br>/g,' '))} <input type="checkbox" id="on-${id}-${k}" ${(q.off||[]).includes(k)?'':'checked'}></label>`).join('')}`}</details></section>
       <section class="panel"><h3 class="pgh">Vyskúšať a vymazať</h3><button class="btn white" style="font-size:18px" data-act="lgtest" data-id="${id}">Vyskúšať logické hry</button>
       <button class="btn white" style="font-size:16px;color:#B3261E" data-act="reset" data-id="${id}">${armed===id?'Naozaj vymazať? Ťuknite znova':'Vymazať celý pokrok'}</button></section>`};
-    app.innerHTML=head('Rodičovská zóna','home')+`<div class="ptabs">${T.map((t,i)=>`<button class="btn ${P===i?'':'white'}" data-act="ptab" data-t="${i}"><span>${t[0]}</span>${esc(t[1])}</button>`).join('')}</div>
-    <div class="ptab" data-pt="0"${hid(0)}>${kidOv('a')}${kidOv('b')}<button class="btn white" style="font-size:18px" data-act="gostats">📊 Podrobná štatistika (týždeň, mesiac)</button></div>
-    <div class="ptab" data-pt="1"${hid(1)}>${kidSet('a')}</div><div class="ptab" data-pt="2"${hid(2)}>${kidSet('b')}</div>
-    <div class="ptab" data-pt="3"${hid(3)}><section class="panel"><h3 class="pgh">Hviezdičky a minúty</h3>
+    app.innerHTML=head('Rodičovská zóna','home')+`<div class="ptabs" style="grid-template-columns:repeat(${T.length},1fr)">${T.map((t,i)=>`<button class="btn ${PT===i?'':'white'}" data-act="partab" data-t="${i}"><span>${t[0]}</span>${esc(t[1])}</button>`).join('')}</div>
+    <div class="ptab" data-pt="0"${hid(0)}>${adminKids().map(kidOv).join('')}<button class="btn white" style="font-size:18px" data-act="gostats">📊 Podrobná štatistika (týždeň, mesiac)</button></div>
+    ${K.map((i,n)=>`<div class="ptab" data-pt="${n+1}"${hid(n+1)}>${kidSet(i)}</div>`).join('')}
+    <div class="ptab" data-pt="${nK+1}"${hid(nK+1)}><section class="panel"><h3 class="pgh">Hviezdičky a minúty</h3>
       <label class="f">Hviezdičiek na výmenu za minúty <input type="number" id="set-starsPer" min="1" max="100" value="${st.starsPer}"></label>
       <label class="f">Denný strop minút navyše <input type="number" id="set-cap" min="1" max="240" value="${st.cap}"></label>
       <label class="f">Najviac ★ denne z jedného okruhu <input type="number" id="set-catMax" min="0" max="100" value="${catMax()}"></label><div class="muted small">0 = bez limitu. Po dosiahnutí limitu appka pošle dieťa na iný okruh.</div></section>
       <section class="panel"><h3 class="pgh">Appka</h3>
       <label class="f">Zvuky pri oslave <input type="checkbox" id="set-sfx" ${st.sfx!==false?'checked':''}></label>
       <label class="f">PIN (4 číslice) <input type="text" id="set-pin" inputmode="numeric" maxlength="4" value="${esc(st.pin)}"></label></section></div>
-    <div class="ptab" data-pt="4"${hid(4)}>`+nsPanel()+`<section class="panel"><b>Vlastné obrázky</b><div class="muted small">Vlastné obrázky na karty futbalistov, znaky áut a Zlatú loptu. Nahrané: ${Object.keys(UIM).filter(k=>uim(k)).length}.</div><button class="btn white" style="font-size:18px" data-act="gouimg">Pridať alebo zmeniť obrázky</button></section>`+bkPanel()+`<section class="panel"><b>Skúšky a informácie</b>
+    <div class="ptab" data-pt="${nK+2}"${hid(nK+2)}>`+nsPanel()+`<section class="panel"${NS&&NS.o==='c'?' hidden':''}><b>Vlastné obrázky</b><div class="muted small">Vlastné obrázky na karty futbalistov, znaky áut a Zlatú loptu. Nahrané: ${Object.keys(UIM).filter(k=>uim(k)).length}.</div><button class="btn white" style="font-size:18px" data-act="gouimg">Pridať alebo zmeniť obrázky</button></section>`+(NS&&NS.o==='c'?'':bkPanel())+`<section class="panel"><b>Skúšky a informácie</b>
       <button class="btn white" style="font-size:18px" data-act="testvoice">Vyskúšať hlas</button><button class="btn white" style="font-size:18px" data-act="gtest">Vyskúšať hry za odmenu</button><button class="btn white" style="font-size:18px" data-act="credits">Zdroje obrázkov v zbierkach</button>
       <div class="muted small">${voiceInfo()}</div>
       <div class="muted small">${dbOk?'Pokrok sa ukladá do účtu a je rovnaký na všetkých zariadeniach.':(NS?'Pokrok sa zálohuje automaticky.':'Pokrok sa ukladá len v tomto zariadení.')}</div></section></div>
-    <div class="psave"${P>=1&&P<=3?'':' hidden'}><button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button></div>
+    <div class="psave" data-n="${nK+1}"${PT>=1&&PT<=nK+1?'':' hidden'}><button class="btn" style="--c:var(--ink)" data-act="savesettings">Uložiť všetko</button></div>
     <div class="fb ok" aria-live="polite" style="font-size:18px;min-height:24px">${savedMsg}</div>`;
     savedMsg='';
   }
@@ -1649,7 +1651,7 @@ const lgMax=p=>p.lgMax==null?99:p.lgMax;
 const starsToday=p=>{const d=day(p);return d.st!=null?d.st:d.ok};
 const lgState=p=>starsToday(p)<LGNEED?'lock':lgDay(p).n>=lgMax(p)?'done':'open';
 const lgCnt=n=>n>50?'koľko chceš':n+(n===1?' hra':n<5?' hry':' hier');
-const KSEC=[['Počítanie',['p10','w10','clk','mon']],['Hlavolamy',['log','geo','cal']],['Písmená a jazyky',['let','abc','enk','enb']],['Príroda',['zoo']],['Autá',['brd']]],KLBL={zoo:'Zvieratá a dinosaury',enb:'Anglické slová',p10:'Počítam',w10:'Slovné úlohy',log:'Hádanky',geo:'Tvary',cal:'Dni a mesiace',let:'Písmená',abc:'Abeceda'};
+const KSEC=[['Počítanie',['p10','p20','w10','w20','clk','mon']],['Hlavolamy',['log','geo','cal']],['Písmená a jazyky',['let','abc','enk','enb']],['Príroda',['zoo']],['Autá',['brd']]],KLBL={zoo:'Zvieratá a dinosaury',enb:'Anglické slová',p10:'Počítam do 10',w10:'Slovné úlohy do 10',p20:'Počítam do 20',w20:'Slovné úlohy do 20',log:'Hádanky',geo:'Tvary',cal:'Dni a mesiace',let:'Písmená',abc:'Abeceda'};
 function kidMenu(p){brLoad();const by={};cats(p).forEach(c=>by[c.id]=c);const tile=c=>`<button class="btn tile${c.fin?' fin':''}" data-act="start" data-cat="${c.id}"><span class="tb">${c.big}</span><span class="tl">${KLBL[c.id]||c.t}</span>${c.fin?'<span class="tf">✓</span>':''}</button>`;
   let h=KSEC.map(([t,ids])=>{const it=ids.filter(i=>by[i]);return it.length?`<div class="sec">${t}</div><div class="tiles">${it.map(i=>tile(by[i])).join('')}</div>`:''}).join('');
   const fun=[];if(lgMax(p)>=1){const s=lgState(p),left=lgMax(p)-lgDay(p).n;fun.push(`<button class="btn tile lgc ${s}" data-act="lgo"><span class="tb">${s==='lock'?'🔒':'🎮'}</span><span class="tl">Hry<br>${s==='lock'?'★ '+Math.min(LGNEED,starsToday(p))+' / '+LGNEED:s==='done'?'zajtra 🌙':left>50?'hraj a trénuj':'ešte '+left+'×'}</span></button>`)}
@@ -1806,7 +1808,7 @@ addEventListener('pointermove',e=>{if(CKD&&view==='quiz')ckMove(e)});addEventLis
 app.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tp],[data-ti]');if(!t)return;
   if(t.dataset.tp!==undefined){if(view==='quiz'&&Q&&!Q.lock)answer(+t.dataset.tp);return}
   if(view==='an'){DGS=[+t.dataset.tl,+t.dataset.ti];render()}});
-try{if(!S.settings.lgFree){S.settings.lgFree=1;['a','b'].forEach(i=>{if(S.profiles[i])S.profiles[i].lgMax=null});saveLocal()}}catch(e){}
+try{if(!S.settings.lgFree){S.settings.lgFree=1;['a','b','c'].forEach(i=>{if(S.profiles[i])S.profiles[i].lgMax=null});saveLocal()}}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 
 
@@ -1839,7 +1841,7 @@ app.addEventListener('click',e=>{
   if(a==='stp'){STP=+b.dataset.n;return render()}
   if(a==='statpar'){PT=0;return go('parent',null)}
   if(a==='gostats'){go('stats',null);if(NS)nsPull().then(()=>{if(view==='stats')render()});return}
-  if(a==='ptab'){PT=+b.dataset.t;document.querySelectorAll('.ptab').forEach(x=>x.hidden=+x.dataset.pt!==PT);document.querySelectorAll('.ptabs .btn').forEach((x,i)=>x.classList.toggle('white',i!==PT));const sv=document.querySelector('.psave');if(sv)sv.hidden=!(PT>=1&&PT<=3);window.scrollTo(0,0);return}
+  if(a==='partab'){PT=+b.dataset.t;document.querySelectorAll('.ptab').forEach(x=>x.hidden=+x.dataset.pt!==PT);document.querySelectorAll('.ptabs .btn').forEach((x,i)=>x.classList.toggle('white',i!==PT));const sv=document.querySelector('.psave');if(sv)sv.hidden=!(PT>=1&&PT<=+sv.dataset.n);window.scrollTo(0,0);return}
   if(a==='open'){go('profile',b.dataset.id);const pp=S.profiles[cur];if(!pp.introDone){pp.introDone=true;save(cur);return playIntro(pp)}return sayClip(['w'+r(1,3)],'Ahoj '+S.profiles[cur].name+', vítaj späť! Poď si precvičiť matematiku.')}
   if(a==='profile'||a==='quit'){if(a==='quit')save(cur);Q=a==='quit'?null:Q;return go('profile')}
   if(a==='togglevoice'){p.speak=!p.speak;save(cur);render();if(p.speak)sayClip(['voiceon'],'Hlas je zapnutý.');else{stopClips();try{speechSynthesis.cancel()}catch(e){}if(T)try{T.stop()}catch(e){}}return}
@@ -1984,14 +1986,14 @@ app.addEventListener('click',e=>{
     st.starsPer=num('set-starsPer',1,100,st.starsPer);st.catMax=num('set-catMax',0,100,catMax());
     st.cap=num('set-cap',1,240,st.cap);st.sfx=document.getElementById('set-sfx').checked;
     const np=document.getElementById('set-pin').value.trim();if(/^\d{4}$/.test(np))st.pin=np;
-    for(const id of['a','b']){const q=S.profiles[id],n=document.getElementById('name-'+id).value.trim();if(n)q.name=n;q.must=document.getElementById('must-'+id).value;if(q.mode==='pick')q.off=CATS.pick.map(c=>c.id).concat(['col','fb','dn']).filter(k=>{const e=document.getElementById('on-'+id+'-'+k);return e&&!e.checked});if(q.mode==='type')q.gv=document.getElementById('speak-'+id).checked;else q.speak=document.getElementById('speak-'+id).checked;q.minPer=num('min-'+id,1,60,mp(q));const nc=readCfg(id);if(nc)q.cfg=nc;const ow=document.getElementById('own-'+id);if(ow)q.own=ow.checked;if(document.getElementById('lgmax-'+id))q.lgMax=num('lgmax-'+id,0,99,lgMax(q));save(id)}
+    for(const id of kids()){const q=S.profiles[id],n=document.getElementById('name-'+id).value.trim();if(n)q.name=n;q.must=document.getElementById('must-'+id).value;if(q.mode==='pick')q.off=CATS.pick.map(c=>c.id).concat(['col','fb','dn']).filter(k=>{const e=document.getElementById('on-'+id+'-'+k);return e&&!e.checked});if(q.mode==='type')q.gv=document.getElementById('speak-'+id).checked;else q.speak=document.getElementById('speak-'+id).checked;q.minPer=num('min-'+id,1,60,mp(q));const nc=readCfg(id);if(nc)q.cfg=nc;const ow=document.getElementById('own-'+id);if(ow)q.own=ow.checked;if(document.getElementById('lgmax-'+id))q.lgMax=num('lgmax-'+id,0,99,lgMax(q));save(id)}
     save('settings');savedMsg=/^\d{4}$/.test(np)?'Uložené.':'Uložené. PIN musí mať 4 číslice, ostal pôvodný.';return render();
   }
 });
 
 
 /* ---- kontrola novej verzie: pri otvoreni a navrate do appky ---- */
-const BUILD='20261223160433';
+const BUILD='20261223181459';
 function checkVer(){if(!/^https?:$/.test(location.protocol)||window.claude)return;if(view!=='home'&&view!=='profile')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD\s?=\s?'([^']+)'/);if(!m||m[1]===BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('jv')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jv',m[1])}catch(e){return}
