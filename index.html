@@ -337,7 +337,7 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .pnbar{display:flex;gap:3px;padding:5px;border:2px dashed #D3DFF3;border-radius:12px}
 .pnn{flex:1;min-width:0;text-align:center;border-radius:9px;padding:2px 0 3px;border:2px solid transparent}.pnn.l{flex:1.5}.pnn.xl{flex:2}
 .pnn em{display:block;font:800 18px/1.25 var(--display);font-style:normal;color:#fff;background:var(--k);border-radius:7px}
-.pnn span{font:800 12.5px/1.2 var(--body);white-space:nowrap}
+.pnn span{font:800 11.5px/1.2 var(--body);letter-spacing:-.3px;white-space:nowrap}
 .pnn.cur{border-color:var(--k);background:color-mix(in srgb,var(--k) 16%,transparent)}
 .pnmini{position:relative;display:flex;height:34px;border:2px solid #1B2A4E;border-radius:5px;overflow:hidden}
 .pnmini div{flex:1;background:#FDFDFD;border-right:1px solid #C9D2EA}.pnmini div.z{background:#FFC531}.pnmini div.c{background:#E03131}
@@ -1212,8 +1212,8 @@ function learnLine(q){const l=q.learn||{};if(q.mode!=='type')return'';const em=E
 /* ---- obrazovky ---- */
 let view='home',cur=null,Q=null,pin='',pinMsg='',armed=null,reveal=null,savedMsg='';
 /* ---- Klavír: pesničky pre Ninku. Nová pesnička = nový záznam v PN (noty "midi/doby", text po slabikách). ---- */
-const PNC={59:['H','#7C4DFF'],60:['C','#E03131'],62:['D','#D97706'],64:['E','#2F9E44'],65:['F','#1C7ED6'],67:['G','#0C8599'],69:['A','#C2255C']};
-const pnN=s=>s.split(' ').map(x=>{const a=x.split('/');return[+a[0],+a[1]]});
+const PNK=['#E03131',0,'#D97706',0,'#2F9E44','#1C7ED6',0,'#0C8599',0,'#C2255C',0,'#7C4DFF'],PNL='C D EF G A H',pnc=m=>[PNL[m%12]+(m>=72?'²':''),PNK[m%12]];
+const pnN=s=>s.split(' ').map(x=>{const a=x.split('/');return[+a[0],+a[1],+a[2]||0]});
 const PN=[
  {id:'koh',t:'Kohútik jarabý',e:'🐓',c:'#E8590C',s:'5 kláves, ruka sa nehýbe',f:{59:1,60:2,62:3,64:4,65:5},
   tip:'Pravá ruka zostáva na mieste: <b>palec (1) na H</b>, 2 na C, 3 na D, 4 na E, malíček (5) na F.',ry:'Rytmus: <b>krátka – krátka – dlhá</b> (ko-hú-<u>tik</u>).',
@@ -1223,7 +1223,19 @@ const PN=[
  {id:'mac',t:'Mačka lezie dierou',e:'🐱',c:'#8B4DFF',s:'6 kláves, malíček sa natiahne na A',f:{60:1,62:2,64:3,65:4,67:5,69:5},
   tip:'Pravá ruka: <b>palec (1) na strednom C</b>, 2 na D, 3 na E, 4 na F, malíček (5) na G. Na tón A sa malíček natiahne o jednu klávesu.',ry:'Začiatok beží rýchlo (mač-ka-le-zie), potom pomalšie kroky. Pri „pes ok-<u>nom</u>“ posledný tón podrž.',
   n:pnN('60/.5 62/.5 64/.5 65/.5 67/1 67/1 69/1 69/1 67/2 69/1 69/1 67/2 65/.5 65/.5 65/.5 65/.5 64/1 64/1 62/1 62/1 67/1 67/1 65/.5 65/.5 65/.5 65/.5 64/1 64/1 62/1 62/1 60/1 60/1'),
-  v:[['Mač','ka','le','zie','die','rou,','pes','ok','nom,','pes','ok','nom,','ak','ne','bu','de','pr','šať,','ne','zmok','ne','me,','ak','ne','bu','de','pr','šať,','ne','zmok','ne','me.']]}];
+  v:[['Mač','ka','le','zie','die','rou,','pes','ok','nom,','pes','ok','nom,','ak','ne','bu','de','pr','šať,','ne','zmok','ne','me,','ak','ne','bu','de','pr','šať,','ne','zmok','ne','me.']]},
+ {id:'pec',t:'Pec nám spadla',e:'🧱',c:'#D9480F',s:'5 kláves, ruka sa nehýbe',f:{62:1,64:2,65:3,67:4,69:5},
+  tip:'Pravá ruka zostáva na mieste: <b>palec (1) na D</b>, 2 na E, 3 na F, 4 na G, malíček (5) na A.',ry:'Štyri rovnaké rýchle kroky (pec-nám-spad-la). Na konci riadku je posledný tón dlhší (o-pra-<u>ví</u>).',
+  n:pnN('67/.5 64/.5 64/.5 64/.5 67/.5 64/.5 64/.5 64/.5 67/.5 67/.5 69/.5 67/.5 67/.5 65/.5 65/1 65/.5 62/.5 62/.5 62/.5 65/.5 62/.5 62/.5 62/.5 65/.5 65/.5 67/.5 65/.5 65/.5 64/.5 64/1'),
+  v:[['Pec','nám','spad','la,','pec','nám','spad','la,','kto','že','nám','ju','o','pra','ví?','Sta','rý','pe','ciar','nie','je','do','ma','a','mla','dý','to','ne','spra','ví.']]},
+ {id:'prs',t:'Prší, prší, len sa leje',e:'🌧️',c:'#1C7ED6',s:'6 kláves, malíček sa natiahne na A',f:{60:1,62:2,64:3,65:4,67:5,69:5},
+  tip:'Pravá ruka: <b>palec (1) na strednom C</b>, 2 na D, 3 na E, 4 na F, malíček (5) na G. Na tón A sa malíček natiahne o jednu klávesu.',ry:'Skoro všetko sú rýchle kroky. Dlhší tón je len na konci: mi-lá <u>má</u>, du-ša <u>má</u>, pred na-<u>ma</u>.',
+  n:pnN('67/.5 67/.5 69/.5 69/.5 67/.5 67/.5 64/.5 64/.5 67/.5 67/.5 69/.5 69/.5 67/.5 67/.5 64/.5 64/.5 65/.5 65/.5 65/1 64/.5 64/.5 67/1 62/.5 62/.5 62/.5 62/.5 60/.5 60/.5 60/1 65/.5 65/.5 65/1 64/.5 64/.5 67/1 62/.5 62/.5 62/.5 62/.5 60/.5 60/.5 60/1'),
+  v:[['Pr','ší,','pr','ší,','len','sa','le','je,','ne','za','tvá','raj','mi','lá','dve','re,','mi','lá','má,','du','ša','má,','ne','za','tvá','raj','pred','na','ma,','mi','lá','má,','du','ša','má,','ne','za','tvá','raj','pred','na','ma.']]},
+ {id:'tic',t:'Tichá noc',e:'🌟',c:'#3B5BDB',s:'Ťažšia: 11 kláves, ruka sa presúva',f:{},bar:3,
+  tip:'Ruka sa tu <b>presúva</b>. Ktorým prstom hrať, vidíš pod každou notou aj hore pri hraní. C² je vyššie C, najbližšie C vpravo od stredného C.',ry:'Hrá sa pomaly a kolísavo. Dlhé tóny podrž, kým nezasvieti ďalšia klávesa.',
+  n:pnN('67/.75/3 69/.25/4 67/.5/3 64/1.5/1 67/.75/3 69/.25/4 67/.5/3 64/1.5/1 74/1/5 74/.5/5 71/1.5/3 72/1/4 72/.5/4 67/1.5/1 69/1/2 69/.5/2 72/.75/4 71/.25/3 69/.5/2 67/.75/3 69/.25/4 67/.5/3 64/1.5/1 69/1/2 69/.5/2 72/.75/4 71/.25/3 69/.5/2 67/.75/3 69/.25/4 67/.5/3 64/1.5/1 74/1/3 74/.5/3 77/.75/5 74/.25/3 71/.5/1 72/1.5/2 76/1.5/4 72/.5/5 67/.5/2 64/.5/1 67/.75/5 65/.25/4 62/.5/2 60/3/1'),
+  v:[[]]}];
 let PNS=null,PNI=-1,PNB=50,PNP=false,PNT=null,PNV=0;
 const pnEl=id=>document.getElementById(id),pnKey=m=>document.querySelector('.pnk[data-m="'+m+'"]');
 function pnCard(p){if(cur!=='a'||p.mode!=='type')return'';return`<button class="btn cat" data-act="gopn" style="--c:#E8590C"><span class="big">🎹</span><span class="grow">Klavír<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Nauč sa zahrať pesničky. Pesničiek: ${PN.length}.</small></span></button>`}
@@ -1231,18 +1243,20 @@ function pnView(p){return head('Klavír','profile')+`<p class="lead" style="marg
   <div class="stack">${PN.map((s,i)=>`<button class="btn cat" data-act="pnsong" data-i="${i}" style="--c:${s.c}"><span class="big">${s.e}</span><span class="grow">${s.t}<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${s.s}</small></span></button>`).join('')}</div>
   <p class="muted small" style="margin:0;text-align:center">Telefón si polož na stojan na noty.</p>`}
 function pnSheet(){const s=PNS,v=PNV,L=s.n.length;let o='',acc=0,bar='';
-  s.n.forEach((x,k)=>{bar+=`<div class="pnn${x[1]>=2?' xl':x[1]>=1?' l':''}" data-i="${v*L+k}" style="--k:${PNC[x[0]][1]}"><em>${PNC[x[0]][0]}</em><span>${s.v[v][k]}</span></div>`;acc+=x[1];if(acc>=2){o+=`<div class="pnbar">${bar}</div>`;bar='';acc=0}});
+  s.n.forEach((x,k)=>{bar+=`<div class="pnn${x[1]>=2?' xl':x[1]>=1?' l':''}" data-i="${v*L+k}" style="--k:${pnc(x[0])[1]}"><em>${pnc(x[0])[0]}</em><span>${s.v[v][k]||(x[2]?'prst '+x[2]:'&nbsp;')}</span></div>`;acc+=x[1];if(acc>=(s.bar||2)-.01){o+=`<div class="pnbar">${bar}</div>`;bar='';acc=0}});
   return o}
-function pnsView(){const s=PNS,W=[53,55,57,59,60,62,64,65,67,69,71,72],WN='FGAHCDEFGAHC',B=[[54,0],[56,1],[58,2],[61,4],[63,5],[66,7],[68,8],[70,9]];
-  const lo=Math.min(...Object.keys(s.f)),hi=Math.max(...Object.keys(s.f)),WM=[0,2,4,5,7,9,11];let mini='';
-  for(let i=0;i<36;i++){const m=36+12*Math.floor(i/7)+WM[i%7];mini+=`<div${m===60?' class="c"':m>=lo&&m<=hi?' class="z"':''}></div>`}
+function pnsView(){const s=PNS,ms=s.n.map(x=>x[0]),lo=Math.min(...ms),hi=Math.max(...ms),use=new Set(ms),isW=m=>[0,2,4,5,7,9,11].includes(m%12),WM=[0,2,4,5,7,9,11];
+  let a=lo-1,z=hi+1;while(!isW(a))a--;while(!isW(z))z++;const cnt=()=>{let n=0;for(let m=a;m<=z;m++)if(isW(m))n++;return n};
+  for(let t=0;cnt()<12;t++){if(t%2){z++;while(!isW(z))z++}else{a--;while(!isW(a))a--}}
+  const nW=cnt();let kb='',wi=0;for(let m=a;m<=z;m++){if(isW(m)){const u=use.has(m),c=pnc(m);kb+=`<div class="pnk pnw${u?' use':''}" data-m="${m}"${u?` style="--k:${c[1]}"`:''}><span class="tag">${c[0]}${s.f[m]?`<i>${s.f[m]}</i>`:''}</span></div>`;wi++}else kb+=`<div class="pnk pnb" data-m="${m}" style="left:${(wi*100/nW-30/nW).toFixed(2)}%;width:${(60/nW).toFixed(2)}%"></div>`}
+  let mini='';for(let i=0;i<36;i++){const m=36+12*Math.floor(i/7)+WM[i%7];mini+=`<div${m===60?' class="c"':m>=lo&&m<=hi?' class="z"':''}></div>`}
   for(let o=0;o<5;o++)[0,1,3,4,5].forEach(k=>{mini+=`<i style="left:${((o*7+k+1)*100/36-.8).toFixed(2)}%"></i>`});
   return head(s.e+' '+s.t,'gopn')+`
   <section class="panel pnp"><div class="pnnow"><div class="pnbig" id="pn-big">♪</div><div><b id="pn-syl">Stlač ▶ Prehrať</b><small id="pn-hint">alebo choď tón po tóne tlačidlom Ďalší tón</small></div></div>
-    <div class="pnkb" id="pn-kb">${W.map((m,i)=>`<div class="pnk pnw${s.f[m]?' use':''}" data-m="${m}"${s.f[m]?` style="--k:${PNC[m][1]}"`:''}><span class="tag">${WN[i]}${s.f[m]?`<i>${s.f[m]}</i>`:''}</span></div>`).join('')}${B.map(x=>`<div class="pnk pnb" data-m="${x[0]}" style="left:${((x[1]+1)*100/12-2.5).toFixed(2)}%"></div>`).join('')}</div><small style="font:800 13px/1.2 var(--body);color:#56668C;text-align:center">Číslo pod písmenom je prst. 1 je palec, 5 malíček.</small></section>
+    <div class="pnkb" id="pn-kb">${kb}</div><small style="font:800 13px/1.2 var(--body);color:#56668C;text-align:center">${Object.keys(s.f).length?'Číslo pod písmenom je prst. 1 je palec, 5 malíček.':'Prsty: 1 je palec, 5 malíček. Správny prst vidíš hore pri každom tóne.'}</small></section>
   <div class="pnctl"><button class="btn" style="--c:#E8590C" data-act="pnplay" id="pn-play">▶ Prehrať</button><button class="btn white" data-act="pnstep">Ďalší tón ➜</button><button class="btn white" data-act="pnreset">↺ Znova</button></div>
   <div class="pnt">${[[50,'🐢 Pomaly'],[72,'🚶 Stredne'],[100,'🐇 Rýchlo']].map(x=>`<button class="btn white" data-act="pnbpm" data-b="${x[0]}" aria-pressed="${PNB===x[0]}">${x[1]}</button>`).join('')}</div>
-  <section class="panel pnp">${s.v.length>1?`<div class="pnvs">${s.v.map((_,i)=>`<button data-act="pnv" data-v="${i}" aria-pressed="${PNV===i}">${i+1}. sloha</button>`).join('')}</div>`:''}<div class="pnsh" id="pn-sh">${pnSheet()}</div></section>
+  <section class="panel pnp">${s.v.length>1?`<div class="pnvs">${s.v.map((_,i)=>`<button data-act="pnv" data-v="${i}" aria-pressed="${PNV===i}">${i+1}. sloha</button>`).join('')}</div>`:''}<div class="pnsh" id="pn-sh"${s.bar===3?' style="grid-template-columns:1fr"':''}>${pnSheet()}</div></section>
   <section class="panel pnp"><b>Kde to je na klavíri</b><div class="pnmini" aria-hidden="true">${mini}</div>
     <ul class="pntips"><li>Červená je <b>stredné C</b>: tretie C zľava. C je biela klávesa hneď vľavo od dvojice čiernych.</li><li>${s.tip}</li><li>${s.ry}</li></ul></section>`}
 function pnTone(m,sec){const c=ac();if(!c)return;try{const t=c.currentTime,f=440*Math.pow(2,(m-69)/12),g=c.createGain();
@@ -1253,8 +1267,8 @@ function pnMark(){document.querySelectorAll('.pnn.cur').forEach(e=>e.classList.r
 function pnVerse(v){PNV=v;const sh=pnEl('pn-sh');if(sh)sh.innerHTML=pnSheet();document.querySelectorAll('.pnvs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
 function pnShow(i){const s=PNS,L=s.n.length,v=Math.floor(i/L),k=i%L,x=s.n[k];PNI=i;if(v!==PNV)pnVerse(v);pnMark();pnClear();
   const ke=pnKey(x[0]);if(ke)ke.classList.add('on');const nx=s.n[(i+1)%L];if(i+1<L*s.v.length&&nx[0]!==x[0]){const ne=pnKey(nx[0]);if(ne)ne.classList.add('next')}
-  const big=pnEl('pn-big');if(big){big.textContent=PNC[x[0]][0];big.style.background=PNC[x[0]][1]}
-  pnEl('pn-syl').textContent=s.v[v][k];pnEl('pn-hint').textContent='klávesa '+PNC[x[0]][0]+' · prst '+s.f[x[0]]+' · '+(x[1]>=2?'dlhý tón, podrž':x[1]>=1?'dlhší tón':'krátky tón');
+  const big=pnEl('pn-big');if(big){big.textContent=pnc(x[0])[0];big.style.background=pnc(x[0])[1]}
+  pnEl('pn-syl').textContent=s.v[v][k]||('tón '+pnc(x[0])[0]);pnEl('pn-hint').textContent='klávesa '+pnc(x[0])[0]+' · prst '+(x[2]||s.f[x[0]])+' · '+(x[1]>=1.5?'dlhý tón, podrž':x[1]>=1?'dlhší tón':x[1]<=.25?'veľmi krátky tón':'krátky tón');
   return x[1]*60/PNB}
 function pnStop(){PNP=false;clearTimeout(PNT);const b=pnEl('pn-play');if(b)b.textContent='▶ Prehrať'}
 function pnIdle(big,syl,hint,col){pnStop();PNI=-1;pnClear();pnMark();const e=pnEl('pn-big');if(!e)return;e.textContent=big;e.style.background=col;pnEl('pn-syl').textContent=syl;pnEl('pn-hint').textContent=hint}
