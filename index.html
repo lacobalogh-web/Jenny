@@ -317,32 +317,29 @@ html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 </style>
 <style>
 /* ---- Klavír ---- */
-.pnx{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden}
-.pnin{--u:7px;position:absolute;top:0;left:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.4) calc(var(--u)*2);padding-top:max(calc(var(--u)*1.4),env(safe-area-inset-top,0px));color:#fff;user-select:none;-webkit-user-select:none}
+.pnx{position:fixed;inset:0;z-index:70;background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden}
+.pnprobe{position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.pnin{--u:7px;position:absolute;top:0;left:0;box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--u)*1.1);color:#fff;user-select:none;-webkit-user-select:none}
 .pntop{display:flex;align-items:center;gap:calc(var(--u)*1.5);height:calc(var(--u)*6);flex:none}
-.pntop b{font:800 calc(var(--u)*3.4)/1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pnvsx{font:800 calc(var(--u)*2.8)/1 var(--body);color:#FFD23F;white-space:nowrap}
-.pnib{flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border:0;border-radius:calc(var(--u)*1.6);background:#fff;color:#1B2A4E;font:800 calc(var(--u)*4)/1 var(--display)}
-.pnstrip{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.1);flex-wrap:nowrap}
-.pnti{flex:1 1 0;max-width:calc(var(--u)*15);min-width:0;height:88%;max-height:calc(var(--u)*19);border-radius:calc(var(--u)*2.2);background:#fff;color:var(--k);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.4);transition:transform .08s}
-.pnti.l{flex-grow:1.5;max-width:calc(var(--u)*19)}.pnti.xl{flex-grow:2.2;max-width:calc(var(--u)*26)}
-.pnti b{font:800 calc(var(--u)*10.5)/.9 var(--display)}
-.pnti span{font:800 calc(var(--u)*2.7)/1 var(--body);color:#1B2A4E;white-space:nowrap}
-.pnti.done{opacity:.28}
-.pnti.cur{background:var(--k);color:#fff;transform:scale(1.1);box-shadow:0 0 0 calc(var(--u)*.7) #FFD23F;z-index:2}.pnti.cur span{color:#fff}
-.pnmsg{font:800 calc(var(--u)*7)/1.1 var(--display);text-align:center}
-.pnkb{position:relative;display:flex;height:calc(var(--u)*13);flex:none;border:calc(var(--u)*.4) solid #0B1030;border-radius:0 0 calc(var(--u)*1.4) calc(var(--u)*1.4);overflow:hidden;background:#0B1030;touch-action:manipulation}
+.pntop b{font:800 calc(var(--u)*3)/1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pnvsx{flex:1;text-align:center;font:800 calc(var(--u)*4.4)/1 var(--display);color:#FFD23F;white-space:nowrap}
+.pnib{flex:none;height:calc(var(--u)*6);min-width:calc(var(--u)*6);padding:0 calc(var(--u)*1.6);border:0;border-radius:calc(var(--u)*1.6);background:#fff;color:#1B2A4E;font:800 calc(var(--u)*3)/1 var(--display);white-space:nowrap}
+.pnstage{flex:1;min-height:0;display:flex;flex-direction:column}
+.pnlane{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) 0 0;background:rgba(255,255,255,.07);border-bottom:calc(var(--u)*.5) solid #FFD23F}
+.pntrack{position:absolute;left:0;right:0;bottom:0;height:0;will-change:transform}
+.pnbl{position:absolute;box-sizing:border-box;border-radius:calc(var(--u)*1.1);background:var(--k);border:calc(var(--u)*.3) solid rgba(255,255,255,.85);display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.pnbl{align-items:center}.pnbl b{font:800 calc(var(--u)*4.6)/1 var(--display);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pnmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 calc(var(--u)*7)/1.1 var(--display);text-align:center;background:rgba(20,26,70,.82)}
+.pnkb{position:relative;display:flex;height:calc(var(--u)*11.5);flex:none;border-radius:0 0 calc(var(--u)*1.4) calc(var(--u)*1.4);overflow:hidden;background:#0B1030;touch-action:manipulation}
 .pnk{cursor:pointer}
-.pnw{flex:1;background:#F4F5FA;border-right:1px solid #9AA3BD;position:relative;display:flex;justify-content:center;align-items:flex-end;padding-bottom:calc(var(--u)*.5);color:#7C86A6;font:800 calc(var(--u)*3.4)/1 var(--display)}
-.pnw.next{box-shadow:inset 0 0 0 calc(var(--u)*.6) var(--k)}
-.pnw.on{background:var(--k);color:#fff;font-size:calc(var(--u)*6)}
-.pnb{position:absolute;top:0;height:52%;background:#14161F;border-radius:0 0 calc(var(--u)*.6) calc(var(--u)*.6);z-index:2}.pnb.on{background:#666}
-.pnctl{display:flex;gap:calc(var(--u)*1.5);height:calc(var(--u)*7.5);flex:none}
-.pnctl button{flex:1;border:0;border-radius:calc(var(--u)*2);background:#fff;color:#1B2A4E;font:800 calc(var(--u)*3.3)/1 var(--display);white-space:nowrap}
-.pnctl .go{flex:1.5;background:#FF7A1A;color:#fff}
-.pnin.tall .pnstrip{flex-wrap:wrap;align-content:center;row-gap:calc(var(--u)*2.4)}
-.pnin.tall .pnti{flex:0 1 22%;height:calc(var(--u)*17)}.pnin.tall .pnti.l{flex-basis:30%}.pnin.tall .pnti.xl{flex-basis:46%}
+.pnw{flex:1;background:#F4F5FA;border-right:1px solid #9AA3BD;position:relative;display:flex;justify-content:center;align-items:flex-end;padding-bottom:calc(var(--u)*.5);color:#56668C;font:800 calc(var(--u)*4)/1 var(--display)}
+.pnw.on{background:var(--k);color:#fff;font-size:calc(var(--u)*7)}
+.pnb{position:absolute;top:0;height:48%;background:#14161F;border-radius:0 0 calc(var(--u)*.6) calc(var(--u)*.6);z-index:2}
+.pnctl{display:flex;gap:calc(var(--u)*1.5);height:calc(var(--u)*7);flex:none}
+.pnctl button{flex:1;border:0;border-radius:calc(var(--u)*2);background:#fff;color:#1B2A4E;font:800 calc(var(--u)*3.1)/1 var(--display);white-space:nowrap}
+.pnctl .go{flex:1.4;background:#FF7A1A;color:#fff}
 .pnin.tall .pnctl{flex-wrap:wrap;height:auto}.pnin.tall .pnctl button{flex:1 1 40%;height:calc(var(--u)*8)}
+.pnin.tall .pntop b{display:none}
 </style>
 </head>
 <body>
@@ -1242,48 +1239,51 @@ const PN=[
   tip:'Ruka sa tu <b>presúva</b>. Ktorým prstom hrať, vidíš pod každou notou aj hore pri hraní. C² je vyššie C, najbližšie C vpravo od stredného C.',ry:'Hrá sa pomaly a kolísavo. Dlhé tóny podrž, kým nezasvieti ďalšia klávesa.',
   n:pnN('67/.75/3 69/.25/4 67/.5/3 64/1.5/1 67/.75/3 69/.25/4 67/.5/3 64/1.5/1 74/1/5 74/.5/5 71/1.5/3 72/1/4 72/.5/4 67/1.5/1 69/1/2 69/.5/2 72/.75/4 71/.25/3 69/.5/2 67/.75/3 69/.25/4 67/.5/3 64/1.5/1 69/1/2 69/.5/2 72/.75/4 71/.25/3 69/.5/2 67/.75/3 69/.25/4 67/.5/3 64/1.5/1 74/1/3 74/.5/3 77/.75/5 74/.25/3 71/.5/1 72/1.5/2 76/1.5/4 72/.5/5 67/.5/2 64/.5/1 67/.75/5 65/.25/4 62/.5/2 60/3/1').map(x=>[x[0]-12,x[1],x[2]]),
   v:[[]]}];
-let PNS=null,PNI=-1,PNB=50,PNP=false,PNT=null,PNV=0,PNPH=-1,PNR=true;try{PNR=localStorage.getItem('jenny-pnr')!=='0'}catch(e){}
+let PNS=null,PNI=-1,PNB=50,PNP=false,PNT=null,PNV=0,PNBT=-2.5,PNB0=0,PNT0=0,PNLT=0,PNRAF=0,PNPPB=40,PNOFF=1e9,PNWI={},PNNW=12,PNR=true;try{PNR=localStorage.getItem('jenny-pnr')!=='0'}catch(e){}
 const PNBS=[[36,'🐌 Veľmi pomaly'],[50,'🐢 Pomaly'],[72,'🚶 Stredne'],[100,'🐇 Rýchlo']];
 const pnEl=id=>document.getElementById(id),pnKey=m=>document.querySelector('.pnk[data-m="'+m+'"]');
 function pnCard(p){if(cur!=='a'||p.mode!=='type')return'';return`<button class="btn cat" data-act="gopn" style="--c:#E8590C"><span class="big">🎹</span><span class="grow">Klavír<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">Nauč sa zahrať pesničky. Pesničiek: ${PN.length}.</small></span></button>`}
 function pnView(p){return head('Klavír','profile')+`<p class="lead" style="margin:0;text-align:center">Vyber si pesničku. Ukážem ti čísla, ktoré máš pod klávesmi.</p>
   <div class="stack">${PN.map((s,i)=>`<button class="btn cat" data-act="pnsong" data-i="${i}" style="--c:${s.c}"><span class="big">${s.e}</span><span class="grow">${s.t}<small style="display:block;font:800 13px/1.2 var(--body);opacity:.92">${s.s}</small></span></button>`).join('')}</div>
   <p class="muted small" style="margin:0;text-align:center">Telefón otoč na šírku a polož na stojan na noty.</p>`}
-function pnPh(s){if(s.ph)return s.ph;const per=s.bar===3?1:2,B=s.bar||2,o=[];let st=0,acc=0,bars=0;
-  s.n.forEach((x,k)=>{acc+=x[1];if(acc>=B-.01){acc=0;bars++;if(bars%per===0){o.push([st,k]);st=k+1}}});if(st<s.n.length)o.push([st,s.n.length-1]);return s.ph=o}
-function pnsView(){const s=PNS,ms=s.n.map(x=>x[0]),isW=m=>[0,2,4,5,7,9,11].includes(m%12);let a=Math.min(52,...ms),z=Math.max(71,...ms);while(!isW(a))a--;while(!isW(z))z++;
-  let nW=0;for(let m=a;m<=z;m++)if(isW(m))nW++;let kb='',wi=0;
-  for(let m=a;m<=z;m++){if(isW(m)){kb+=`<div class="pnk pnw" data-m="${m}" style="--k:${pnc(m)[1]}">${PNM[m]!==undefined||ms.includes(m)?pnl(m):''}</div>`;wi++}else kb+=`<div class="pnk pnb" data-m="${m}" style="left:${(wi*100/nW-30/nW).toFixed(2)}%;width:${(60/nW).toFixed(2)}%"></div>`}
-  return`<div class="pnx"><div class="pnin" id="pn-in">
-  <div class="pntop"><button class="pnib" data-act="gopn" aria-label="Späť">‹</button><b>${s.e} ${s.t}</b><span class="grow"></span><span class="pnvsx" id="pn-vs"></span><button class="pnib" data-act="pnrot" aria-label="Otočiť obrazovku">⟳</button></div>
-  <div class="pnstrip" id="pn-strip"></div>
-  <div class="pnkb" id="pn-kb">${kb}</div>
-  <div class="pnctl"><button class="go" data-act="pnplay" id="pn-play">▶ Hraj</button><button data-act="pnstep">Ďalší ➜</button><button data-act="pnreset">↺ Znova</button><button data-act="pnbpm" id="pn-bpm">${PNBS.find(x=>x[0]===PNB)[1]}</button></div></div></div>`}
+const PNLOOK=2;
+function pnPrep(s){if(s.st)return;let t=0;s.st=s.n.map(x=>{const a=t;t+=x[1];return a});s.len=t}
+const pnAt=i=>{const s=PNS,L=s.n.length;return Math.floor(i/L)*s.len+s.st[i%L]},pnTot=()=>PNS.n.length*PNS.v.length;
+function pnsView(){const s=PNS,ms=s.n.map(x=>x[0]),isW=m=>[0,2,4,5,7,9,11].includes(m%12);pnPrep(s);let a=Math.min(52,...ms),z=Math.max(71,...ms);while(!isW(a))a--;while(!isW(z))z++;
+  let nW=0;for(let m=a;m<=z;m++)if(isW(m))nW++;let kb='',wi=0;PNWI={};PNNW=nW;
+  for(let m=a;m<=z;m++){if(isW(m)){PNWI[m]=wi;kb+=`<div class="pnk pnw" data-m="${m}" style="--k:${pnc(m)[1]}">${PNM[m]!==undefined||ms.includes(m)?pnl(m):''}</div>`;wi++}else kb+=`<div class="pnk pnb" data-m="${m}" style="left:${(wi*100/nW-30/nW).toFixed(2)}%;width:${(60/nW).toFixed(2)}%"></div>`}
+  return`<div class="pnx"><div class="pnprobe" id="pn-probe"></div><div class="pnin" id="pn-in">
+  <div class="pntop"><button class="pnib" data-act="gopn">‹ Späť</button><b>${s.e} ${s.t}</b><span class="pnvsx" id="pn-vs"></span><button class="pnib" data-act="pnrot" aria-label="Otočiť obrazovku">⟳</button></div>
+  <div class="pnstage"><div class="pnlane" id="pn-lane"><div class="pntrack" id="pn-track"></div><div class="pnmsg" id="pn-msg" hidden>★ Výborne! ★</div></div><div class="pnkb" id="pn-kb">${kb}</div></div>
+  <div class="pnctl"><button class="go" data-act="pnplay" id="pn-play">▶ Hraj</button><button data-act="pnreset">↺ Od začiatku</button><button data-act="pnstep">Krok ➜</button><button data-act="pnbpm" id="pn-bpm">${PNBS.find(x=>x[0]===PNB)[1]}</button></div></div></div>`}
 function pnFit(){const x=pnEl('pn-in');if(!x)return;const w=innerWidth,h=innerHeight,rot=PNR&&h>w,W=rot?h:w,H=rot?w:h,tall=H>W;
-  x.style.width=W+'px';x.style.height=H+'px';x.style.transformOrigin='top left';x.style.transform=rot?'rotate(90deg) translateY(-100%)':'';
-  x.style.setProperty('--u',(tall?Math.min(W/52,H/95):Math.min(W/100,H/47))+'px');x.classList.toggle('tall',tall)}
-function pnVs(t){const e=pnEl('pn-vs');if(e)e.textContent=t!==undefined?t:(PNS.v.length>1?(PNV+1)+'. sloha':'')}
-function pnStrip(ph){const s=PNS,L=s.n.length,e=pnEl('pn-strip');if(!e)return;PNPH=ph;const r=pnPh(s)[ph];let o='';
-  for(let k=r[0];k<=r[1];k++){const x=s.n[k];o+=`<div class="pnti${x[1]>=1.5?' xl':x[1]>=1?' l':''}" data-k="${k}" style="--k:${pnc(x[0])[1]}"><b>${pnl(x[0])}</b><span>${s.v[PNV][k]||'&nbsp;'}</span></div>`}
-  e.innerHTML=o;pnVs()}
-function pnStart(){PNI=-1;PNV=0;pnClear();pnStrip(0);const k=pnKey(PNS.n[0][0]);if(k)k.classList.add('next')}
+  let I=[0,0,0,0];try{const c=getComputedStyle(pnEl('pn-probe'));I=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0)}catch(e){}
+  const m=Math.max(10,Math.min(W,H)*.035),pt=(rot?I[1]:I[0])+m,pr=(rot?I[2]:I[1])+m,pb=(rot?I[3]:I[2])+m,pl=(rot?I[0]:I[3])+m,iw=W-pl-pr,ih=H-pt-pb;
+  x.style.width=W+'px';x.style.height=H+'px';x.style.padding=pt+'px '+pr+'px '+pb+'px '+pl+'px';x.style.transformOrigin='top left';x.style.transform=rot?'rotate(90deg) translateY(-100%)':'';
+  x.style.setProperty('--u',(tall?Math.min(iw/52,ih/95):Math.min(iw/100,ih/46))+'px');x.classList.toggle('tall',tall);pnLane()}
+function pnLane(){const s=PNS,L=s.n.length,ln=pnEl('pn-lane'),tr=pnEl('pn-track');if(!ln||!tr)return;PNPPB=ln.clientHeight/PNLOOK;let o='';const fu=(parseFloat(pnEl('pn-in').style.getPropertyValue('--u'))||7)*4.8;
+  for(let i=0;i<pnTot();i++){const x=s.n[i%L];o+=`<div class="pnbl" style="--k:${pnc(x[0])[1]};left:${((PNWI[x[0]]+.08)*100/PNNW).toFixed(2)}%;width:${(84/PNNW).toFixed(2)}%;bottom:${(pnAt(i)*PNPPB).toFixed(1)}px;height:${Math.max(6,x[1]*PNPPB-3).toFixed(1)}px"><b style="font-size:${Math.min(fu,Math.max(10,(x[1]*PNPPB-3)*.92)).toFixed(1)}px">${pnl(x[0])}</b></div>`}
+  tr.innerHTML=o;pnDraw()}
+function pnDraw(sm){const tr=pnEl('pn-track');if(!tr)return;tr.style.transition=sm?'transform .18s ease-out':'none';tr.style.transform='translateY('+(PNBT*PNPPB).toFixed(1)+'px)'}
+function pnVs(t){const e=pnEl('pn-vs');if(e)e.textContent=t||''}
 function pnTone(m,sec){const c=ac();if(!c)return;try{const t=c.currentTime,f=440*Math.pow(2,(m-69)/12),g=c.createGain();
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+sec+.5);g.connect(c.destination);
   [['triangle',1,1],['sine',2,.3],['sine',3,.1]].forEach(x=>{const o=c.createOscillator(),og=c.createGain();o.type=x[0];o.frequency.value=f*x[1];og.gain.value=x[2];o.connect(og);og.connect(g);o.start(t);o.stop(t+sec+.6)})}catch(e){}}
-function pnClear(){document.querySelectorAll('.pnk.on,.pnk.next').forEach(k=>{if(k.classList.contains('pnw')&&k.classList.contains('on'))k.textContent=PNM[+k.dataset.m]!==undefined||PNS.n.some(x=>x[0]===+k.dataset.m)?pnl(+k.dataset.m):'';k.classList.remove('on','next')})}
-function pnShow(i){const s=PNS,L=s.n.length,v=Math.floor(i/L),k=i%L,x=s.n[k],ph=pnPh(s).findIndex(r=>k>=r[0]&&k<=r[1]);PNI=i;
-  if(v!==PNV||ph!==PNPH){PNV=v;pnStrip(ph)}
-  document.querySelectorAll('.pnti').forEach(t=>{const tk=+t.dataset.k;t.classList.toggle('done',tk<k);t.classList.toggle('cur',tk===k)});
-  pnClear();const ke=pnKey(x[0]);if(ke)ke.classList.add('on');const nx=s.n[(i+1)%L];if(i+1<L*s.v.length&&nx[0]!==x[0]){const ne=pnKey(nx[0]);if(ne)ne.classList.add('next')}
-  return x[1]*60/PNB}
-function pnStop(){PNP=false;clearTimeout(PNT);const b=pnEl('pn-play');if(b)b.textContent='▶ Hraj'}
-function pnFinish(){pnStop();PNI=-1;PNPH=-1;pnClear();const e=pnEl('pn-strip');if(e)e.innerHTML='<div class="pnmsg">★ Výborne! ★</div>';pnVs('')}
-function pnTick(){if(!PNP||view!=='pns')return pnStop();const s=PNS,L=s.n.length;if(PNI+1>=L*s.v.length)return pnFinish();
-  const sec=pnShow(PNI+1),m=s.n[PNI%L][0];pnTone(m,sec);
-  PNT=setTimeout(()=>{if(PNP&&PNI+1<L*s.v.length&&s.n[(PNI+1)%L][0]===m){const k=pnKey(m);if(k)k.classList.remove('on')}PNT=setTimeout(pnTick,70)},Math.max(30,sec*1000-70))}
-function pnCount(n){if(!PNP||view!=='pns')return pnStop();if(n===0){pnVs();return pnTick()}pnVs('Priprav sa… '+n);PNT=setTimeout(()=>pnCount(n-1),60/PNB*1000)}
-function pnPlay(){ac();if(PNP)return pnStop();PNP=true;pnEl('pn-play').textContent='⏸ Stoj';if(PNI<0){pnStart();pnCount(3)}else pnTick()}
-function pnStep(){ac();pnStop();const L=PNS.n.length;if(PNI+1>=L*PNS.v.length)return pnFinish();if(PNI<0&&PNPH<0)pnStart();const sec=pnShow(PNI+1);pnTone(PNS.n[PNI%L][0],sec)}
+function pnClear(){document.querySelectorAll('.pnk.on').forEach(k=>k.classList.remove('on'))}
+function pnHit(i){const s=PNS,L=s.n.length,x=s.n[i%L];PNI=i;PNV=Math.floor(i/L);pnClear();const ke=pnKey(x[0]);if(ke)ke.classList.add('on');
+  PNOFF=pnAt(i)+x[1]-Math.min(.12,x[1]*.3);pnVs(s.v[PNV][i%L]||'');pnTone(x[0],x[1]*60/PNB)}
+function pnPause(){PNP=false;cancelAnimationFrame(PNRAF);const b=pnEl('pn-play');if(b)b.textContent='▶ Hraj'}
+function pnStop(){pnPause()}
+function pnReset(){pnPause();PNI=-1;PNV=0;PNBT=-PNLOOK;PNOFF=1e9;pnClear();pnVs('');const m=pnEl('pn-msg');if(m)m.hidden=true;pnDraw()}
+function pnFinish(){pnReset();const m=pnEl('pn-msg');if(m)m.hidden=false}
+function pnFrame(now){if(!PNP||view!=='pns')return pnPause();if(now-PNLT>400)PNT0+=now-PNLT-16;PNLT=now;PNBT=PNB0+(now-PNT0)/60000*PNB;const T=pnTot();
+  if(PNBT<0)pnVs('Priprav sa… '+Math.ceil(-PNBT));
+  while(PNI+1<T&&pnAt(PNI+1)<=PNBT)pnHit(PNI+1);
+  if(PNBT>=PNOFF){pnClear();PNOFF=1e9}
+  if(PNI===T-1&&PNBT>=PNS.len*PNS.v.length+.3)return pnFinish();
+  pnDraw();PNRAF=requestAnimationFrame(pnFrame)}
+function pnPlay(){ac();if(PNP)return pnPause();const m=pnEl('pn-msg');if(m)m.hidden=true;PNP=true;pnEl('pn-play').textContent='⏸ Pauza';PNB0=PNBT;PNT0=PNLT=performance.now();PNRAF=requestAnimationFrame(pnFrame)}
+function pnStep(){ac();pnPause();const m=pnEl('pn-msg');if(m)m.hidden=true;if(PNI+1>=pnTot())return pnFinish();PNBT=pnAt(PNI+1);pnHit(PNI+1);PNOFF=1e9;pnDraw(true)}
 addEventListener('resize',()=>{if(view==='pns')pnFit()});
 function go(v,id){if(v!=='pns')pnStop();if(v!=='profile')PMSG='';view=v;if(id!==undefined)cur=id;render();window.scrollTo(0,0)}
 const head=(title,back,extra)=>`<div class="row"><button class="btn white icon" data-act="${back}" aria-label="Späť">‹</button><h2 class="grow">${title}</h2>${extra||''}</div>`;
@@ -1354,7 +1354,7 @@ function render(){
   else if(view==='ut')app.innerHTML=utView(p);
   else if(view==='utshop')app.innerHTML=utShop(p);
   else if(view==='pn')app.innerHTML=pnView(p);
-  else if(view==='pns'){app.innerHTML=pnsView();pnFit();pnStart()}
+  else if(view==='pns'){app.innerHTML=pnsView();pnFit();pnReset()}
   else if(view==='fcard')app.innerHTML=fcardView(p);
   else if(view==='credits')app.innerHTML=creditsView();
   else if(view==='av')app.innerHTML=avView(p);
@@ -2002,8 +2002,8 @@ app.addEventListener('click',e=>{
   if(a==='pnsong'){PNS=PN[+b.dataset.i];if(!PNS)return;PNI=-1;PNV=0;PNP=false;stopClips();return go('pns')}
   if(a==='pnplay')return pnPlay();
   if(a==='pnstep')return pnStep();
-  if(a==='pnreset'){pnStop();return pnStart()}
-  if(a==='pnbpm'){const i=PNBS.findIndex(x=>x[0]===PNB),n=PNBS[(i+1)%PNBS.length];PNB=n[0];b.textContent=n[1];return}
+  if(a==='pnreset')return pnReset();
+  if(a==='pnbpm'){const i=PNBS.findIndex(x=>x[0]===PNB),n=PNBS[(i+1)%PNBS.length];PNB0=PNBT;PNT0=performance.now();PNB=n[0];b.textContent=n[1];return}
   if(a==='pnrot'){PNR=!PNR;try{localStorage.setItem('jenny-pnr',PNR?'1':'0')}catch(e){}return pnFit()}
   if(a==='gout'){UTS=-1;UTM='';UTN=0;return go('ut')}
   if(a==='goshop'){UTM='';return go('utshop')}
